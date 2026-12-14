@@ -224,6 +224,99 @@
       min-width: 0;
     }
 
+    #app-root[data-mode="designer"] .stats-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .control-steady { color: #34d399; }
+    .control-drifty { color: #fbbf24; }
+    .control-wild { color: #fb7185; }
+
+    .control-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid currentColor;
+    }
+
+    #designer-action-bar {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    #designer-action-bar button {
+      min-height: 44px;
+      flex: 1 1 auto;
+    }
+
+    #designer-action-bar .btn-launch-main {
+      flex: 2 1 auto;
+      min-height: 48px;
+      font-size: 15px;
+    }
+
+    .designer-speed-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .designer-speed-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .designer-speed-controls button {
+      flex: 1 1 0;
+    }
+
+    .mode-choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mode-choice-btn {
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 10px 12px;
+      gap: 4px;
+    }
+
+    .mode-choice-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .mode-choice-desc {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-sub);
+    }
+
+    .mode-current-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid var(--accent-cyan);
+      color: #7dd3fc;
+    }
+
     .stat-box {
       background: rgba(21, 33, 58, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.16);
@@ -1437,6 +1530,17 @@
         align-self: stretch;
         width: 100%;
       }
+      #app-root[data-mode="designer"] #field-stage {
+        grid-row: 1 / 7;
+      }
+      #designer-action-bar {
+        grid-column: 1;
+        grid-row: 7;
+        max-width: none;
+        padding: 4px 6px;
+        background: rgba(8, 14, 28, 0.98);
+        border-top: 1px solid var(--border-subtle);
+      }
 
       .brand-group { display: none; }
       .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
@@ -1542,31 +1646,35 @@
         <span id="mode-badge" class="mode-pill">成长模式</span>
       </div>
       <div class="stats-grid">
-        <div class="stat-box">
+        <div id="stat-box-coins" class="stat-box">
           <span class="stat-label">金币</span>
           <span id="stat-coins" class="stat-value gold-text"></span>
         </div>
-        <div class="stat-box">
+        <div id="stat-box-rate" class="stat-box">
           <span class="stat-label">每秒收益</span>
           <span id="stat-rate" class="stat-value cyan-text">0/秒</span>
         </div>
-        <div class="stat-box">
+        <div id="stat-box-total-coins" class="stat-box">
           <span class="stat-label">累计金币</span>
           <span id="stat-total-coins" class="stat-value">0</span>
         </div>
-        <div class="stat-box">
+        <div id="stat-box-balls" class="stat-box">
           <span class="stat-label">小球数量</span>
           <span id="stat-balls" class="stat-value"></span>
         </div>
-        <div class="stat-box">
+        <div id="stat-box-speed" class="stat-box is-hidden">
+          <span class="stat-label">速度档</span>
+          <span id="stat-speed" class="stat-value">0 级 · 稳</span>
+        </div>
+        <div id="stat-box-blocks" class="stat-box">
           <span class="stat-label">已摆方块</span>
           <span id="stat-blocks" class="stat-value"></span>
         </div>
-        <div class="stat-box">
+        <div id="stat-box-mult" class="stat-box">
           <span class="stat-label">收益倍率</span>
           <span id="stat-mult" class="stat-value cyan-text"></span>
         </div>
-        <div class="stat-box level-stat">
+        <div id="stat-box-level" class="stat-box level-stat">
           <div class="level-head">
             <span class="stat-label">创造者等级</span>
             <span id="stat-level" class="stat-value gold-text">0 级</span>
@@ -1631,6 +1739,13 @@
           <canvas id="field-canvas" data-testid="field-canvas" width="360" height="360"></canvas>
         </div>
 
+        <!-- 原创模式：场地正下方操作条（手机上也一直可见） -->
+        <div id="designer-action-bar" class="is-hidden">
+          <button type="button" id="designer-launch" data-testid="designer-launch" class="btn-primary btn-launch-main">发射</button>
+          <button type="button" id="designer-recall" data-testid="designer-recall">收球</button>
+          <button type="button" id="designer-rebuild" data-testid="designer-rebuild">重铺</button>
+        </div>
+
         <!-- 手机选画笔后的迷你状态条 -->
         <div id="mobile-tool-bar" class="is-hidden">
           <span id="mini-tool-label">当前画笔</span>
@@ -1689,6 +1804,17 @@
             <div id="inspector-goto-wrap" class="inspector-goto is-hidden">
               <span id="inspector-related-text"></span>
               <button type="button" id="inspector-goto-upgrades" data-testid="inspector-goto-upgrades" class="btn-upgrade">查看相关升级</button>
+            </div>
+          </div>
+          <div id="designer-speed-panel" class="inspector-box is-hidden">
+            <div class="designer-speed-head">
+              <span class="inspector-title">小球速度控制</span>
+              <span id="designer-control-badge" class="control-badge control-steady">稳</span>
+            </div>
+            <div id="designer-speed-meta" class="inspector-meta">当前 0 级 / 已买最高 0 级 · 5.0 格/秒</div>
+            <div class="designer-speed-controls">
+              <button type="button" id="designer-speed-down" data-testid="designer-speed-down">慢一档</button>
+              <button type="button" id="designer-speed-up" data-testid="designer-speed-up">快一档</button>
             </div>
           </div>
           <div id="upgrades-list"></div>
@@ -1764,7 +1890,7 @@
         </section>
 
         <section id="panel-more" aria-label="模式与更多">
-          <button type="button" id="mode-switch" data-testid="mode-switch">切换到自由创造</button>
+          <button type="button" id="mode-switch" data-testid="mode-switch">切换模式</button>
           <button type="button" id="open-layouts" data-testid="open-layouts">布局槽位</button>
           <button type="button" id="open-save-manager" data-testid="open-save-manager">存档管理</button>
           <button type="button" id="open-help" data-testid="open-help">玩法说明</button>
@@ -1790,6 +1916,30 @@
 
   <!-- 浮动消息条 -->
   <div id="toast-banner" class="is-hidden" role="status" aria-live="polite"></div>
+
+  <!-- 模式切换三选一弹窗 -->
+  <div id="mode-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 class="modal-title">切换模式</h2>
+      <div class="mode-choice-list">
+        <button type="button" id="mode-select-designer" data-testid="mode-select-designer" class="mode-choice-btn">
+          <span class="mode-choice-head"><strong>原创模式</strong><span id="mode-current-designer" class="mode-current-tag is-hidden">当前</span></span>
+          <span class="mode-choice-desc">小设计者自己定的规则：4 种方块，最多 8 个球</span>
+        </button>
+        <button type="button" id="mode-select-growth" data-testid="mode-select-growth" class="mode-choice-btn">
+          <span class="mode-choice-head"><strong>成长模式</strong><span id="mode-current-growth" class="mode-current-tag is-hidden">当前</span></span>
+          <span class="mode-choice-desc">从少量金币起步，逐步解锁 12 种方块和 6 种小球</span>
+        </button>
+        <button type="button" id="mode-select-sandbox" data-testid="mode-select-sandbox" class="mode-choice-btn">
+          <span class="mode-choice-head"><strong>自由创造模式</strong><span id="mode-current-sandbox" class="mode-current-tag is-hidden">当前</span></span>
+          <span class="mode-choice-desc">金币无限，全部方块、小球和倍速直接开放</span>
+        </button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="mode-modal-close" data-testid="mode-modal-close" class="btn-ghost">关闭</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 布局槽位弹窗 -->
   <div id="layouts-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true">
@@ -1987,8 +2137,36 @@
         <h3>一条重要的小秘密</h3>
         <p><strong>小球飞得越远，撞得越值。</strong>试试观察小球连续碰撞和长距离飞行后的金币数字，看看你能搭出怎样巧妙的场地！</p>
 
-        <h3>两种模式有什么区别？</h3>
+        <h3>原创模式的规则</h3>
+        <p><strong>任务 1｜设计小球</strong></p>
         <ul>
+          <li>① 一开始有 1 个小球。—— 开局 1 个普通球，停在最下面一排正中间的发射台上，等你发射。</li>
+          <li>② 玩家点一下“发射”，小球就一直弹来弹去。—— 发射台上有来回摆的瞄准箭头，点一下「发射」球就沿箭头方向射出，之后一直弹、不会自己停。</li>
+          <li>③ 可以升级，越升速度越快，但太快会不好控制。—— 速度可升 0 到 10 级（5 到 17 格/秒），速度越快反弹方向越飘，方块也碎得更快；旁边显示操控标签（稳 / 有点飘 / 很难控制）。</li>
+          <li>④ 攒够金币就能买新小球，最多同时放 8 个。—— 攒够金币可买新球，新球先停在发射台上，买到 8 个后达到上限。</li>
+        </ul>
+        <p><strong>任务 2｜设计方块</strong></p>
+        <ul>
+          <li>① 普通方块、弹性方块、加分方块、传送方块。—— 开局即可使用这 4 种方块，无需解锁。</li>
+          <li>② 普通方块挡路；弹性方块把球弹更远；加分方块给金币；传送方块把球送到另一边。—— 弹性方块让球在 1.5 秒内速度 ×1.6；加分方块每次撞击给金币；传送方块成对配对把球送到另一端。</li>
+          <li>③ 普通和加分方块撞 3 次消失；弹性、传送方块一直存在。—— 普通和加分方块上有 3 个小点和裂纹，撞 3 次碎裂消失；弹性和传送方块不会碎。</li>
+          <li>④ 可以移动，也能删除，删除不扣钱。—— 长按拖动免费移动且保留剩余次数；橡皮擦、选中删除、清空都不扣钱，没撞过的加分方块删除退回 5 金币，弹性和传送回到库存。</li>
+          <li>⑤ 普通方块免费，特殊方块少量金币。—— 普通方块免费不限数量；加分方块每摆一块扣 5 金币；弹性方块和传送方块（一对一对买，最多 4 对）买了就一直是你的。</li>
+        </ul>
+        <p><strong>补充（不是小设计者写的）</strong></p>
+        <ul>
+          <li>普通方块每撞一下给 1 金币（防止钱花光后卡住）。</li>
+          <li>图纸印和重铺：撞碎的普通和加分方块原地留下淡虚线印，点「重铺」可按顺序补回来。</li>
+          <li>收球：可把场上所有球收回发射台重新瞄准发射，不扣钱。</li>
+          <li>速度可以免费调低：在 0 到已买到的最高档之间随时免费切慢、切回。</li>
+          <li>加分威力：可无限升级，提升加分方块每次撞击给的金币。</li>
+          <li>开局 20 金币；原创模式离开后不赚钱（无离线收益）。</li>
+        </ul>
+        <p>任务 3（金币）小设计者还没写完，这一版先按最简单的做，等你来定。</p>
+
+        <h3>三种模式有什么区别？</h3>
+        <ul>
+          <li><strong>原创模式</strong>：按小设计者自己写的规则做：4 种方块、最多 8 个球、发射台瞄准、普通和加分方块撞 3 次消失。新玩家首次打开默认进入此模式。</li>
           <li><strong>成长模式</strong>：<span id="help-starter"></span>一步步赚金币、升创造者等级、解锁更多方块和小球。</li>
           <li><strong>自由创造模式</strong>：金币无限，全部方块、小球和 <span id="help-sandbox-speeds"></span> 倍速直接开放，适合随心做实验；它的进度与成长模式完全分开，不会算进成长模式统计。</li>
         </ul>
@@ -2032,8 +2210,8 @@
   const chainGain = [0.76, 0.49, 0.34];
 
   const config = {
-    version: '1.1.0',
-    saveVersion: 2,
+    version: '1.2.0',
+    saveVersion: 3,
 
     grid: {
       initialSize: 15,
@@ -2698,7 +2876,20 @@
         'import-save': voicing(0.25,
           note('G4', 0.07, { level: 0.85 }), note('G5', 0.085, { at: 0.057, level: 0.85 }),
           note('D6', 0.13, { at: 0.115, level: 0.80 })),
-        toggle: voicing(0.095, note('E5', 0.08, { level: 0.37 }))
+        toggle: voicing(0.095, note('E5', 0.08, { level: 0.37 })),
+        'hit-bouncy': voicing(0.20,
+          note('E4', 0.075, { to: 'C5', wave: 'triangle', level: 0.86 }),
+          note('A4', 0.11, { at: 0.04, to: 'G5', level: 0.82 })),
+        'block-break': voicing(0.22,
+          note('G5', 0.07, { to: 'D5', wave: 'triangle', level: 1.0 }),
+          noise(0.095, 1650, 0.52, 0.006),
+          note('C6', 0.08, { at: 0.035, level: 0.92 })),
+        'designer-launch': voicing(0.16,
+          note('E4', 0.085, { to: 'E5', wave: 'triangle', level: 0.85 }),
+          note('A5', 0.065, { at: 0.055, level: 0.72 })),
+        'designer-recall': voicing(0.16,
+          note('G5', 0.085, { to: 'G4', wave: 'triangle', level: 0.82 }),
+          note('E4', 0.075, { at: 0.055, level: 0.70 }))
       }
     },
 
@@ -2707,10 +2898,12 @@
       coinMergeSeconds: 0.3,
       coinSeconds: 0.75,
       particlesPerHit: { low: 2, standard: 5 },
+      particlesPerBreak: { low: 4, standard: 10 },
       trailLength: { low: 5, standard: 10 },
       flashSeconds: 0.19,
+      bouncySeconds: 0.22,
       markCap: 96,
-      markSeconds: { ripple: 0.26, chain: 0.20, energy: 0.38, launch: 0.15, portal: 0.22 }
+      markSeconds: { ripple: 0.26, chain: 0.20, energy: 0.38, launch: 0.15, portal: 0.22, shatter: 0.28 }
     },
 
     layoutSlots: 5,
@@ -2743,7 +2936,98 @@
       autoAdjustEffects: true,
       soundEnabled: true,
       volume: 0.6,
-      tutorialDone: false
+      tutorialDone: false,
+      designerTutorialDone: false,
+      designerModeNoticeSeen: false,
+      lastActiveMode: null
+    },
+
+    designer: {
+      gridSize: 15,
+      launchCell: { gx: 7, gy: 14 },
+      aimAngleMinDeg: 25,
+      aimAngleMaxDeg: 155,
+      aimSweepSpeedDeg: 70,
+      launchInterval: 0.15,
+      starterCoins: 20,
+      starterBalls: 1,
+      ballCap: 8,
+      ballPrices: [25, 100, 500, 4000, 40000, 400000, 4000000],
+      speedUpgrade: {
+        maxLevel: 10,
+        baseSpeed: 5,
+        speedPerLevel: 1.2,
+        basePrice: 15,
+        priceGrowth: 1.6
+      },
+      perturb: {
+        lowSpeed: 8,
+        highSpeed: 17,
+        minDeg: 0.5,
+        maxDeg: 6
+      },
+      controlLabels: [
+        { maxSpeed: 8, label: '稳' },
+        { maxSpeed: 12.5, label: '有点飘' },
+        { maxSpeed: Infinity, label: '很难控制' }
+      ],
+      goldPowerUpgrade: {
+        basePrice: 40,
+        priceGrowth: 1.065
+      },
+      blockDurability: 3,
+      blockOrder: ['normal', 'gold', 'bouncy', 'portal'],
+      ballOrder: ['normal'],
+      speedScales: [0, 0.5, 1],
+      blocks: {
+        normal: {
+          id: 'normal',
+          name: '普通方块',
+          solid: true,
+          destructible: true,
+          durability: 3,
+          pricing: 'free',
+          placeCost: 0,
+          baseIncome: 1
+        },
+        gold: {
+          id: 'gold',
+          name: '加分方块',
+          solid: true,
+          destructible: true,
+          durability: 3,
+          pricing: 'perPlace',
+          placeCost: 5,
+          baseIncome: 5
+        },
+        bouncy: {
+          id: 'bouncy',
+          name: '弹性方块',
+          solid: true,
+          destructible: false,
+          durability: 0,
+          pricing: 'inventory',
+          basePrice: 20,
+          priceStep: 10,
+          baseIncome: 0,
+          effect: { type: 'bouncy', speedMult: 1.6, duration: 1.5 }
+        },
+        portal: {
+          id: 'portal',
+          name: '传送方块',
+          solid: false,
+          destructible: false,
+          durability: 0,
+          pricing: 'inventory',
+          pairPurchase: true,
+          pairPurchaseCount: 2,
+          basePrice: 30,
+          priceStep: 20,
+          maxPairs: 4,
+          baseIncome: 0,
+          effect: { type: 'portal', cooldown: 0.5, maxPairs: 4 }
+        }
+      }
     },
 
     currentMilestone: 3
@@ -3488,10 +3772,11 @@
     return true;
   }
 
-  function enforceDirectionConstraints(dx, dy, rngState, nx, ny, applyPerturb, reqSignX, reqSignY) {
+  function enforceDirectionConstraints(dx, dy, rngState, nx, ny, applyPerturb, reqSignX, reqSignY, customPerturbDeg) {
     const phys = getConfig().physics;
     const minRad = phys.minAngleDeg * DEG_TO_RAD;
-    const perturbRad = phys.perturbDeg * DEG_TO_RAD;
+    const perturbDeg = typeof customPerturbDeg === 'number' ? customPerturbDeg : phys.perturbDeg;
+    const perturbRad = perturbDeg * DEG_TO_RAD;
     const sx = reqSignX || 0;
     const sy = reqSignY || 0;
 
@@ -3649,6 +3934,100 @@
         effect: 'mult'
       });
     }
+  }
+
+  function getDesignerPerturbDeg(speed) {
+    const p = getConfig().designer.perturb;
+    if (speed <= p.lowSpeed) return p.minDeg;
+    if (speed >= p.highSpeed) return p.maxDeg;
+    const span = p.highSpeed - p.lowSpeed;
+    if (span <= 0) return p.maxDeg;
+    const t = (speed - p.lowSpeed) / span;
+    return p.minDeg + t * (p.maxDeg - p.minDeg);
+  }
+
+  function getAimAngleDeg(time) {
+    const d = getConfig().designer;
+    const minDeg = d.aimAngleMinDeg;
+    const maxDeg = d.aimAngleMaxDeg;
+    const span = maxDeg - minDeg;
+    if (span <= 0) return minDeg;
+    const cycle = span * 2;
+    const raw = (typeof time === 'number' && Number.isFinite(time) ? time : 0) * d.aimSweepSpeedDeg;
+    const pos = ((raw % cycle) + cycle) % cycle;
+    return pos <= span ? minDeg + pos : maxDeg - (pos - span);
+  }
+
+  function getAimDirection(time) {
+    const angleDeg = getAimAngleDeg(time);
+    const rad = angleDeg * DEG_TO_RAD;
+    const constrained = enforceDirectionConstraints(Math.cos(rad), -Math.sin(rad), null, 0, -1, false, 0, -1);
+    return { dx: constrained.dx, dy: constrained.dy, angleDeg: angleDeg };
+  }
+
+  function isLaunchCell(world, gx, gy) {
+    return Boolean(world && world.designer && gx === world.designer.launchGx && gy === world.designer.launchGy);
+  }
+
+  function addBlueprint(world, gx, gy, type, placeSeq) {
+    if (!world.designer) return;
+    const list = world.designer.blueprints;
+    for (let i = list.length - 1; i >= 0; i--) {
+      if (list[i].gx === gx && list[i].gy === gy) {
+        list.splice(i, 1);
+      }
+    }
+    list.push({
+      gx: gx,
+      gy: gy,
+      type: type,
+      placeSeq: typeof placeSeq === 'number' ? placeSeq : world.designer.nextPlaceSeq++
+    });
+  }
+
+  function removeBlueprintAt(world, gx, gy) {
+    if (!world || !world.designer) return false;
+    const list = world.designer.blueprints;
+    let removed = false;
+    for (let i = list.length - 1; i >= 0; i--) {
+      if (list[i].gx === gx && list[i].gy === gy) {
+        list.splice(i, 1);
+        removed = true;
+      }
+    }
+    return removed;
+  }
+
+  function getBlueprints(world) {
+    if (!world || !world.designer) return [];
+    return world.designer.blueprints.slice().sort(function (a, b) {
+      return a.placeSeq - b.placeSeq;
+    });
+  }
+
+  function clearBlueprints(world) {
+    if (!world || !world.designer) return;
+    world.designer.blueprints = [];
+  }
+
+  function applyBouncyEffect(world, ball, events) {
+    const phys = getConfig().physics;
+    const eff = getConfig().designer.blocks.bouncy.effect;
+    const wasBouncy = ball.speedEffectType === 'bouncy';
+    if (ball.speedEffectType && !wasBouncy) {
+      clearSpeedEffect(ball, world.time, events);
+    }
+    ball.speedEffectType = 'bouncy';
+    ball.speedCoeff = clamp(eff.speedMult, phys.speedCoeffMin, phys.speedCoeffMax);
+    ball.speedCoeffUntil = world.time + eff.duration;
+    recomputeBallIncomeMult(ball);
+    events.push({
+      type: wasBouncy ? 'effect_refresh' : 'effect_start',
+      time: world.time,
+      ballId: ball.id,
+      effect: 'bouncy',
+      until: ball.speedCoeffUntil
+    });
   }
 
   function applyAccelEffect(world, ball, events) {
@@ -3952,6 +4331,13 @@
       solid: true,
       onHit: function () {}
     },
+    bouncy: {
+      type: 'bouncy',
+      solid: true,
+      onHit: function (world, ball, _block, _gx, _gy, _cellIdx, _nx, _ny, _ctx, events) {
+        applyBouncyEffect(world, ball, events);
+      }
+    },
     accel: {
       type: 'accel',
       solid: true,
@@ -4195,10 +4581,13 @@
   function createWorld(options) {
     const cfg = getConfig();
     const opts = options || {};
-    const size = typeof opts.size === 'number' ? opts.size : cfg.grid.initialSize;
+    const isDesigner = Boolean(opts.designer || opts.mode === 'designer');
+    const size = typeof opts.size === 'number'
+      ? opts.size
+      : (isDesigner ? cfg.designer.gridSize : cfg.grid.initialSize);
     const seed = opts.seed != null ? opts.seed : 1;
 
-    return {
+    const world = {
       size: size,
       grid: new Array(size * size).fill(null),
       blockCount: 0,
@@ -4217,6 +4606,17 @@
         totalIncome: BC.BigNum.clone(BC.BigNum.ZERO)
       }
     };
+    if (isDesigner) {
+      world.designer = {
+        launchGx: cfg.designer.launchCell.gx,
+        launchGy: cfg.designer.launchCell.gy,
+        launchQueue: [],
+        nextLaunchTime: 0,
+        blueprints: [],
+        nextPlaceSeq: 1
+      };
+    }
+    return world;
   }
 
   function countTempBalls(world) {
@@ -4256,16 +4656,25 @@
       return { ok: false, reason: '临时球数量已达上限' };
     }
 
+    if (world.designer && !isTemp && world.balls.length >= cfg.designer.ballCap) {
+      return { ok: false, reason: '已到 ' + String(cfg.designer.ballCap) + ' 个上限' };
+    }
+
     let x = opts.x;
     let y = opts.y;
     if (typeof x !== 'number' || typeof y !== 'number') {
-      const center = world.size * HALF_CELL;
-      const cell = findNearestEmptyCell(world, center, center);
-      if (!cell) {
-        return { ok: false, reason: '场地没有空格可供生成小球' };
+      if (world.designer) {
+        x = world.designer.launchGx + HALF_CELL;
+        y = world.designer.launchGy + HALF_CELL;
+      } else {
+        const center = world.size * HALF_CELL;
+        const cell = findNearestEmptyCell(world, center, center);
+        if (!cell) {
+          return { ok: false, reason: '场地没有空格可供生成小球' };
+        }
+        x = cell.gx + HALF_CELL;
+        y = cell.gy + HALF_CELL;
       }
-      x = cell.gx + HALF_CELL;
-      y = cell.gy + HALF_CELL;
     }
 
     let dir;
@@ -4288,7 +4697,9 @@
       dx: dir.dx,
       dy: dir.dy,
       radius: ballCfg.radius,
-      baseSpeed: typeof opts.baseSpeed === 'number' ? opts.baseSpeed : ballCfg.speed,
+      baseSpeed: typeof opts.baseSpeed === 'number'
+        ? opts.baseSpeed
+        : (world.designer ? cfg.designer.speedUpgrade.baseSpeed : ballCfg.speed),
       speedCoeff: 1,
       speedEffectType: null,
       speedCoeffUntil: 0,
@@ -4306,9 +4717,99 @@
       tempRemaining: isTemp ? (typeof opts.tempDuration === 'number' ? opts.tempDuration : cfg.tempBall.duration) : 0,
       hitCount: 0
     };
+    if (world.designer) {
+      ball.waiting = opts.waiting !== undefined ? Boolean(opts.waiting) : true;
+    }
 
     world.balls.push(ball);
     return { ok: true, ball: ball };
+  }
+
+  function launchSingleBall(world, ball, events) {
+    const dir = getAimDirection(world.time);
+    ball.x = world.designer.launchGx + HALF_CELL;
+    ball.y = world.designer.launchGy + HALF_CELL;
+    ball.dx = dir.dx;
+    ball.dy = dir.dy;
+    ball.waiting = false;
+    ball.contactingCells = [];
+    ball.lastPaidHitTime = world.time;
+    if (events) {
+      events.push({
+        type: 'designer_launch',
+        time: world.time,
+        ballId: ball.id,
+        angleDeg: dir.angleDeg
+      });
+    }
+    return dir.angleDeg;
+  }
+
+  function launchBalls(world, events) {
+    if (!world || !world.designer) {
+      return { ok: false, launched: 0, queued: 0, reason: '当前模式不支持发射' };
+    }
+    const cfg = getConfig();
+    const d = world.designer;
+    const waitingBalls = [];
+    for (let i = 0; i < world.balls.length; i++) {
+      const b = world.balls[i];
+      if (b.waiting && indexOfNum(d.launchQueue, b.id) === -1) {
+        waitingBalls.push(b);
+      }
+    }
+    if (waitingBalls.length === 0) {
+      return { ok: false, launched: 0, queued: d.launchQueue.length, reason: '没有待发射的小球' };
+    }
+    let launchedNow = 0;
+    let firstAngle = getAimAngleDeg(world.time);
+    if (d.launchQueue.length === 0) {
+      const first = waitingBalls.shift();
+      firstAngle = launchSingleBall(world, first, events);
+      launchedNow = 1;
+      d.nextLaunchTime = world.time + cfg.designer.launchInterval;
+    }
+    for (let i = 0; i < waitingBalls.length; i++) {
+      d.launchQueue.push(waitingBalls[i].id);
+    }
+    return { ok: true, launched: launchedNow, queued: d.launchQueue.length, angleDeg: firstAngle };
+  }
+
+  function recallBalls(world, events) {
+    if (!world || !world.designer) {
+      return { ok: false, count: 0, reason: '当前模式不支持收球' };
+    }
+    const d = world.designer;
+    d.launchQueue = [];
+    d.nextLaunchTime = 0;
+    const lx = d.launchGx + HALF_CELL;
+    const ly = d.launchGy + HALF_CELL;
+    for (let i = 0; i < world.balls.length; i++) {
+      const b = world.balls[i];
+      b.waiting = true;
+      b.x = lx;
+      b.y = ly;
+      b.speedCoeff = 1;
+      b.speedEffectType = null;
+      b.speedCoeffUntil = 0;
+      b.incomeMult = 1;
+      b.incomeMultUntil = 0;
+      b.multBuffMult = 1;
+      b.multBuffUntil = 0;
+      b.chargeDist = 0;
+      b.contactingCells = [];
+      b.lastHitTimes = {};
+      b.lastPaidHitTime = world.time;
+      b.portalCooldownUntil = 0;
+    }
+    if (events) {
+      events.push({
+        type: 'designer_recall',
+        time: world.time,
+        count: world.balls.length
+      });
+    }
+    return { ok: true, count: world.balls.length };
   }
 
   function removeBall(world, ballId) {
@@ -4350,12 +4851,21 @@
     if (!Number.isInteger(gx) || !Number.isInteger(gy) || !isCellInBounds(world, gx, gy)) {
       return { ok: false, reason: '坐标超出场地范围' };
     }
-    const blockCfg = cfg.blocks[blockType];
-    if (!blockCfg) {
-      return { ok: false, reason: '未知的方块类型' };
-    }
-    if (blockCfg.milestone > cfg.currentMilestone) {
-      return { ok: false, reason: '该方块将在下一版加入' };
+    if (world.designer) {
+      if (isLaunchCell(world, gx, gy)) {
+        return { ok: false, reason: '这里是发射点' };
+      }
+      if (!cfg.designer.blocks[blockType]) {
+        return { ok: false, reason: '原创模式不支持该方块类型' };
+      }
+    } else {
+      const blockCfg = cfg.blocks[blockType];
+      if (!blockCfg) {
+        return { ok: false, reason: '未知的方块类型' };
+      }
+      if (blockCfg.milestone > cfg.currentMilestone) {
+        return { ok: false, reason: '该方块将在下一版加入' };
+      }
     }
     const idx = cellIndexOf(world.size, gx, gy);
     if (world.grid[idx] !== null) {
@@ -4366,9 +4876,12 @@
     }
     if (blockType === 'portal') {
       const opts = options || {};
+      const defaultMaxPairs = world.designer
+        ? cfg.designer.blocks.portal.maxPairs
+        : cfg.blocks.portal.effect.maxPairs;
       const maxPairs = typeof opts.maxPortalPairs === 'number'
         ? opts.maxPortalPairs
-        : cfg.blocks.portal.effect.maxPairs;
+        : defaultMaxPairs;
       const maxPortals = maxPairs * 2;
       if (countPortalBlocks(world) >= maxPortals) {
         return { ok: false, reason: '传送方块已达最大配对上限（' + String(maxPairs) + ' 对）' };
@@ -4400,6 +4913,21 @@
       chargeIncome: BC.BigNum.clone(BC.BigNum.ZERO),
       cooldownUntil: 0
     };
+
+    if (world.designer) {
+      const dDef = cfg.designer.blocks[blockType];
+      const seq = typeof opts.placeSeq === 'number' ? opts.placeSeq : world.designer.nextPlaceSeq++;
+      if (world.designer.nextPlaceSeq <= seq) {
+        world.designer.nextPlaceSeq = seq + 1;
+      }
+      block.placeSeq = seq;
+      if (dDef && dDef.destructible) {
+        block.maxHp = dDef.durability;
+        block.hp = typeof opts.hp === 'number' ? clamp(opts.hp, 0, dDef.durability) : dDef.durability;
+        block.hitsTaken = typeof opts.hitsTaken === 'number' ? opts.hitsTaken : Math.max(0, block.maxHp - block.hp);
+      }
+      removeBlueprintAt(world, gx, gy);
+    }
 
     if (blockType === 'portal') {
       if (opts.preservePairId && typeof opts.pairId === 'number' && Number.isInteger(opts.pairId) && opts.pairId > 0) {
@@ -4483,8 +5011,14 @@
     if (world.grid[toIdx] !== null) {
       return { ok: false, reason: '目标格已有方块' };
     }
+    if (isLaunchCell(world, toX, toY)) {
+      return { ok: false, reason: '这里是发射点' };
+    }
     world.grid[fromIdx] = null;
     world.grid[toIdx] = block;
+    if (world.designer) {
+      removeBlueprintAt(world, toX, toY);
+    }
     const handler = blockRegistry[block.type];
     const pushedBalls = (!handler || handler.solid)
       ? pushOverlappingBallsOutOfCell(world, toX, toY, block.type)
@@ -4528,6 +5062,9 @@
     }
     world.blockCount = 0;
     world.magnetCount = 0;
+    if (world.designer) {
+      world.designer.blueprints = [];
+    }
     for (let i = 0; i < world.balls.length; i++) {
       world.balls[i].contactingCells = [];
     }
@@ -4654,6 +5191,24 @@
   }
 
   function computeHitIncome(ball, blockType, ctx) {
+    if (ctx && ctx.designer) {
+      const cfg = getConfig();
+      const BigNum = BC.BigNum;
+      const dDef = cfg.designer.blocks[blockType];
+      if (!dDef || !dDef.baseIncome) {
+        return { income: BigNum.clone(BigNum.ZERO), chargeCoeff: 1 };
+      }
+      if (blockType === 'gold') {
+        const mult = ctx.goldPowerMult ? BigNum.from(ctx.goldPowerMult) : BigNum.ONE;
+        const raw = BigNum.mulNumber(mult, dDef.baseIncome);
+        const safeMaxExp = 15;
+        const income = raw.e < safeMaxExp
+          ? BigNum.fromNumber(Math.round(BigNum.toNumber(raw)))
+          : raw;
+        return { income: income, chargeCoeff: 1 };
+      }
+      return { income: BigNum.fromNumber(Math.round(dDef.baseIncome)), chargeCoeff: 1 };
+    }
     const phys = getConfig().physics;
     const chargeCoeff = clamp(
       ball.chargeDist / phys.chargeDivisor,
@@ -4731,6 +5286,26 @@
     const handler = blockRegistry[block.type];
     if (handler && handler.onHit) {
       handler.onHit(world, ball, block, gx, gy, cellIdx, nx, ny, ctx, events, hitEvent, null);
+    }
+
+    if (world.designer && block.maxHp > 0) {
+      block.hitsTaken = (block.hitsTaken || 0) + 1;
+      block.hp = Math.max(0, block.hp - 1);
+      if (block.hp <= 0) {
+        world.grid[cellIdx] = null;
+        world.blockCount -= 1;
+        addBlueprint(world, gx, gy, block.type, block.placeSeq);
+        events.push({
+          type: 'block_break',
+          time: world.time,
+          ballId: ball.id,
+          gx: gx,
+          gy: gy,
+          cellIndex: cellIdx,
+          blockType: block.type,
+          placeSeq: block.placeSeq
+        });
+      }
     }
 
     applyBallSpecialOnPaidHit(world, ball, gx, gy, cellIdx, ctx, events);
@@ -4813,6 +5388,9 @@
   }
 
   function stepBall(world, ball, ctx, events) {
+    if (ball.waiting) {
+      return;
+    }
     const cfg = getConfig();
     const phys = cfg.physics;
     const dt = phys.dt;
@@ -4834,7 +5412,8 @@
       return;
     }
 
-    if (world.blockCount > 0 && world.time - ball.lastPaidHitTime >= phys.stuckTimeout - eps) {
+    const isDesigner = Boolean((ctx && ctx.designer) || world.designer);
+    if (!isDesigner && world.blockCount > 0 && world.time - ball.lastPaidHitTime >= phys.stuckTimeout - eps) {
       rescueBall(world, ball, 'stuck_timeout', events);
       return;
     }
@@ -5159,7 +5738,8 @@
         const nLen = Math.hypot(lastNx, lastNy);
         const fnx = nLen > eps ? lastNx / nLen : 0;
         const fny = nLen > eps ? lastNy / nLen : 0;
-        const constrained = enforceDirectionConstraints(ball.dx, ball.dy, world.rng, fnx, fny, true, bounceSignX, bounceSignY);
+        const customPerturb = isDesigner ? getDesignerPerturbDeg(getBallSpeed(ball, ctx)) : undefined;
+        const constrained = enforceDirectionConstraints(ball.dx, ball.dy, world.rng, fnx, fny, true, bounceSignX, bounceSignY, customPerturb);
         ball.dx = constrained.dx;
         ball.dy = constrained.dy;
       }
@@ -5235,6 +5815,25 @@
     world.stepCount += 1;
     world.time = world.stepCount * dt;
 
+    if (world.designer && world.designer.launchQueue.length > 0) {
+      const d = world.designer;
+      const interval = getConfig().designer.launchInterval;
+      while (d.launchQueue.length > 0 && world.time >= d.nextLaunchTime - phys.epsilon) {
+        const nextId = d.launchQueue.shift();
+        let foundBall = null;
+        for (let i = 0; i < world.balls.length; i++) {
+          if (world.balls[i].id === nextId) {
+            foundBall = world.balls[i];
+            break;
+          }
+        }
+        if (foundBall && foundBall.waiting) {
+          launchSingleBall(world, foundBall, events);
+          d.nextLaunchTime = world.time + interval;
+        }
+      }
+    }
+
     // Update temp ball lifespans (iterate backward to allow splice)
     for (let i = world.balls.length - 1; i >= 0; i--) {
       const b = world.balls[i];
@@ -5293,17 +5892,26 @@
     const newGrid = new Array(world.grid.length);
     for (let i = 0; i < world.grid.length; i++) {
       const b = world.grid[i];
-      newGrid[i] = b
-        ? {
-            type: b.type,
-            dir: b.dir,
-            param: b.param,
-            pairId: b.pairId,
-            charge: b.charge,
-            chargeIncome: BC.BigNum.clone(b.chargeIncome || BC.BigNum.ZERO),
-            cooldownUntil: b.cooldownUntil
-          }
-        : null;
+      if (!b) {
+        newGrid[i] = null;
+      } else {
+        const copy = {
+          type: b.type,
+          dir: b.dir,
+          param: b.param,
+          pairId: b.pairId,
+          charge: b.charge,
+          chargeIncome: BC.BigNum.clone(b.chargeIncome || BC.BigNum.ZERO),
+          cooldownUntil: b.cooldownUntil
+        };
+        if (b.placeSeq !== undefined) copy.placeSeq = b.placeSeq;
+        if (b.maxHp !== undefined) {
+          copy.maxHp = b.maxHp;
+          copy.hp = b.hp;
+          copy.hitsTaken = b.hitsTaken;
+        }
+        newGrid[i] = copy;
+      }
     }
 
     const newBalls = new Array(world.balls.length);
@@ -5314,7 +5922,7 @@
       for (let k = 0; k < keys.length; k++) {
         hitCopy[keys[k]] = ball.lastHitTimes[keys[k]];
       }
-      newBalls[i] = {
+      const ballCopy = {
         id: ball.id,
         type: ball.type,
         x: ball.x,
@@ -5340,9 +5948,13 @@
         tempRemaining: ball.tempRemaining,
         hitCount: ball.hitCount
       };
+      if (ball.waiting !== undefined) {
+        ballCopy.waiting = ball.waiting;
+      }
+      newBalls[i] = ballCopy;
     }
 
-    return {
+    const cloned = {
       size: world.size,
       grid: newGrid,
       blockCount: world.blockCount,
@@ -5361,6 +5973,19 @@
         totalIncome: BC.BigNum.clone(world.stats.totalIncome)
       }
     };
+    if (world.designer) {
+      cloned.designer = {
+        launchGx: world.designer.launchGx,
+        launchGy: world.designer.launchGy,
+        launchQueue: world.designer.launchQueue.slice(),
+        nextLaunchTime: world.designer.nextLaunchTime,
+        blueprints: world.designer.blueprints.map(function (bp) {
+          return { gx: bp.gx, gy: bp.gy, type: bp.type, placeSeq: bp.placeSeq };
+        }),
+        nextPlaceSeq: world.designer.nextPlaceSeq
+      };
+    }
+    return cloned;
   }
 
   function hash(world) {
@@ -5414,7 +6039,17 @@
     isBallTypePiercingBlockType,
     findNearestEmptyCell,
     clone,
-    hash
+    hash,
+    launchBalls,
+    recallBalls,
+    getAimAngleDeg,
+    getAimDirection,
+    getDesignerPerturbDeg,
+    isLaunchCell,
+    getBlueprints,
+    addBlueprint,
+    removeBlueprintAt,
+    clearBlueprints
   };
 })(globalThis);
 
@@ -5495,6 +6130,14 @@
 
   function computeUnlocksForState(mode, creatorLevel, speedUnlockLevel) {
     const cfg = getConfig();
+    if (mode === 'designer') {
+      return {
+        blocks: cfg.designer.blockOrder.slice(),
+        balls: cfg.designer.ballOrder.slice(),
+        gridSizes: [cfg.designer.gridSize],
+        speeds: cfg.designer.speedScales.slice()
+      };
+    }
     const blocks = [];
     const balls = [];
     const gridSizes = [cfg.grid.initialSize];
@@ -5544,7 +6187,47 @@
   function createState(mode) {
     const cfg = getConfig();
     const BigNum = BC.BigNum;
-    const finalMode = mode === 'sandbox' ? 'sandbox' : 'growth';
+    const finalMode = mode === 'sandbox' ? 'sandbox' : (mode === 'designer' ? 'designer' : 'growth');
+    if (finalMode === 'designer') {
+      const d = cfg.designer;
+      const dBlocks = {};
+      for (let i = 0; i < d.blockOrder.length; i++) {
+        dBlocks[d.blockOrder[i]] = {
+          owned: 0,
+          purchasedCount: 0,
+          lastPurchasePrice: BigNum.clone(BigNum.ZERO)
+        };
+      }
+      const dBalls = {};
+      for (let i = 0; i < d.ballOrder.length; i++) {
+        dBalls[d.ballOrder[i]] = {
+          owned: d.starterBalls,
+          purchasedCount: 0
+        };
+      }
+      return {
+        mode: 'designer',
+        coins: BigNum.fromNumber(d.starterCoins),
+        totalCoins: BigNum.clone(BigNum.ZERO),
+        creatorLevel: 0,
+        gridSize: d.gridSize,
+        gridExpandLevel: 0,
+        blocks: dBlocks,
+        balls: dBalls,
+        upgrades: {
+          speedLevel: 0,
+          activeSpeedLevel: 0,
+          goldPower: 0
+        },
+        unlocked: computeUnlocksForState('designer', 0, 0),
+        stats: {
+          totalHits: 0,
+          totalPlayTime: 0,
+          totalPurchases: 0,
+          totalUpgrades: 0
+        }
+      };
+    }
     const isSandbox = finalMode === 'sandbox';
 
     const blocks = {};
@@ -5662,6 +6345,9 @@
 
   function getGlobalMultiplier(state) {
     const BigNum = BC.BigNum;
+    if (state.mode === 'designer') {
+      return BigNum.clone(BigNum.ONE);
+    }
     const levelMult = getCreatorLevelMult(state.creatorLevel);
     const globalUpg = getInfiniteUpgradeMult(state.upgrades.globalIncome);
     const swarmUpg = getInfiniteUpgradeMult(state.upgrades.swarmBoost);
@@ -5669,15 +6355,19 @@
   }
 
   function getBallCap(state) {
+    if (state.mode === 'designer') {
+      return getConfig().designer.ballCap;
+    }
     const cfg = getConfig().upgrades.ballCap;
     return Math.min(cfg.maxCap, cfg.initial + state.upgrades.ballCap);
   }
 
   function getTotalOwnedBalls(state) {
     const cfg = getConfig();
+    const order = state.mode === 'designer' ? cfg.designer.ballOrder : cfg.ballOrder;
     let total = 0;
-    for (let i = 0; i < cfg.ballOrder.length; i++) {
-      const entry = state.balls[cfg.ballOrder[i]];
+    for (let i = 0; i < order.length; i++) {
+      const entry = state.balls[order[i]];
       if (entry) {
         total += entry.owned;
       }
@@ -5685,7 +6375,59 @@
     return total;
   }
 
+  function getDesignerSpeedValue(level) {
+    const u = getConfig().designer.speedUpgrade;
+    const lvl = Math.max(0, Math.min(u.maxLevel, typeof level === 'number' ? Math.floor(level) : 0));
+    return u.baseSpeed + lvl * u.speedPerLevel;
+  }
+
+  function getDesignerControlLabel(speed) {
+    const labels = getConfig().designer.controlLabels;
+    for (let i = 0; i < labels.length; i++) {
+      if (speed <= labels[i].maxSpeed) {
+        return labels[i].label;
+      }
+    }
+    return labels[labels.length - 1].label;
+  }
+
+  function getDesignerSpeedInfo(state) {
+    const u = getConfig().designer.speedUpgrade;
+    const boughtLevel = (state.upgrades && state.upgrades.speedLevel) || 0;
+    const activeLevel = Math.max(0, Math.min(boughtLevel, (state.upgrades && state.upgrades.activeSpeedLevel) || 0));
+    const speed = getDesignerSpeedValue(activeLevel);
+    return {
+      boughtLevel: boughtLevel,
+      activeLevel: activeLevel,
+      maxLevel: u.maxLevel,
+      speed: speed,
+      controlLabel: getDesignerControlLabel(speed)
+    };
+  }
+
+  function setDesignerSpeedLevel(state, level) {
+    if (state.mode !== 'designer') {
+      return { ok: false, reason: '仅原创模式支持速度档位切换' };
+    }
+    const bought = (state.upgrades && state.upgrades.speedLevel) || 0;
+    if (!Number.isInteger(level) || level < 0 || level > bought) {
+      return { ok: false, reason: '速度档位超出已解锁范围' };
+    }
+    state.upgrades.activeSpeedLevel = level;
+    const speed = getDesignerSpeedValue(level);
+    return {
+      ok: true,
+      activeLevel: level,
+      boughtLevel: bought,
+      speed: speed,
+      controlLabel: getDesignerControlLabel(speed)
+    };
+  }
+
   function getBallSpeedValue(state, ballType) {
+    if (state.mode === 'designer') {
+      return getDesignerSpeedValue((state.upgrades && state.upgrades.activeSpeedLevel) || 0);
+    }
     const cfg = getConfig();
     const ballDef = cfg.balls[ballType];
     if (!ballDef) {
@@ -5759,6 +6501,9 @@
 
   function getPortalMaxPairs(state) {
     const cfg = getConfig();
+    if (state.mode === 'designer') {
+      return cfg.designer.blocks.portal.maxPairs;
+    }
     const base = cfg.blocks.portal.effect.maxPairs;
     const upg = cfg.upgrades.blockSpecial.items.portal;
     const lvl = (state.upgrades.blockSpecial && state.upgrades.blockSpecial.portal) || 0;
@@ -5807,6 +6552,15 @@
 
   function getSimContext(state) {
     const cfg = getConfig();
+    if (state.mode === 'designer') {
+      const speed = getDesignerSpeedValue((state.upgrades && state.upgrades.activeSpeedLevel) || 0);
+      return {
+        designer: true,
+        ballSpeeds: { normal: speed },
+        goldPowerMult: getInfiniteUpgradeMult((state.upgrades && state.upgrades.goldPower) || 0),
+        portalMaxPairs: cfg.designer.blocks.portal.maxPairs
+      };
+    }
     const BigNum = BC.BigNum;
     const blockMults = {};
     for (let i = 0; i < cfg.blockOrder.length; i++) {
@@ -5870,6 +6624,16 @@
     state.coins = nextCoins;
     state.totalCoins = nextTotal;
 
+    if (state.mode === 'designer') {
+      return {
+        ok: true,
+        leveledUp: false,
+        oldLevel: 0,
+        newLevel: 0,
+        newlyUnlocked: null
+      };
+    }
+
     const oldLevel = state.creatorLevel;
     const newLevel = getCreatorLevelForTotal(state.totalCoins);
     if (newLevel > oldLevel) {
@@ -5912,7 +6676,7 @@
           return res;
         }
         totalAdded = BigNum.add(totalAdded, ev.income);
-        if (ev.type === 'hit' && state.mode === 'growth') {
+        if (ev.type === 'hit' && (state.mode === 'growth' || state.mode === 'designer')) {
           state.stats.totalHits += 1;
         }
         if (res.leveledUp) {
@@ -5932,6 +6696,34 @@
 
   function resolveUpgradeTarget(state, id) {
     const cfg = getConfig();
+    if (state.mode === 'designer') {
+      const d = cfg.designer;
+      if (id === 'designerSpeed') {
+        const lvl = (state.upgrades && state.upgrades.speedLevel) || 0;
+        return {
+          ok: true,
+          kind: 'designerSpeed',
+          milestone: 1,
+          unlockLevel: 0,
+          level: lvl,
+          maxLevel: d.speedUpgrade.maxLevel,
+          price: getPrice(d.speedUpgrade.basePrice, d.speedUpgrade.priceGrowth, lvl)
+        };
+      }
+      if (id === 'designerGoldPower') {
+        const lvl = (state.upgrades && state.upgrades.goldPower) || 0;
+        return {
+          ok: true,
+          kind: 'designerGoldPower',
+          milestone: 1,
+          unlockLevel: 0,
+          level: lvl,
+          maxLevel: Infinity,
+          price: getPrice(d.goldPowerUpgrade.basePrice, d.goldPowerUpgrade.priceGrowth, lvl)
+        };
+      }
+      return { ok: false, reason: '未知升级项' };
+    }
     const u = cfg.upgrades;
 
     if (id === 'ballCap') {
@@ -6171,6 +6963,32 @@
 
   function getItemPrice(state, category, id) {
     const cfg = getConfig();
+    if (state.mode === 'designer') {
+      const d = cfg.designer;
+      const BigNum = BC.BigNum;
+      if (category === 'block') {
+        const def = d.blocks[id];
+        if (!def) return null;
+        if (def.pricing === 'free') return BigNum.clone(BigNum.ZERO);
+        if (def.pricing === 'perPlace') return BigNum.fromNumber(def.placeCost);
+        const entry = state.blocks[id];
+        const count = entry ? entry.purchasedCount : 0;
+        return BigNum.fromNumber(def.basePrice + count * def.priceStep);
+      }
+      if (category === 'ball') {
+        if (id !== 'normal') return null;
+        const entry = state.balls[id];
+        const idx = entry ? entry.purchasedCount : 0;
+        const prices = d.ballPrices;
+        const val = idx < prices.length ? prices[idx] : prices[prices.length - 1];
+        return BigNum.fromNumber(val);
+      }
+      if (category === 'upgrade') {
+        const target = resolveUpgradeTarget(state, id);
+        return target.ok ? target.price : null;
+      }
+      return null;
+    }
     if (category === 'block') {
       const def = cfg.blocks[id];
       if (!def) return null;
@@ -6193,6 +7011,70 @@
   function canPurchase(state, category, id) {
     const cfg = getConfig();
     const BigNum = BC.BigNum;
+    if (state.mode === 'designer') {
+      const d = cfg.designer;
+      let price = null;
+      if (category === 'block') {
+        const def = d.blocks[id];
+        if (!def) {
+          return { ok: false, price: null, canAfford: false, deficit: BigNum.ZERO, reason: '原创模式不支持该方块' };
+        }
+        if (def.pricing === 'free') {
+          return { ok: false, price: BigNum.clone(BigNum.ZERO), canAfford: true, deficit: BigNum.ZERO, reason: '普通方块免费，直接摆放即可' };
+        }
+        if (def.pricing === 'perPlace') {
+          return { ok: false, price: BigNum.fromNumber(def.placeCost), canAfford: BigNum.gte(state.coins, BigNum.fromNumber(def.placeCost)), deficit: BigNum.ZERO, reason: '加分方块在摆放时自动扣费' };
+        }
+        price = getItemPrice(state, category, id);
+        if (id === 'portal') {
+          const entry = state.blocks.portal;
+          const maxCount = def.maxPairs * (def.pairPurchaseCount || 2);
+          if (entry && entry.owned >= maxCount) {
+            return { ok: false, price: price, canAfford: BigNum.gte(state.coins, price), deficit: BigNum.ZERO, reason: '传送方块已达 ' + String(def.maxPairs) + ' 对上限' };
+          }
+        }
+      } else if (category === 'ball') {
+        if (id !== 'normal') {
+          return { ok: false, price: null, canAfford: false, deficit: BigNum.ZERO, reason: '原创模式只有普通球' };
+        }
+        price = getItemPrice(state, category, id);
+        if (getTotalOwnedBalls(state) >= d.ballCap) {
+          return { ok: false, price: price, canAfford: BigNum.gte(state.coins, price), deficit: BigNum.ZERO, reason: '已到 ' + String(d.ballCap) + ' 个上限' };
+        }
+      } else if (category === 'upgrade') {
+        const target = resolveUpgradeTarget(state, id);
+        if (!target.ok) {
+          return { ok: false, price: null, canAfford: false, deficit: BigNum.ZERO, reason: target.reason };
+        }
+        price = target.price;
+        if (target.level >= target.maxLevel) {
+          return { ok: false, price: price, canAfford: false, deficit: BigNum.ZERO, reason: '该升级已满级' };
+        }
+      } else {
+        return { ok: false, price: null, canAfford: false, deficit: BigNum.ZERO, reason: '未知购买分类' };
+      }
+
+      if (!BigNum.isValid(price) || !BigNum.isValid(state.coins)) {
+        return { ok: false, price: price, canAfford: false, deficit: BigNum.ZERO, reason: '金额状态异常' };
+      }
+      if (BigNum.lt(state.coins, price)) {
+        const diff = BigNum.sub(price, state.coins);
+        return {
+          ok: false,
+          price: price,
+          canAfford: false,
+          deficit: diff.ok ? diff.value : BigNum.clone(BigNum.ZERO),
+          reason: '金币不足'
+        };
+      }
+      return {
+        ok: true,
+        price: price,
+        canAfford: true,
+        deficit: BigNum.clone(BigNum.ZERO),
+        reason: ''
+      };
+    }
     const isSandbox = state.mode === 'sandbox';
 
     let milestone = 1;
@@ -6289,7 +7171,7 @@
       return check;
     }
 
-    if (state.mode === 'growth') {
+    if (state.mode === 'growth' || state.mode === 'designer') {
       const subRes = BigNum.sub(state.coins, check.price);
       if (!subRes.ok || !BigNum.isValid(subRes.value)) {
         return { ok: false, reason: '扣款校验失败' };
@@ -6298,13 +7180,13 @@
     }
 
     if (category === 'block') {
-      const def = cfg.blocks[id];
+      const def = state.mode === 'designer' ? cfg.designer.blocks[id] : cfg.blocks[id];
       const entry = state.blocks[id];
       const grantCount = def && def.pairPurchase ? (def.pairPurchaseCount || 2) : 1;
       entry.owned += grantCount;
       entry.purchasedCount += 1;
       entry.lastPurchasePrice = BigNum.clone(check.price);
-      if (state.mode === 'growth') {
+      if (state.mode === 'growth' || state.mode === 'designer') {
         state.stats.totalPurchases += 1;
       }
       return { ok: true, price: check.price, owned: entry.owned, granted: grantCount };
@@ -6314,7 +7196,7 @@
       const entry = state.balls[id];
       entry.owned += 1;
       entry.purchasedCount += 1;
-      if (state.mode === 'growth') {
+      if (state.mode === 'growth' || state.mode === 'designer') {
         state.stats.totalPurchases += 1;
       }
       return { ok: true, price: check.price, owned: entry.owned };
@@ -6322,7 +7204,12 @@
 
     if (category === 'upgrade') {
       const target = resolveUpgradeTarget(state, id);
-      if (target.kind === 'ballCap') {
+      if (target.kind === 'designerSpeed') {
+        state.upgrades.speedLevel = (state.upgrades.speedLevel || 0) + 1;
+        state.upgrades.activeSpeedLevel = state.upgrades.speedLevel;
+      } else if (target.kind === 'designerGoldPower') {
+        state.upgrades.goldPower = (state.upgrades.goldPower || 0) + 1;
+      } else if (target.kind === 'ballCap') {
         state.upgrades.ballCap += 1;
       } else if (target.kind === 'swarmBoost') {
         state.upgrades.swarmBoost += 1;
@@ -6357,7 +7244,7 @@
         if (!state.upgrades.blockSpecial) state.upgrades.blockSpecial = {};
         state.upgrades.blockSpecial[target.subId] = (state.upgrades.blockSpecial[target.subId] || 0) + 1;
       }
-      if (state.mode === 'growth') {
+      if (state.mode === 'growth' || state.mode === 'designer') {
         state.stats.totalUpgrades += 1;
       }
       return { ok: true, price: check.price, newLevel: target.level + 1, nextSize: target.nextSize || null };
@@ -6366,9 +7253,133 @@
     return { ok: false, reason: '未知购买分类' };
   }
 
+  function canAffordDesignerPlace(state, blockType) {
+    const BigNum = BC.BigNum;
+    const def = getConfig().designer.blocks[blockType];
+    if (!def) {
+      return { ok: false, cost: BigNum.clone(BigNum.ZERO), deficit: BigNum.clone(BigNum.ZERO), reason: '原创模式不支持该方块' };
+    }
+    if (def.pricing !== 'perPlace' || !def.placeCost) {
+      return { ok: true, cost: BigNum.clone(BigNum.ZERO), deficit: BigNum.clone(BigNum.ZERO), reason: '' };
+    }
+    const costBN = BigNum.fromNumber(def.placeCost);
+    if (BigNum.lt(state.coins, costBN)) {
+      const diff = BigNum.sub(costBN, state.coins);
+      return {
+        ok: false,
+        cost: costBN,
+        deficit: diff.ok ? diff.value : BigNum.clone(BigNum.ZERO),
+        reason: '金币不足'
+      };
+    }
+    return { ok: true, cost: costBN, deficit: BigNum.clone(BigNum.ZERO), reason: '' };
+  }
+
+  function chargeDesignerPlace(state, blockType) {
+    const BigNum = BC.BigNum;
+    const check = canAffordDesignerPlace(state, blockType);
+    if (!check.ok) {
+      return check;
+    }
+    if (!BigNum.isZero(check.cost)) {
+      const subRes = BigNum.sub(state.coins, check.cost);
+      if (!subRes.ok || !BigNum.isValid(subRes.value)) {
+        return { ok: false, cost: check.cost, deficit: BigNum.clone(BigNum.ZERO), reason: '扣款校验失败' };
+      }
+      state.coins = subRes.value;
+    }
+    return { ok: true, cost: check.cost, deficit: BigNum.clone(BigNum.ZERO), reason: '' };
+  }
+
+  function refundDesignerBlock(state, blockType, hitsTaken) {
+    const BigNum = BC.BigNum;
+    const def = getConfig().designer.blocks[blockType];
+    if (!def || def.pricing !== 'perPlace' || !def.placeCost || (hitsTaken && hitsTaken > 0)) {
+      return { ok: true, refunded: BigNum.clone(BigNum.ZERO), refundedNumber: 0 };
+    }
+    const refundBN = BigNum.fromNumber(def.placeCost);
+    const nextCoins = BigNum.add(state.coins, refundBN);
+    if (!BigNum.isValid(nextCoins)) {
+      return { ok: false, refunded: BigNum.clone(BigNum.ZERO), refundedNumber: 0, reason: '退款计算非法' };
+    }
+    state.coins = nextCoins;
+    return { ok: true, refunded: refundBN, refundedNumber: def.placeCost };
+  }
+
+  function rebuildDesignerBlueprints(state, world) {
+    const BigNum = BC.BigNum;
+    if (state.mode !== 'designer' || !world || !world.designer) {
+      return { ok: false, rebuilt: 0, spent: BigNum.clone(BigNum.ZERO), spentNumber: 0, remaining: 0, reason: '仅原创模式支持重铺' };
+    }
+    const blueprints = BC.sim.getBlueprints(world);
+    const emptyBps = [];
+    for (let i = 0; i < blueprints.length; i++) {
+      const bp = blueprints[i];
+      if (!BC.sim.getBlockAt(world, bp.gx, bp.gy) && !BC.sim.isLaunchCell(world, bp.gx, bp.gy)) {
+        emptyBps.push(bp);
+      }
+    }
+
+    let rebuilt = 0;
+    let spentNum = 0;
+    let remaining = 0;
+
+    for (let i = 0; i < emptyBps.length; i++) {
+      const bp = emptyBps[i];
+      const def = getConfig().designer.blocks[bp.type];
+      if (!def) continue;
+      if (def.pricing === 'perPlace' && def.placeCost > 0) {
+        const afford = canAffordDesignerPlace(state, bp.type);
+        if (!afford.ok) {
+          remaining = emptyBps.length - i;
+          break;
+        }
+        const canPlace = BC.sim.canPlaceBlock(world, bp.gx, bp.gy, bp.type);
+        if (!canPlace.ok) {
+          continue;
+        }
+        const charged = chargeDesignerPlace(state, bp.type);
+        if (!charged.ok) {
+          remaining = emptyBps.length - i;
+          break;
+        }
+        const placed = BC.sim.placeBlock(world, bp.gx, bp.gy, bp.type, { placeSeq: bp.placeSeq });
+        if (placed.ok) {
+          rebuilt += 1;
+          spentNum += def.placeCost;
+        } else {
+          refundDesignerBlock(state, bp.type, 0);
+        }
+      } else {
+        const placed = BC.sim.placeBlock(world, bp.gx, bp.gy, bp.type, { placeSeq: bp.placeSeq });
+        if (placed.ok) {
+          rebuilt += 1;
+        }
+      }
+    }
+
+    return {
+      ok: true,
+      rebuilt: rebuilt,
+      spent: BigNum.fromNumber(spentNum),
+      spentNumber: spentNum,
+      remaining: remaining
+    };
+  }
+
   function getInventoryAvailable(state, blockType, placedCount) {
     if (state.mode === 'sandbox') {
       return Infinity;
+    }
+    if (state.mode === 'designer') {
+      const def = getConfig().designer.blocks[blockType];
+      if (!def) return 0;
+      if (def.pricing === 'free' || def.pricing === 'perPlace') {
+        return Infinity;
+      }
+      const entry = state.blocks[blockType];
+      if (!entry) return 0;
+      return Math.max(0, entry.owned - (placedCount || 0));
     }
     const entry = state.blocks[blockType];
     if (!entry) {
@@ -6378,6 +7389,9 @@
   }
 
   function sellBlock(state, blockType, placedCount) {
+    if (state.mode === 'designer') {
+      return { ok: false, reason: '原创模式没有出售功能' };
+    }
     const cfg = getConfig();
     const BigNum = BC.BigNum;
     const def = cfg.blocks[blockType];
@@ -6417,6 +7431,19 @@
 
   function isUnlocked(state, category, id) {
     const cfg = getConfig();
+    if (state.mode === 'designer') {
+      if (category === 'block') {
+        return cfg.designer.blocks[id]
+          ? { unlocked: true, milestone: 1, reason: '' }
+          : { unlocked: false, reason: '原创模式不支持该方块' };
+      }
+      if (category === 'ball') {
+        return id === 'normal'
+          ? { unlocked: true, milestone: 1, reason: '' }
+          : { unlocked: false, reason: '原创模式只有普通球' };
+      }
+      return { unlocked: false, reason: '未知分类' };
+    }
     const isSandbox = state.mode === 'sandbox';
     if (category === 'block') {
       const def = cfg.blocks[id];
@@ -6471,7 +7498,15 @@
     getInventoryAvailable,
     getAvailableSpeeds,
     isUnlocked,
-    computeUnlocksForState
+    computeUnlocksForState,
+    getDesignerSpeedValue,
+    getDesignerControlLabel,
+    getDesignerSpeedInfo,
+    setDesignerSpeedLevel,
+    canAffordDesignerPlace,
+    chargeDesignerPlace,
+    refundDesignerBlock,
+    rebuildDesignerBlueprints
   };
 })(globalThis);
 
@@ -6485,9 +7520,17 @@
   const DEFAULT_KEYS = {
     growth: 'bc_save_growth_v1',
     sandbox: 'bc_save_sandbox_v1',
+    designer: 'bc_save_designer_v1',
     settings: 'bc_save_settings_v1',
     backupPrefix: 'bc_save_backup_'
   };
+
+  function normalizeModeKey(mode, fallback) {
+    if (mode === 'sandbox' || mode === 'designer' || mode === 'growth') {
+      return mode;
+    }
+    return fallback || 'growth';
+  }
 
   const MAX_REASONABLE_EXP = 1000000;
 
@@ -6567,13 +7610,28 @@
       ? raw.tutorialDone
       : defaults.tutorialDone;
 
+    const designerTutorialDone = typeof raw.designerTutorialDone === 'boolean'
+      ? raw.designerTutorialDone
+      : defaults.designerTutorialDone;
+
+    const designerModeNoticeSeen = typeof raw.designerModeNoticeSeen === 'boolean'
+      ? raw.designerModeNoticeSeen
+      : defaults.designerModeNoticeSeen;
+
+    const lastActiveMode = (raw.lastActiveMode === 'designer' || raw.lastActiveMode === 'growth' || raw.lastActiveMode === 'sandbox')
+      ? raw.lastActiveMode
+      : null;
+
     return {
       scientificNotation: sci,
       effectLevel: effectLevel,
       autoAdjustEffects: autoAdjustEffects,
       soundEnabled: soundEnabled,
       volume: volume,
-      tutorialDone: tutorialDone
+      tutorialDone: tutorialDone,
+      designerTutorialDone: designerTutorialDone,
+      designerModeNoticeSeen: designerModeNoticeSeen,
+      lastActiveMode: lastActiveMode
     };
   }
 
@@ -6583,6 +7641,97 @@
     const base = BC.economy.createState(mode);
     if (!isPlainObject(raw)) {
       issues.push(mode + '.economy 缺失或损坏，已重置为初始状态');
+      return base;
+    }
+
+    if (mode === 'designer') {
+      const d = cfg.designer;
+      base.coins = sanitizeBigNum(raw.coins, base.coins, mode + '.economy.coins', issues);
+      base.totalCoins = sanitizeBigNum(raw.totalCoins, base.totalCoins, mode + '.economy.totalCoins', issues);
+      base.creatorLevel = 0;
+      base.gridExpandLevel = 0;
+      base.gridSize = d.gridSize;
+
+      if (isPlainObject(raw.blocks)) {
+        const rawBlockKeys = Object.keys(raw.blocks);
+        for (let i = 0; i < rawBlockKeys.length; i++) {
+          const k = rawBlockKeys[i];
+          if (!d.blocks[k]) {
+            issues.push(mode + '.economy.blocks 含非原创模式方块 ' + k + '，已丢弃');
+            continue;
+          }
+          const src = raw.blocks[k];
+          if (!isPlainObject(src)) {
+            issues.push(mode + '.economy.blocks.' + k + ' 格式非法，已使用默认值');
+            continue;
+          }
+          base.blocks[k] = {
+            owned: sanitizeNonNegInt(src.owned, 0, undefined, mode + '.economy.blocks.' + k + '.owned', issues),
+            purchasedCount: sanitizeNonNegInt(src.purchasedCount, 0, undefined, mode + '.economy.blocks.' + k + '.purchasedCount', issues),
+            lastPurchasePrice: sanitizeBigNum(src.lastPurchasePrice, BigNum.ZERO, mode + '.economy.blocks.' + k + '.lastPurchasePrice', issues)
+          };
+        }
+      } else if (raw.blocks !== undefined) {
+        issues.push(mode + '.economy.blocks 格式非法，已使用默认值');
+      }
+
+      if (isPlainObject(raw.balls)) {
+        const rawBallKeys = Object.keys(raw.balls);
+        for (let i = 0; i < rawBallKeys.length; i++) {
+          const k = rawBallKeys[i];
+          if (d.ballOrder.indexOf(k) === -1) {
+            issues.push(mode + '.economy.balls 含非原创模式小球 ' + k + '，已丢弃');
+            continue;
+          }
+          const src = raw.balls[k];
+          if (!isPlainObject(src)) {
+            issues.push(mode + '.economy.balls.' + k + ' 格式非法，已使用默认值');
+            continue;
+          }
+          base.balls[k] = {
+            owned: sanitizeNonNegInt(src.owned, d.starterBalls, d.ballCap, mode + '.economy.balls.' + k + '.owned', issues),
+            purchasedCount: sanitizeNonNegInt(src.purchasedCount, 0, d.ballCap, mode + '.economy.balls.' + k + '.purchasedCount', issues)
+          };
+        }
+      } else if (raw.balls !== undefined) {
+        issues.push(mode + '.economy.balls 格式非法，已使用默认值');
+      }
+
+      if (isPlainObject(raw.upgrades)) {
+        const ru = raw.upgrades;
+        base.upgrades.speedLevel = sanitizeNonNegInt(
+          ru.speedLevel === undefined ? 0 : ru.speedLevel,
+          0,
+          d.speedUpgrade.maxLevel,
+          mode + '.economy.upgrades.speedLevel',
+          issues
+        );
+        base.upgrades.activeSpeedLevel = sanitizeNonNegInt(
+          ru.activeSpeedLevel === undefined ? base.upgrades.speedLevel : ru.activeSpeedLevel,
+          0,
+          base.upgrades.speedLevel,
+          mode + '.economy.upgrades.activeSpeedLevel',
+          issues
+        );
+        base.upgrades.goldPower = sanitizeNonNegInt(
+          ru.goldPower === undefined ? 0 : ru.goldPower,
+          0,
+          undefined,
+          mode + '.economy.upgrades.goldPower',
+          issues
+        );
+      } else if (raw.upgrades !== undefined) {
+        issues.push(mode + '.economy.upgrades 格式非法，已使用默认值');
+      }
+
+      if (isPlainObject(raw.stats)) {
+        base.stats.totalHits = sanitizeNonNegInt(raw.stats.totalHits === undefined ? 0 : raw.stats.totalHits, 0, undefined, mode + '.economy.stats.totalHits', issues);
+        base.stats.totalPlayTime = sanitizeFiniteNonNegNumber(raw.stats.totalPlayTime === undefined ? 0 : raw.stats.totalPlayTime, 0, undefined, mode + '.economy.stats.totalPlayTime', issues);
+        base.stats.totalPurchases = sanitizeNonNegInt(raw.stats.totalPurchases === undefined ? 0 : raw.stats.totalPurchases, 0, undefined, mode + '.economy.stats.totalPurchases', issues);
+        base.stats.totalUpgrades = sanitizeNonNegInt(raw.stats.totalUpgrades === undefined ? 0 : raw.stats.totalUpgrades, 0, undefined, mode + '.economy.stats.totalUpgrades', issues);
+      }
+
+      base.unlocked = BC.economy.computeUnlocksForState('designer', 0, 0);
       return base;
     }
 
@@ -6730,11 +7879,15 @@
     const cfg = BC.config;
     const phys = cfg.physics;
     const BigNum = BC.BigNum;
-    const size = cfg.grid.sizes.indexOf(raw && raw.size) !== -1
-      ? raw.size
-      : (raw && raw.size !== undefined && issues.push(mode + '.world.size 非法，已使用默认值'), expectedSize);
+    const isDesigner = mode === 'designer';
+    const dCfg = cfg.designer;
+    const size = isDesigner
+      ? dCfg.gridSize
+      : (cfg.grid.sizes.indexOf(raw && raw.size) !== -1
+        ? raw.size
+        : (raw && raw.size !== undefined && issues.push(mode + '.world.size 非法，已使用默认值'), expectedSize));
 
-    const world = BC.sim.createWorld({ size: size, seed: 1 });
+    const world = BC.sim.createWorld({ size: size, seed: isDesigner ? 4 : 1, designer: isDesigner });
     if (!isPlainObject(raw)) {
       issues.push(mode + '.world 缺失或损坏，已重建空白场地');
       return world;
@@ -6765,9 +7918,17 @@
         if (cell === null || cell === undefined) {
           continue;
         }
-        if (!isPlainObject(cell) || typeof cell.type !== 'string' || !cfg.blocks[cell.type]) {
+        if (!isPlainObject(cell) || typeof cell.type !== 'string' || (isDesigner ? !dCfg.blocks[cell.type] : !cfg.blocks[cell.type])) {
           issues.push(mode + '.world.grid[' + String(i) + '] 含未知或损坏方块，已丢弃');
           continue;
+        }
+        if (isDesigner) {
+          const gxCell = i % size;
+          const gyCell = Math.floor(i / size);
+          if (gxCell === dCfg.launchCell.gx && gyCell === dCfg.launchCell.gy) {
+            issues.push(mode + '.world.grid[' + String(i) + '] 位于发射点，已丢弃');
+            continue;
+          }
         }
         if (world.blockCount >= maxBlocks) {
           issues.push(mode + '.world.grid 超出 90% 摆放上限，多余方块已丢弃');
@@ -6782,7 +7943,7 @@
           ? BigNum.clone(BigNum.ZERO)
           : sanitizeBigNum(cell.chargeIncome, BigNum.ZERO, mode + '.world.grid.chargeIncome', issues);
 
-        world.grid[i] = {
+        const cleanBlock = {
           type: cell.type,
           dir: typeof cell.dir === 'number' && Number.isInteger(cell.dir) ? ((cell.dir % dirMod) + dirMod) % dirMod : 0,
           param: typeof cell.param === 'number' && Number.isFinite(cell.param) ? cell.param : 0,
@@ -6791,6 +7952,37 @@
           chargeIncome: chargeIncome,
           cooldownUntil: sanitizeFiniteNonNegNumber(cell.cooldownUntil === undefined ? 0 : cell.cooldownUntil, 0, undefined, mode + '.world.grid.cooldownUntil', issues)
         };
+        if (isDesigner) {
+          const dDef = dCfg.blocks[cell.type];
+          cleanBlock.placeSeq = sanitizeNonNegInt(
+            cell.placeSeq === undefined ? world.designer.nextPlaceSeq++ : cell.placeSeq,
+            world.designer.nextPlaceSeq,
+            undefined,
+            mode + '.world.grid.placeSeq',
+            issues
+          );
+          if (world.designer.nextPlaceSeq <= cleanBlock.placeSeq) {
+            world.designer.nextPlaceSeq = cleanBlock.placeSeq + 1;
+          }
+          if (dDef.destructible) {
+            cleanBlock.maxHp = dDef.durability;
+            cleanBlock.hp = sanitizeNonNegInt(
+              cell.hp === undefined ? dDef.durability : cell.hp,
+              dDef.durability,
+              dDef.durability,
+              mode + '.world.grid.hp',
+              issues
+            );
+            cleanBlock.hitsTaken = sanitizeNonNegInt(
+              cell.hitsTaken === undefined ? Math.max(0, dDef.durability - cleanBlock.hp) : cell.hitsTaken,
+              Math.max(0, dDef.durability - cleanBlock.hp),
+              dDef.durability,
+              mode + '.world.grid.hitsTaken',
+              issues
+            );
+          }
+        }
+        world.grid[i] = cleanBlock;
         world.blockCount += 1;
         if (cell.type === 'magnet') {
           world.magnetCount += 1;
@@ -6812,8 +8004,12 @@
       let tempCount = 0;
       for (let i = 0; i < raw.balls.length; i++) {
         const b = raw.balls[i];
-        if (!isPlainObject(b) || typeof b.type !== 'string' || !cfg.balls[b.type]) {
+        if (!isPlainObject(b) || typeof b.type !== 'string' || !cfg.balls[b.type] || (isDesigner && dCfg.ballOrder.indexOf(b.type) === -1)) {
           issues.push(mode + '.world.balls[' + String(i) + '] 含未知或损坏小球，已丢弃');
+          continue;
+        }
+        if (isDesigner && world.balls.length >= dCfg.ballCap) {
+          issues.push(mode + '.world.balls 超出上限，已丢弃');
           continue;
         }
         const def = cfg.balls[b.type];
@@ -6850,7 +8046,7 @@
           dx = Math.cos(Math.PI / 4);
           dy = Math.sin(Math.PI / 4);
           issues.push(mode + '.world.balls[' + String(i) + '] 方向向量非法，已重置');
-        } else {
+        } else if (Math.abs(len - 1) > phys.epsilon) {
           dx /= len;
           dy /= len;
         }
@@ -6881,7 +8077,7 @@
         }
 
         const validSpeedType =
-          b.speedEffectType === 'accel' || b.speedEffectType === 'decel' || b.speedEffectType === 'launcher'
+          b.speedEffectType === 'accel' || b.speedEffectType === 'decel' || b.speedEffectType === 'launcher' || b.speedEffectType === 'bouncy'
             ? b.speedEffectType
             : null;
         const multBuffMult = typeof b.multBuffMult === 'number' && Number.isFinite(b.multBuffMult) && b.multBuffMult >= 1
@@ -6891,7 +8087,7 @@
           ? 0
           : sanitizeFiniteNonNegNumber(b.multBuffUntil, 0, undefined, mode + '.world.ball.multBuffUntil', issues);
 
-        world.balls.push({
+        const cleanBall = {
           id: id,
           type: b.type,
           x: x,
@@ -6899,7 +8095,7 @@
           dx: dx,
           dy: dy,
           radius: def.radius,
-          baseSpeed: typeof b.baseSpeed === 'number' && Number.isFinite(b.baseSpeed) && b.baseSpeed > 0 ? b.baseSpeed : def.speed,
+          baseSpeed: typeof b.baseSpeed === 'number' && Number.isFinite(b.baseSpeed) && b.baseSpeed > 0 ? b.baseSpeed : (isDesigner ? dCfg.speedUpgrade.baseSpeed : def.speed),
           speedCoeff: speedCoeff,
           speedEffectType: validSpeedType,
           speedCoeffUntil: sanitizeFiniteNonNegNumber(b.speedCoeffUntil === undefined ? 0 : b.speedCoeffUntil, 0, undefined, mode + '.world.ball.speedCoeffUntil', issues),
@@ -6913,14 +8109,132 @@
           lastPaidHitTime: sanitizeFiniteNonNegNumber(b.lastPaidHitTime === undefined ? world.time : b.lastPaidHitTime, world.time, undefined, mode + '.world.ball.lastPaidHitTime', issues),
           portalCooldownUntil: b.portalCooldownUntil === undefined ? 0 : sanitizeFiniteNonNegNumber(b.portalCooldownUntil, 0, undefined, mode + '.world.ball.portalCooldownUntil', issues),
           splitCounter: b.splitCounter === undefined ? 0 : sanitizeNonNegInt(b.splitCounter, 0, undefined, mode + '.world.ball.splitCounter', issues),
-          isTemp: isTemp,
-          tempRemaining: isTemp ? sanitizeFiniteNonNegNumber(b.tempRemaining === undefined ? cfg.tempBall.duration : b.tempRemaining, cfg.tempBall.duration, cfg.tempBall.duration, mode + '.world.ball.tempRemaining', issues) : 0,
+          isTemp: isDesigner ? false : isTemp,
+          tempRemaining: (!isDesigner && isTemp) ? sanitizeFiniteNonNegNumber(b.tempRemaining === undefined ? cfg.tempBall.duration : b.tempRemaining, cfg.tempBall.duration, cfg.tempBall.duration, mode + '.world.ball.tempRemaining', issues) : 0,
           hitCount: sanitizeNonNegInt(b.hitCount === undefined ? 0 : b.hitCount, 0, undefined, mode + '.world.ball.hitCount', issues)
-        });
+        };
+        if (isDesigner) {
+          cleanBall.waiting = Boolean(b.waiting);
+        }
+        world.balls.push(cleanBall);
       }
       world.nextBallId = Math.max(world.nextBallId, maxId + 1);
     } else if (raw.balls !== undefined) {
       issues.push(mode + '.world.balls 非数组，已重置');
+    }
+
+    if (isDesigner && isPlainObject(raw.designer)) {
+      const rd = raw.designer;
+      world.designer.nextLaunchTime = sanitizeFiniteNonNegNumber(
+        rd.nextLaunchTime === undefined ? 0 : rd.nextLaunchTime,
+        0,
+        undefined,
+        mode + '.world.designer.nextLaunchTime',
+        issues
+      );
+      const rawSeq = rd.nextPlaceSeq === undefined ? world.designer.nextPlaceSeq : rd.nextPlaceSeq;
+      world.designer.nextPlaceSeq = Math.max(
+        world.designer.nextPlaceSeq,
+        sanitizeNonNegInt(rawSeq, world.designer.nextPlaceSeq, undefined, mode + '.world.designer.nextPlaceSeq', issues)
+      );
+      if (Array.isArray(rd.launchQueue)) {
+        const validIds = {};
+        for (let i = 0; i < world.balls.length; i++) {
+          if (world.balls[i].waiting) validIds[world.balls[i].id] = true;
+        }
+        const cleanQ = [];
+        for (let i = 0; i < rd.launchQueue.length; i++) {
+          const qid = rd.launchQueue[i];
+          if (typeof qid === 'number' && Number.isInteger(qid) && validIds[qid] && cleanQ.indexOf(qid) === -1) {
+            cleanQ.push(qid);
+          }
+        }
+        world.designer.launchQueue = cleanQ;
+      }
+      if (Array.isArray(rd.blueprints)) {
+        const cleanBps = [];
+        const seenCell = {};
+        for (let i = 0; i < rd.blueprints.length; i++) {
+          const bp = rd.blueprints[i];
+          if (
+            isPlainObject(bp) &&
+            Number.isInteger(bp.gx) && Number.isInteger(bp.gy) &&
+            bp.gx >= 0 && bp.gx < size && bp.gy >= 0 && bp.gy < size &&
+            !(bp.gx === dCfg.launchCell.gx && bp.gy === dCfg.launchCell.gy) &&
+            typeof bp.type === 'string' && dCfg.blocks[bp.type] && dCfg.blocks[bp.type].destructible
+          ) {
+            const key = String(bp.gx) + ',' + String(bp.gy);
+            if (!seenCell[key]) {
+              seenCell[key] = true;
+              const seq = typeof bp.placeSeq === 'number' && Number.isInteger(bp.placeSeq) && bp.placeSeq >= 0
+                ? bp.placeSeq
+                : world.designer.nextPlaceSeq++;
+              if (world.designer.nextPlaceSeq <= seq) {
+                world.designer.nextPlaceSeq = seq + 1;
+              }
+              cleanBps.push({ gx: bp.gx, gy: bp.gy, type: bp.type, placeSeq: seq });
+            }
+          }
+        }
+        world.designer.blueprints = cleanBps;
+      }
+    }
+
+    if (isDesigner && isPlainObject(raw.designer)) {
+      const rd = raw.designer;
+      world.designer.nextLaunchTime = sanitizeFiniteNonNegNumber(
+        rd.nextLaunchTime === undefined ? 0 : rd.nextLaunchTime,
+        0,
+        undefined,
+        mode + '.world.designer.nextLaunchTime',
+        issues
+      );
+      const rawSeq = rd.nextPlaceSeq === undefined ? world.designer.nextPlaceSeq : rd.nextPlaceSeq;
+      world.designer.nextPlaceSeq = Math.max(
+        world.designer.nextPlaceSeq,
+        sanitizeNonNegInt(rawSeq, world.designer.nextPlaceSeq, undefined, mode + '.world.designer.nextPlaceSeq', issues)
+      );
+      if (Array.isArray(rd.launchQueue)) {
+        const validIds = {};
+        for (let i = 0; i < world.balls.length; i++) {
+          if (world.balls[i].waiting) validIds[world.balls[i].id] = true;
+        }
+        const cleanQ = [];
+        for (let i = 0; i < rd.launchQueue.length; i++) {
+          const qid = rd.launchQueue[i];
+          if (typeof qid === 'number' && Number.isInteger(qid) && validIds[qid] && cleanQ.indexOf(qid) === -1) {
+            cleanQ.push(qid);
+          }
+        }
+        world.designer.launchQueue = cleanQ;
+      }
+      if (Array.isArray(rd.blueprints)) {
+        const cleanBps = [];
+        const seenCell = {};
+        for (let i = 0; i < rd.blueprints.length; i++) {
+          const bp = rd.blueprints[i];
+          if (
+            isPlainObject(bp) &&
+            Number.isInteger(bp.gx) && Number.isInteger(bp.gy) &&
+            bp.gx >= 0 && bp.gx < size && bp.gy >= 0 && bp.gy < size &&
+            !(bp.gx === dCfg.launchCell.gx && bp.gy === dCfg.launchCell.gy) &&
+            typeof bp.type === 'string' && dCfg.blocks[bp.type] && dCfg.blocks[bp.type].destructible
+          ) {
+            const key = String(bp.gx) + ',' + String(bp.gy);
+            if (!seenCell[key]) {
+              seenCell[key] = true;
+              const seq = typeof bp.placeSeq === 'number' && Number.isInteger(bp.placeSeq) && bp.placeSeq >= 0
+                ? bp.placeSeq
+                : world.designer.nextPlaceSeq++;
+              if (world.designer.nextPlaceSeq <= seq) {
+                world.designer.nextPlaceSeq = seq + 1;
+              }
+              cleanBps.push({ gx: bp.gx, gy: bp.gy, type: bp.type, placeSeq: seq });
+            }
+          }
+        }
+        world.designer.blueprints = cleanBps;
+      }
     }
 
     if (isPlainObject(raw.stats)) {
@@ -6959,7 +8273,7 @@
         if (
           isPlainObject(c) &&
           Number.isInteger(c.gx) && Number.isInteger(c.gy) &&
-          typeof c.type === 'string' && BC.config.blocks[c.type]
+          typeof c.type === 'string' && (mode === 'designer' ? BC.config.designer.blocks[c.type] : BC.config.blocks[c.type])
         ) {
           const dirMod = BC.config.grid.directionsCount;
           const cellObj = {
@@ -7042,10 +8356,35 @@
     };
   }
 
+  function createEmptyDesignerMode() {
+    const cfg = BC.config;
+    const BigNum = BC.BigNum;
+    const econ = BC.economy.createState('designer');
+    const world = BC.sim.createWorld({ size: cfg.designer.gridSize, seed: 4, designer: true });
+    BC.sim.addBall(world, 'normal', { waiting: true });
+    return {
+      economy: econ,
+      world: world,
+      layouts: new Array(cfg.layoutSlots).fill(null),
+      offlineRate: BigNum.clone(BigNum.ZERO),
+      layoutTests: []
+    };
+  }
+
   function migrateV1ToV2(raw) {
     // v1 -> v2 平滑补齐新字段（不写入异常 issues，保留全部原有数据）
     const out = Object.assign({}, raw);
     out.version = 2;
+    return out;
+  }
+
+  function migrateV2ToV3(raw) {
+    // v2 -> v3 保留 growth / sandbox / activeMode / settings，新增全新原创模式档
+    const out = Object.assign({}, raw);
+    out.version = BC.config.saveVersion;
+    if ((isPlainObject(out.growth) || isPlainObject(out.sandbox)) && !isPlainObject(out.designer)) {
+      out.designer = createEmptyDesignerMode();
+    }
     return out;
   }
 
@@ -7068,6 +8407,10 @@
       if (migratedFrom === null) migratedFrom = 1;
       current = migrateV1ToV2(current);
     }
+    if (current.version === 2 && targetVersion > 2) {
+      if (migratedFrom === null) migratedFrom = 2;
+      current = migrateV2ToV3(current);
+    }
     return { ok: true, data: current, migratedFrom: migratedFrom };
   }
 
@@ -7085,7 +8428,7 @@
     return {
       version: cfg.saveVersion,
       savedAt: typeof savedAt === 'number' && Number.isFinite(savedAt) ? savedAt : 0,
-      activeMode: 'growth',
+      activeMode: 'designer',
       growth: {
         economy: growthEcon,
         world: growthWorld,
@@ -7100,6 +8443,7 @@
         offlineRate: BigNum.clone(BigNum.ZERO),
         layoutTests: []
       },
+      designer: createEmptyDesignerMode(),
       settings: { ...cfg.defaultSettings }
     };
   }
@@ -7112,9 +8456,10 @@
       const payload = {
         version: BC.config.saveVersion,
         savedAt: typeof bundle.savedAt === 'number' && Number.isFinite(bundle.savedAt) ? bundle.savedAt : 0,
-        activeMode: bundle.activeMode === 'sandbox' ? 'sandbox' : 'growth',
+        activeMode: normalizeModeKey(bundle.activeMode, 'designer'),
         growth: bundle.growth || null,
         sandbox: bundle.sandbox || null,
+        designer: bundle.designer || null,
         settings: bundle.settings || BC.config.defaultSettings
       };
       const text = JSON.stringify(payload);
@@ -7168,12 +8513,12 @@
     }
 
     const data = migRes.data;
-    if (!isPlainObject(data.growth) && !isPlainObject(data.sandbox)) {
+    if (!isPlainObject(data.growth) && !isPlainObject(data.sandbox) && !isPlainObject(data.designer)) {
       return {
         ok: false,
         needsBackupAndReset: true,
         reason: '存档缺少关键模式数据，需要备份原文并开新档',
-        issues: ['缺少 growth 和 sandbox 关键字段']
+        issues: ['缺少 growth、sandbox 和 designer 关键字段']
       };
     }
 
@@ -7181,6 +8526,9 @@
       const rawMode = data[modeKey];
       if (!isPlainObject(rawMode)) {
         issues.push('缺少 ' + modeKey + ' 存档块，已创建默认进度');
+        if (modeKey === 'designer') {
+          return createEmptyDesignerMode();
+        }
         const econ = BC.economy.createState(modeKey);
         const world = BC.sim.createWorld({ size: econ.gridSize, seed: modeKey === 'growth' ? 1 : 2 });
         return {
@@ -7210,9 +8558,10 @@
     const sanitized = {
       version: BC.config.saveVersion,
       savedAt: sanitizeFiniteNonNegNumber(data.savedAt === undefined ? 0 : data.savedAt, 0, undefined, 'savedAt', issues),
-      activeMode: data.activeMode === 'sandbox' ? 'sandbox' : 'growth',
+      activeMode: normalizeModeKey(data.activeMode, 'growth'),
       growth: sanitizeModeBlock('growth'),
       sandbox: sanitizeModeBlock('sandbox'),
+      designer: sanitizeModeBlock('designer'),
       settings: sanitizeSettings(data.settings, issues)
     };
 
@@ -7229,7 +8578,7 @@
     try {
       const payload = {
         version: BC.config.saveVersion,
-        mode: mode === 'sandbox' ? 'sandbox' : 'growth',
+        mode: normalizeModeKey(mode, 'growth'),
         savedAt: typeof savedAt === 'number' && Number.isFinite(savedAt) ? savedAt : 0,
         economy: modeData.economy,
         world: modeData.world,
@@ -7245,7 +8594,7 @@
 
   function parseMode(mode, rawText) {
     const BigNum = BC.BigNum;
-    const modeKey = mode === 'sandbox' ? 'sandbox' : 'growth';
+    const modeKey = normalizeModeKey(mode, 'growth');
     const issues = [];
     if (typeof rawText !== 'string' || rawText.trim().length === 0) {
       return { ok: false, needsBackupAndReset: true, reason: '模式存档为空', issues: ['模式存档为空'] };
@@ -7430,14 +8779,14 @@
     }
 
     function saveMode(mode, modeData, savedAt) {
-      const modeKey = mode === 'sandbox' ? 'sandbox' : 'growth';
+      const modeKey = normalizeModeKey(mode, 'growth');
       const ser = serializeMode(modeKey, modeData, savedAt);
       if (!ser.ok) return ser;
       return safeWrite(keys[modeKey], ser.text);
     }
 
     function loadMode(mode) {
-      const modeKey = mode === 'sandbox' ? 'sandbox' : 'growth';
+      const modeKey = normalizeModeKey(mode, 'growth');
       const readRes = safeRead(keys[modeKey]);
       if (!readRes.ok) {
         return { ok: false, notFound: false, needsBackupAndReset: false, reason: readRes.reason };
@@ -7480,7 +8829,7 @@
     }
 
     function clearMode(mode) {
-      const modeKey = mode === 'sandbox' ? 'sandbox' : 'growth';
+      const modeKey = normalizeModeKey(mode, 'growth');
       return safeRemove(keys[modeKey]);
     }
 
@@ -7557,7 +8906,8 @@
     portal: `非实体，成对自动配对传送小球且速度不变，同一球 ${blockDefs.portal.effect.cooldown} 秒冷却；落单等待配对。`,
     magnet: `实体，对 ${blockDefs.magnet.effect.radius} 格内小球施加吸引或排斥偏转，只改方向不改速度，${blockDefs.magnet.effect.strengths.length} 档强度可调。`,
     random: '按公示概率表随机触发额外金币、加速、临时球、倍率或随机转向。',
-    chain: '带动附近方块触发效果，单次连锁中每个方块最多触发一次。'
+    chain: '带动附近方块触发效果，单次连锁中每个方块最多触发一次。',
+    bouncy: '反弹小球，并让球在 1.5 秒内速度 ×1.6，一直存在，不给金币。'
   };
 
   const BALL_DESCRIPTIONS = {
@@ -7584,6 +8934,24 @@
       step: 2,
       title: '第 3 步：买第二个球',
       text: '攒够金币后，在小球栏再买一个普通球，加快赚钱节奏。'
+    }
+  ];
+
+  const DESIGNER_TUTORIAL_STEPS = [
+    {
+      step: 0,
+      title: '第 1 步：点「发射」',
+      text: '点场地正下方的「发射」，让小球按瞄准箭头的方向射出去。'
+    },
+    {
+      step: 1,
+      title: '第 2 步：摆加分方块',
+      text: '选「加分方块」，在场地上点一格摆上，看小球撞它赚金币。'
+    },
+    {
+      step: 2,
+      title: '第 3 步：买第二个球',
+      text: '攒够金币后，在「小球」里买第 2 个小球！'
     }
   ];
 
@@ -7684,6 +9052,19 @@
     const cfg = BC.config;
     const BigNum = BC.BigNum;
     const econ = BC.economy.createState(mode);
+    if (mode === 'designer') {
+      const world = BC.sim.createWorld({ size: cfg.designer.gridSize, seed: seed, designer: true });
+      for (let c = 0; c < cfg.designer.starterBalls; c++) {
+        BC.sim.addBall(world, 'normal', { waiting: true });
+      }
+      return {
+        economy: econ,
+        world: world,
+        layouts: new Array(cfg.layoutSlots).fill(null),
+        offlineRate: BigNum.clone(BigNum.ZERO),
+        layoutTests: []
+      };
+    }
     const world = BC.sim.createWorld({ size: cfg.grid.initialSize, seed: seed });
     if (mode === 'sandbox') {
       econ.balls.normal.owned = 1;
@@ -7875,7 +9256,7 @@
     }
 
     function loadModeSafe(mode, seed) {
-      const modeLabel = mode === 'sandbox' ? '自由创造模式' : '成长模式';
+      const modeLabel = mode === 'sandbox' ? '自由创造模式' : (mode === 'designer' ? '原创模式' : '成长模式');
       const rawRes = safeReadRaw(storage.keys[mode]);
       if (!rawRes.ok || rawRes.value === null || rawRes.value === undefined) {
         return { runtime: createModeRuntime(mode, makeFreshModeBundle(mode, seed)), savedAt: 0, loadedFromSave: false };
@@ -7914,12 +9295,28 @@
     const settings = loadSettingsSafe();
     const growthLoad = loadModeSafe('growth', baseSeed);
     const sandboxLoad = loadModeSafe('sandbox', typeof baseSeed === 'number' ? baseSeed + 1 : String(baseSeed) + '_sb');
+    const designerLoad = loadModeSafe('designer', typeof baseSeed === 'number' ? baseSeed + 2 : String(baseSeed) + '_ds');
     const modes = {
       growth: growthLoad.runtime,
-      sandbox: sandboxLoad.runtime
+      sandbox: sandboxLoad.runtime,
+      designer: designerLoad.runtime
     };
 
-    let activeMode = 'growth';
+    const hasLegacySave = growthLoad.loadedFromSave || sandboxLoad.loadedFromSave;
+    const hasAnySave = hasLegacySave || designerLoad.loadedFromSave;
+
+    let activeMode;
+    if (opts.initialMode === 'designer' || opts.initialMode === 'sandbox' || opts.initialMode === 'growth') {
+      activeMode = opts.initialMode;
+    } else if (!hasAnySave) {
+      activeMode = 'designer';
+    } else if (settings.lastActiveMode === 'designer' || settings.lastActiveMode === 'sandbox' || settings.lastActiveMode === 'growth') {
+      activeMode = settings.lastActiveMode;
+    } else if (hasLegacySave && !designerLoad.loadedFromSave) {
+      activeMode = growthLoad.loadedFromSave ? 'growth' : 'sandbox';
+    } else {
+      activeMode = 'designer';
+    }
     let heavyScene = null;
     let tool = { kind: 'none', blockType: null };
     let selectedCell = null;
@@ -7927,6 +9324,15 @@
     let dragLastGx = null;
     let dragLastGy = null;
     let tutorialStep = settings.tutorialDone ? 3 : 0;
+    let designerTutorialStep = settings.designerTutorialDone ? 3 : 0;
+
+    if (hasLegacySave && !designerLoad.loadedFromSave && !settings.designerModeNoticeSeen) {
+      settings.designerModeNoticeSeen = true;
+      storage.saveSettings(settings);
+      const noticeMsg = '新增了原创模式，可在『切换模式』里打开';
+      startupMessages.push(noticeMsg);
+      pushToast('info', noticeMsg);
+    }
 
     function current() {
       return activeMode === 'sandbox' && heavyScene ? heavyScene : modes[activeMode];
@@ -8110,12 +9516,150 @@
       return current().undoStack.length;
     }
 
+    function cloneDesignerBlockRecord(b) {
+      const copy = {
+        type: b.type,
+        dir: b.dir,
+        param: b.param,
+        pairId: b.pairId,
+        charge: b.charge,
+        chargeIncome: BigNum.clone(b.chargeIncome || BigNum.ZERO),
+        cooldownUntil: b.cooldownUntil
+      };
+      if (b.placeSeq !== undefined) copy.placeSeq = b.placeSeq;
+      if (b.maxHp !== undefined) {
+        copy.maxHp = b.maxHp;
+        copy.hp = b.hp;
+        copy.hitsTaken = b.hitsTaken;
+      }
+      return copy;
+    }
+
+    function undoDesignerAction(m, act) {
+      if (act.kind === 'designer_place') {
+        const curBlock = BC.sim.getBlockAt(m.world, act.gx, act.gy);
+        if (curBlock && curBlock.type === act.blockType) {
+          const rem = BC.sim.removeBlock(m.world, act.gx, act.gy);
+          if (rem.ok && curBlock.type === 'gold' && (curBlock.hitsTaken || 0) === 0) {
+            BC.economy.refundDesignerBlock(m.economy, 'gold', 0);
+          }
+        }
+        if (selectedCell && selectedCell.gx === act.gx && selectedCell.gy === act.gy) {
+          selectedCell = null;
+        }
+        const msg = '已撤销摆放';
+        pushToast('info', msg);
+        return { ok: true, reason: '', message: msg, remainingUndo: m.undoStack.length };
+      }
+
+      if (act.kind === 'designer_remove') {
+        const refundAmt = act.refundedCost || 0;
+        if (refundAmt > 0) {
+          const costBN = BigNum.fromNumber(refundAmt);
+          if (BigNum.lt(m.economy.coins, costBN)) {
+            m.undoStack.push(act);
+            const msg = '金币不足，无法撤销删除';
+            pushToast('warn', msg);
+            return { ok: false, reason: 'insufficient_coins', message: msg };
+          }
+        }
+        if (BC.sim.getBlockAt(m.world, act.gx, act.gy) || BC.sim.isLaunchCell(m.world, act.gx, act.gy)) {
+          const msg = '原位置已被占用，无法撤销删除';
+          pushToast('warn', msg);
+          return { ok: false, reason: 'occupied', message: msg };
+        }
+        if (refundAmt > 0) {
+          const subRes = BigNum.sub(m.economy.coins, BigNum.fromNumber(refundAmt));
+          if (!subRes.ok || !BigNum.isValid(subRes.value)) {
+            m.undoStack.push(act);
+            return { ok: false, reason: 'insufficient_coins', message: '金币不足，无法撤销删除' };
+          }
+          m.economy.coins = subRes.value;
+        }
+        const b = act.block;
+        const placeRes = BC.sim.placeBlock(m.world, act.gx, act.gy, b.type, {
+          dir: b.dir,
+          param: b.param,
+          hp: b.hp,
+          hitsTaken: b.hitsTaken,
+          placeSeq: b.placeSeq
+        });
+        if (!placeRes.ok) {
+          if (refundAmt > 0) {
+            m.economy.coins = BigNum.add(m.economy.coins, BigNum.fromNumber(refundAmt));
+          }
+          return { ok: false, reason: 'undo_place_failed', message: placeRes.reason || '撤销删除失败' };
+        }
+        const msg = '已撤销删除';
+        pushToast('info', msg);
+        return { ok: true, reason: '', message: msg, remainingUndo: m.undoStack.length };
+      }
+
+      if (act.kind === 'designer_move') {
+        const mv = BC.sim.moveBlock(m.world, act.toX, act.toY, act.fromX, act.fromY);
+        if (!mv.ok) {
+          return { ok: false, reason: 'undo_move_failed', message: mv.reason || '撤销移动失败' };
+        }
+        if (selectedCell && selectedCell.gx === act.toX && selectedCell.gy === act.toY) {
+          selectedCell = { gx: act.fromX, gy: act.fromY };
+        }
+        const msg = '已撤销移动';
+        pushToast('info', msg);
+        return { ok: true, reason: '', message: msg, remainingUndo: m.undoStack.length };
+      }
+
+      if (act.kind === 'designer_clear') {
+        const refundAmt = act.totalRefunded || 0;
+        if (refundAmt > 0) {
+          const costBN = BigNum.fromNumber(refundAmt);
+          if (BigNum.lt(m.economy.coins, costBN)) {
+            m.undoStack.push(act);
+            const msg = '金币不足，无法撤销清空';
+            pushToast('warn', msg);
+            return { ok: false, reason: 'insufficient_coins', message: msg };
+          }
+          const subRes = BigNum.sub(m.economy.coins, costBN);
+          if (!subRes.ok || !BigNum.isValid(subRes.value)) {
+            m.undoStack.push(act);
+            return { ok: false, reason: 'insufficient_coins', message: '金币不足，无法撤销清空' };
+          }
+          m.economy.coins = subRes.value;
+        }
+        BC.sim.clearBlocks(m.world);
+        for (let i = 0; i < act.blocks.length; i++) {
+          const item = act.blocks[i];
+          BC.sim.placeBlock(m.world, item.gx, item.gy, item.block.type, {
+            dir: item.block.dir,
+            param: item.block.param,
+            preservePairId: item.block.pairId != null,
+            pairId: item.block.pairId,
+            hp: item.block.hp,
+            hitsTaken: item.block.hitsTaken,
+            placeSeq: item.block.placeSeq
+          });
+        }
+        if (m.world.designer && Array.isArray(act.blueprints)) {
+          m.world.designer.blueprints = act.blueprints.map(function (bp) {
+            return { gx: bp.gx, gy: bp.gy, type: bp.type, placeSeq: bp.placeSeq };
+          });
+        }
+        const msg = '已撤销清空场地';
+        pushToast('info', msg);
+        return { ok: true, reason: '', message: msg, remainingUndo: m.undoStack.length };
+      }
+
+      return { ok: false, reason: 'unknown_undo', message: '无法撤销此操作' };
+    }
+
     function undo() {
       const m = current();
       if (m.undoStack.length === 0) {
         return { ok: false, reason: 'empty_stack', message: '没有可撤销的操作' };
       }
       let snap = m.undoStack.pop();
+      if (m.mode === 'designer' && snap && typeof snap.kind === 'string' && snap.kind.indexOf('designer_') === 0) {
+        return undoDesignerAction(m, snap);
+      }
       if (snap.size < m.world.size) {
         snap = expandGridSnapshot(snap, m.world.size);
       } else if (snap.size > m.world.size) {
@@ -8377,6 +9921,13 @@
       }
     }
 
+    function finishDesignerTutorialIfDone() {
+      if (designerTutorialStep >= 3 && !settings.designerTutorialDone) {
+        settings.designerTutorialDone = true;
+        saveSettingsNow();
+      }
+    }
+
     function tick(realDtSeconds) {
       if (typeof realDtSeconds !== 'number' || !Number.isFinite(realDtSeconds) || realDtSeconds <= 0) {
         return [];
@@ -8433,6 +9984,14 @@
             }
           }
         }
+        if (m.mode === 'designer' && !settings.designerTutorialDone && designerTutorialStep === 1) {
+          for (let i = 0; i < events.length; i++) {
+            if (events[i].type === 'hit' && events[i].blockType === 'gold') {
+              designerTutorialStep = 2;
+              break;
+            }
+          }
+        }
       }
 
       return events;
@@ -8440,7 +9999,7 @@
 
     function selectBlockTool(blockType) {
       const m = current();
-      const def = cfg.blocks[blockType];
+      const def = m.mode === 'designer' ? cfg.designer.blocks[blockType] : cfg.blocks[blockType];
       if (!def) {
         return { ok: false, reason: 'unknown_block', message: '未知方块类型' };
       }
@@ -8490,7 +10049,8 @@
     }
 
     function selectPlacedBlock(gx, gy) {
-      const existing = BC.sim.getBlockAt(current().world, gx, gy);
+      const m = current();
+      const existing = BC.sim.getBlockAt(m.world, gx, gy);
       if (!existing) {
         selectedCell = null;
         return { ok: true, reason: '', message: '', action: 'deselect' };
@@ -8498,7 +10058,8 @@
       tool = { kind: 'none', blockType: null };
       selectedCell = { gx: gx, gy: gy };
       selectedCatalog = { category: 'block', id: existing.type };
-      return { ok: true, reason: '', message: '已选中' + cfg.blocks[existing.type].name, action: 'select' };
+      const def = m.mode === 'designer' ? cfg.designer.blocks[existing.type] : cfg.blocks[existing.type];
+      return { ok: true, reason: '', message: '已选中' + (def ? def.name : existing.type), action: 'select' };
     }
 
     function tapCell(gx, gy) {
@@ -8511,7 +10072,36 @@
 
       if (tool.kind === 'eraser') {
         if (!existing) {
+          if (m.mode === 'designer' && BC.sim.removeBlueprintAt(m.world, gx, gy)) {
+            const bpMsg = '已清除图纸印';
+            pushToast('info', bpMsg);
+            return { ok: true, reason: '', message: bpMsg, action: 'remove_blueprint', gx: gx, gy: gy };
+          }
           return { ok: false, reason: 'empty', message: '该格没有方块' };
+        }
+        if (m.mode === 'designer') {
+          const blockCopy = cloneDesignerBlockRecord(existing);
+          const rem = BC.sim.removeBlock(m.world, gx, gy);
+          if (!rem.ok) {
+            return { ok: false, reason: 'remove_failed', message: rem.reason || '删除失败' };
+          }
+          const refundRes = BC.economy.refundDesignerBlock(m.economy, existing.type, existing.hitsTaken || 0);
+          pushUndoSnapshot(m, {
+            kind: 'designer_remove',
+            gx: gx,
+            gy: gy,
+            block: blockCopy,
+            refundedCost: refundRes.refundedNumber || 0
+          });
+          if (selectedCell && selectedCell.gx === gx && selectedCell.gy === gy) {
+            selectedCell = null;
+          }
+          const dDef = cfg.designer.blocks[existing.type];
+          const msg = refundRes.refundedNumber > 0
+            ? ('已删除' + dDef.name + '，退回 ' + String(refundRes.refundedNumber) + ' 金币')
+            : ('已删除' + (dDef ? dDef.name : existing.type));
+          pushToast('info', msg);
+          return { ok: true, reason: '', message: msg, action: 'remove', gx: gx, gy: gy, blockType: existing.type, refunded: refundRes.refundedNumber || 0 };
         }
         const snapshot = cloneGridSnapshot(m.world);
         const rem = BC.sim.removeBlock(m.world, gx, gy);
@@ -8538,6 +10128,62 @@
           pushToast('warn', unlock.reason);
           return { ok: false, reason: 'locked', message: unlock.reason };
         }
+        const placeOpts = blockType === 'portal'
+          ? { maxPortalPairs: BC.economy.getPortalMaxPairs(m.economy) }
+          : undefined;
+        if (m.mode === 'designer') {
+          const preCheck = BC.sim.canPlaceBlock(m.world, gx, gy, blockType, placeOpts);
+          if (!preCheck.ok) {
+            const msg = preCheck.reason || '无法在此摆放';
+            pushToast('warn', msg);
+            return { ok: false, reason: 'place_failed', message: msg };
+          }
+          const dDef = cfg.designer.blocks[blockType];
+          if (dDef.pricing === 'inventory') {
+            const placed = BC.sim.countPlacedBlocks(m.world, blockType);
+            const avail = BC.economy.getInventoryAvailable(m.economy, blockType, placed);
+            if (avail <= 0) {
+              const msg = '这种方块库存用完了';
+              pushToast('warn', msg);
+              return { ok: false, reason: 'no_inventory', message: msg };
+            }
+          } else if (dDef.pricing === 'perPlace') {
+            const afford = BC.economy.canAffordDesignerPlace(m.economy, blockType);
+            if (!afford.ok) {
+              const msg = '金币不够，还差 ' + formatBN(afford.deficit, settings);
+              pushToast('warn', msg);
+              return { ok: false, reason: 'insufficient_coins', deficit: afford.deficit, message: msg };
+            }
+          }
+          let paidCost = 0;
+          if (dDef.pricing === 'perPlace') {
+            const ch = BC.economy.chargeDesignerPlace(m.economy, blockType);
+            if (!ch.ok) {
+              const msg = '金币不够';
+              pushToast('warn', msg);
+              return { ok: false, reason: 'insufficient_coins', message: msg };
+            }
+            paidCost = dDef.placeCost;
+          }
+          const res = BC.sim.placeBlock(m.world, gx, gy, blockType, placeOpts);
+          if (!res.ok) {
+            if (paidCost > 0) {
+              BC.economy.refundDesignerBlock(m.economy, blockType, 0);
+            }
+            const msg = res.reason || '无法在此摆放';
+            pushToast('warn', msg);
+            return { ok: false, reason: 'place_failed', message: msg };
+          }
+          pushUndoSnapshot(m, {
+            kind: 'designer_place',
+            gx: gx,
+            gy: gy,
+            blockType: blockType,
+            paidCost: paidCost
+          });
+          const msg = '已摆放' + dDef.name;
+          return { ok: true, reason: '', message: msg, action: 'place', gx: gx, gy: gy, blockType: blockType };
+        }
         const placed = BC.sim.countPlacedBlocks(m.world, blockType);
         const avail = BC.economy.getInventoryAvailable(m.economy, blockType, placed);
         if (avail <= 0) {
@@ -8545,9 +10191,6 @@
           pushToast('warn', msg);
           return { ok: false, reason: 'no_inventory', message: msg };
         }
-        const placeOpts = blockType === 'portal'
-          ? { maxPortalPairs: BC.economy.getPortalMaxPairs(m.economy) }
-          : undefined;
         const snapshot = cloneGridSnapshot(m.world);
         const res = BC.sim.placeBlock(m.world, gx, gy, blockType, placeOpts);
         if (!res.ok) {
@@ -8588,7 +10231,9 @@
       if (fromX === toX && fromY === toY) {
         return { ok: true, reason: '', message: '' };
       }
-      const snapshot = cloneGridSnapshot(m.world);
+      const snapshot = m.mode === 'designer'
+        ? { kind: 'designer_move', fromX: fromX, fromY: fromY, toX: toX, toY: toY }
+        : cloneGridSnapshot(m.world);
       const res = BC.sim.moveBlock(m.world, fromX, fromY, toX, toY);
       if (!res.ok) {
         pushToast('warn', res.reason || '无法移动方块');
@@ -8614,6 +10259,28 @@
       if (!block) {
         selectedCell = null;
         return { ok: false, reason: 'empty', message: '该格已没有方块' };
+      }
+      if (m.mode === 'designer') {
+        const blockCopy = cloneDesignerBlockRecord(block);
+        const rem = BC.sim.removeBlock(m.world, gx, gy);
+        if (!rem.ok) {
+          return { ok: false, reason: 'remove_failed', message: rem.reason || '删除失败' };
+        }
+        const refundRes = BC.economy.refundDesignerBlock(m.economy, block.type, block.hitsTaken || 0);
+        pushUndoSnapshot(m, {
+          kind: 'designer_remove',
+          gx: gx,
+          gy: gy,
+          block: blockCopy,
+          refundedCost: refundRes.refundedNumber || 0
+        });
+        selectedCell = null;
+        const dDef = cfg.designer.blocks[block.type];
+        const msg = refundRes.refundedNumber > 0
+          ? ('已删除' + dDef.name + '，退回 ' + String(refundRes.refundedNumber) + ' 金币')
+          : ('已删除' + (dDef ? dDef.name : block.type));
+        pushToast('info', msg);
+        return { ok: true, reason: '', message: msg, action: 'remove', gx: gx, gy: gy, refunded: refundRes.refundedNumber || 0 };
       }
       const snapshot = cloneGridSnapshot(m.world);
       const rem = BC.sim.removeBlock(m.world, gx, gy);
@@ -8718,7 +10385,7 @@
 
     function buyBlock(blockType) {
       const m = current();
-      const def = cfg.blocks[blockType];
+      const def = m.mode === 'designer' ? cfg.designer.blocks[blockType] : cfg.blocks[blockType];
       if (!def) {
         return { ok: false, reason: 'unknown_block', message: '未知方块类型' };
       }
@@ -8747,6 +10414,11 @@
 
     function sellBlock(blockType) {
       const m = current();
+      if (m.mode === 'designer') {
+        const msg = '原创模式没有出售功能';
+        pushToast('info', msg);
+        return { ok: false, reason: 'designer_mode', message: msg };
+      }
       const def = cfg.blocks[blockType];
       if (!def) {
         return { ok: false, reason: 'unknown_block', message: '未知方块类型' };
@@ -8789,7 +10461,9 @@
         pushToast('warn', res.reason || '购买失败');
         return { ok: false, reason: res.reason, message: res.reason || '购买失败' };
       }
-      const addRes = BC.sim.addBall(m.world, ballType);
+      const addRes = m.mode === 'designer'
+        ? BC.sim.addBall(m.world, ballType, { waiting: true })
+        : BC.sim.addBall(m.world, ballType);
       if (!addRes.ok) {
         pushToast('warn', addRes.reason || '生成小球失败');
         return { ok: false, reason: addRes.reason, message: addRes.reason || '生成小球失败' };
@@ -8797,6 +10471,10 @@
       if (m.mode === 'growth' && !settings.tutorialDone && BC.economy.getTotalOwnedBalls(m.economy) >= 2) {
         tutorialStep = 3;
         finishTutorialIfDone();
+      }
+      if (m.mode === 'designer' && !settings.designerTutorialDone && BC.economy.getTotalOwnedBalls(m.economy) >= 2) {
+        designerTutorialStep = 3;
+        finishDesignerTutorialIfDone();
       }
       saveNow();
       const msg = m.mode === 'sandbox'
@@ -8807,6 +10485,8 @@
     }
 
     function getUpgradeLabel(upgradeId) {
+      if (upgradeId === 'designerSpeed') return '小球速度';
+      if (upgradeId === 'designerGoldPower') return '加分威力';
       if (upgradeId === 'ballCap') return '小球上限';
       if (upgradeId === 'swarmBoost') return '球群强化';
       if (upgradeId === 'globalIncome') return '全局收益';
@@ -8906,8 +10586,116 @@
       return { ok: true, reason: '', message: msg, newLevel: res.newLevel, nextSize: res.nextSize || null };
     }
 
+    function launchDesignerBalls() {
+      const m = current();
+      if (m.mode !== 'designer') {
+        return { ok: false, reason: 'not_designer', message: '仅原创模式支持发射' };
+      }
+      const res = BC.sim.launchBalls(m.world);
+      if (!res.ok) {
+        pushToast('info', res.reason || '没有待发射的小球');
+        return { ok: false, reason: 'no_waiting', message: res.reason || '没有待发射的小球' };
+      }
+      if (!settings.designerTutorialDone && designerTutorialStep === 0) {
+        designerTutorialStep = 1;
+      }
+      const msg = '已发射小球';
+      pushToast('info', msg);
+      return { ok: true, reason: '', message: msg, launched: res.launched, queued: res.queued, angleDeg: res.angleDeg };
+    }
+
+    function recallDesignerBalls() {
+      const m = current();
+      if (m.mode !== 'designer') {
+        return { ok: false, reason: 'not_designer', message: '仅原创模式支持收球' };
+      }
+      const res = BC.sim.recallBalls(m.world);
+      const msg = '已收回全部小球到发射点';
+      pushToast('info', msg);
+      return { ok: true, reason: '', message: msg, count: res.count };
+    }
+
+    function rebuildDesignerBlueprints() {
+      const m = current();
+      if (m.mode !== 'designer') {
+        return { ok: false, reason: 'not_designer', message: '仅原创模式支持重铺' };
+      }
+      const res = BC.economy.rebuildDesignerBlueprints(m.economy, m.world);
+      if (!res.ok) {
+        return { ok: false, reason: res.reason, message: res.reason || '重铺失败' };
+      }
+      saveNow();
+      let msg;
+      if (res.remaining > 0) {
+        msg = '补了 ' + String(res.rebuilt) + ' 块，花了 ' + String(res.spentNumber) + ' 金币，还有 ' + String(res.remaining) + ' 块钱不够';
+      } else if (res.rebuilt > 0) {
+        msg = '补了 ' + String(res.rebuilt) + ' 块，花了 ' + String(res.spentNumber) + ' 金币';
+      } else {
+        msg = '没有需要重铺的图纸印';
+      }
+      pushToast('info', msg);
+      return {
+        ok: true,
+        reason: '',
+        message: msg,
+        rebuilt: res.rebuilt,
+        spent: res.spent,
+        spentNumber: res.spentNumber,
+        remaining: res.remaining
+      };
+    }
+
+    function setDesignerSpeedLevel(level) {
+      const m = current();
+      if (m.mode !== 'designer') {
+        return { ok: false, reason: 'not_designer', message: '仅原创模式支持速度档位切换' };
+      }
+      const res = BC.economy.setDesignerSpeedLevel(m.economy, level);
+      if (!res.ok) {
+        pushToast('warn', res.reason || '切换失败');
+        return { ok: false, reason: 'invalid_level', message: res.reason || '切换失败' };
+      }
+      saveNow();
+      const msg = '速度已设为 ' + String(res.activeLevel) + ' 级（' + res.speed.toFixed(1) + ' 格/秒 · ' + res.controlLabel + '）';
+      pushToast('info', msg);
+      return { ok: true, reason: '', message: msg, activeLevel: res.activeLevel, speed: res.speed, controlLabel: res.controlLabel };
+    }
+
     function clearField() {
       const m = current();
+      if (m.mode === 'designer') {
+        const savedBlocks = [];
+        let totalRefunded = 0;
+        for (let i = 0; i < m.world.grid.length; i++) {
+          const b = m.world.grid[i];
+          if (b) {
+            savedBlocks.push({
+              gx: i % m.world.size,
+              gy: Math.floor(i / m.world.size),
+              block: cloneDesignerBlockRecord(b)
+            });
+            const rf = BC.economy.refundDesignerBlock(m.economy, b.type, b.hitsTaken || 0);
+            totalRefunded += rf.refundedNumber || 0;
+          }
+        }
+        const savedBps = BC.sim.getBlueprints(m.world);
+        if (savedBlocks.length > 0 || savedBps.length > 0) {
+          pushUndoSnapshot(m, {
+            kind: 'designer_clear',
+            blocks: savedBlocks,
+            blueprints: savedBps,
+            totalRefunded: totalRefunded
+          });
+        }
+        BC.sim.clearBlocks(m.world);
+        selectedCell = null;
+        saveNow();
+        const msg = totalRefunded > 0
+          ? ('已清空场地，未撞击的加分方块已退回 ' + String(totalRefunded) + ' 金币')
+          : '已清空场地';
+        pushToast('info', msg);
+        return { ok: true, reason: '', message: msg, refunded: totalRefunded };
+      }
       if (m.world.blockCount > 0) {
         pushUndoSnapshot(m);
       }
@@ -9004,9 +10792,14 @@
         return { ok: false, reason: 'empty_slot', message: '该布局槽位为空' };
       }
 
-      pushUndoSnapshot(m);
-      BC.sim.clearBlocks(m.world);
-      selectedCell = null;
+      if (m.mode === 'designer') {
+        // 先按 4.2 第 7 条清场（退回未撞过的加分方块金币）
+        clearField();
+      } else {
+        pushUndoSnapshot(m);
+        BC.sim.clearBlocks(m.world);
+        selectedCell = null;
+      }
 
       const world = m.world;
       const offset = Math.floor((world.size - slot.size) / 2);
@@ -9057,6 +10850,26 @@
         if (avail <= 0) {
           addMissing(c.type);
           continue;
+        }
+        if (m.mode === 'designer') {
+          const dDef = cfg.designer.blocks[c.type];
+          if (!dDef) {
+            addMissing(c.type);
+            continue;
+          }
+          if (dDef.pricing === 'perPlace') {
+            const afford = BC.economy.canAffordDesignerPlace(m.economy, c.type);
+            if (!afford.ok) {
+              addMissing(c.type);
+              continue;
+            }
+            const pre = BC.sim.canPlaceBlock(world, nx, ny, c.type);
+            if (!pre.ok) {
+              addMissing(c.type);
+              continue;
+            }
+            BC.economy.chargeDesignerPlace(m.economy, c.type);
+          }
         }
         const r = BC.sim.placeBlock(world, nx, ny, c.type, { dir: c.dir, param: c.param });
         if (r.ok) {
@@ -9204,6 +11017,13 @@
           offlineRate: computeOfflineRatePerSec(modes.sandbox),
           layoutTests: modes.sandbox.layoutTests
         },
+        designer: {
+          economy: modes.designer.economy,
+          world: modes.designer.world,
+          layouts: modes.designer.layouts,
+          offlineRate: BigNum.clone(BigNum.ZERO),
+          layoutTests: modes.designer.layoutTests
+        },
         settings: Object.assign({}, settings)
       };
       const enc = BC.save.encodeExport(bundle);
@@ -9243,6 +11063,7 @@
       pendingImport = validated.data;
       const g = validated.data.growth;
       const s = validated.data.sandbox;
+      const d = validated.data.designer;
       const preview = {
         version: validated.version,
         savedAt: validated.data.savedAt,
@@ -9261,7 +11082,14 @@
           blockCount: s.world.blockCount,
           ballCount: s.world.balls.length,
           layoutCount: countUsedLayouts(s.layouts)
-        }
+        },
+        designer: d ? {
+          coins: BigNum.toString(d.economy.coins),
+          coinsFormatted: formatBN(d.economy.coins, validated.data.settings),
+          blockCount: d.world.blockCount,
+          ballCount: d.world.balls.length,
+          layoutCount: countUsedLayouts(d.layouts)
+        } : null
       };
       return {
         ok: true,
@@ -9283,7 +11111,7 @@
       const data = pendingImport;
       const nowMs = nowFn();
       const tag = 'import_' + makeBackupTag();
-      for (const mode of ['growth', 'sandbox']) {
+      for (const mode of ['growth', 'sandbox', 'designer']) {
         const runtime = modes[mode];
         const serialized = BC.save.serializeMode(mode, {
           economy: runtime.economy,
@@ -9305,13 +11133,15 @@
 
       const growthWrite = storage.saveMode('growth', data.growth, nowMs);
       const sandboxWrite = growthWrite.ok && storage.saveMode('sandbox', data.sandbox, nowMs).ok;
-      const settingsWritten = sandboxWrite && storage.saveSettings(data.settings).ok;
+      const designerWrite = sandboxWrite && storage.saveMode('designer', data.designer, nowMs).ok;
+      const settingsWritten = designerWrite && storage.saveSettings(data.settings).ok;
       if (!settingsWritten) {
         const restoredGrowth = !growthWrite.ok || saveModeNow('growth').ok;
         const restoredSandbox = !sandboxWrite || saveModeNow('sandbox').ok;
+        const restoredDesigner = !designerWrite || saveModeNow('designer').ok;
         markStorageBroken();
-        if (!restoredGrowth || !restoredSandbox) disableSaving();
-        const note = restoredGrowth && restoredSandbox ? '已保留现有进度' : '原进度保留在原存档备份中，已暂停自动保存';
+        if (!restoredGrowth || !restoredSandbox || !restoredDesigner) disableSaving();
+        const note = restoredGrowth && restoredSandbox && restoredDesigner ? '已保留现有进度' : '原进度保留在原存档备份中，已暂停自动保存';
         return { ok: false, reason: 'storage_error', message: '无法写入导入存档，' + note };
       }
 
@@ -9321,15 +11151,20 @@
       storageWarning = '';
       modes.growth = createModeRuntime('growth', data.growth);
       modes.sandbox = createModeRuntime('sandbox', data.sandbox);
+      modes.designer = createModeRuntime('designer', data.designer);
       settings.scientificNotation = data.settings.scientificNotation;
       settings.effectLevel = data.settings.effectLevel;
       settings.autoAdjustEffects = data.settings.autoAdjustEffects;
       settings.soundEnabled = data.settings.soundEnabled;
       settings.volume = data.settings.volume;
       settings.tutorialDone = data.settings.tutorialDone;
+      settings.designerTutorialDone = Boolean(data.settings.designerTutorialDone);
+      settings.designerModeNoticeSeen = Boolean(data.settings.designerModeNoticeSeen);
+      settings.lastActiveMode = data.settings.lastActiveMode || null;
       tutorialStep = settings.tutorialDone ? 3 : 0;
+      designerTutorialStep = settings.designerTutorialDone ? 3 : 0;
       heavyScene = null;
-      activeMode = data.activeMode === 'sandbox' ? 'sandbox' : 'growth';
+      activeMode = (data.activeMode === 'sandbox' || data.activeMode === 'designer') ? data.activeMode : 'growth';
       tool = { kind: 'none', blockType: null };
       selectedCell = null;
       dragLastGx = null;
@@ -9550,16 +11385,17 @@
       const durationSec = cfg.science.layoutTestDurationSeconds;
       const totalSteps = durationSec * cfg.physics.stepsPerSecond;
       const customLabel = typeof testOpts.label === 'string' ? testOpts.label.trim().slice(0, cfg.layoutNameMaxLength) : '';
-      for (const mode of ['growth', 'sandbox']) {
+      for (const mode of ['growth', 'sandbox', 'designer']) {
         for (const rec of modes[mode].layoutTests) layoutTestSeq = Math.max(layoutTestSeq, rec.id);
       }
 
       // 构建独立纯净世界副本：保留网格布局（重置充能与冷却），用固定种子按当前永久球重生
-      const simWorld = BC.sim.createWorld({ size: m.world.size, seed: seed });
+      const isDesignerTest = m.mode === 'designer';
+      const simWorld = BC.sim.createWorld({ size: m.world.size, seed: seed, designer: isDesignerTest });
       for (let i = 0; i < m.world.grid.length; i++) {
         const b = m.world.grid[i];
         if (b) {
-          simWorld.grid[i] = {
+          const copy = {
             type: b.type,
             dir: b.dir,
             param: b.param,
@@ -9568,6 +11404,15 @@
             chargeIncome: BigNum.clone(BigNum.ZERO),
             cooldownUntil: 0
           };
+          if (isDesignerTest) {
+            copy.placeSeq = b.placeSeq;
+            if (b.maxHp !== undefined) {
+              copy.maxHp = b.maxHp;
+              copy.hp = b.hp;
+              copy.hitsTaken = b.hitsTaken;
+            }
+          }
+          simWorld.grid[i] = copy;
           simWorld.blockCount += 1;
           if (b.type === 'magnet') simWorld.magnetCount += 1;
         }
@@ -9586,8 +11431,11 @@
         const bt = cfg.ballOrder[i];
         const cnt = permCounts[bt] || 0;
         for (let c = 0; c < cnt; c++) {
-          BC.sim.addBall(simWorld, bt);
+          BC.sim.addBall(simWorld, bt, isDesignerTest ? { waiting: true } : undefined);
         }
+      }
+      if (isDesignerTest) {
+        BC.sim.launchBalls(simWorld);
       }
 
       const ctx = BC.economy.getSimContext(m.economy);
@@ -9784,7 +11632,7 @@
     }
 
     function switchMode(targetMode) {
-      const next = targetMode === 'sandbox' ? 'sandbox' : 'growth';
+      const next = (targetMode === 'sandbox' || targetMode === 'designer') ? targetMode : 'growth';
       if (next === activeMode) {
         return { ok: true, reason: '', message: '' };
       }
@@ -9793,18 +11641,20 @@
       current().science.selectedBallId = null;
       heavyScene = null;
       activeMode = next;
+      settings.lastActiveMode = activeMode;
+      saveSettingsNow();
       tool = { kind: 'none', blockType: null };
       selectedCell = null;
       dragLastGx = null;
       dragLastGy = null;
-      const msg = next === 'sandbox' ? '已切换到自由创造模式' : '已切换到成长模式';
+      const msg = next === 'sandbox' ? '已切换到自由创造模式' : (next === 'designer' ? '已切换到原创模式' : '已切换到成长模式');
       pushToast('info', msg);
       return { ok: true, reason: '', message: msg, mode: activeMode };
     }
 
     function resetSave(scope) {
       const target = scope === 'all' ? 'all' : activeMode;
-      const toReset = target === 'all' ? ['growth', 'sandbox'] : [activeMode];
+      const toReset = target === 'all' ? ['growth', 'sandbox', 'designer'] : [activeMode];
       if (toReset.includes('sandbox')) heavyScene = null;
       for (let i = 0; i < toReset.length; i++) {
         const mk = toReset[i];
@@ -9814,7 +11664,9 @@
         }
         const seedForMode = mk === 'growth'
           ? baseSeed
-          : (typeof baseSeed === 'number' ? baseSeed + 1 : String(baseSeed) + '_sb');
+          : (mk === 'sandbox'
+            ? (typeof baseSeed === 'number' ? baseSeed + 1 : String(baseSeed) + '_sb')
+            : (typeof baseSeed === 'number' ? baseSeed + 2 : String(baseSeed) + '_ds'));
         modes[mk] = createModeRuntime(mk, makeFreshModeBundle(mk, seedForMode));
         saveModeNow(mk);
       }
@@ -9871,6 +11723,14 @@
     }
 
     function skipTutorialStep() {
+      if (activeMode === 'designer') {
+        if (settings.designerTutorialDone) {
+          return { ok: true, reason: '', message: '' };
+        }
+        designerTutorialStep = Math.min(3, designerTutorialStep + 1);
+        finishDesignerTutorialIfDone();
+        return { ok: true, reason: '', message: designerTutorialStep >= 3 ? '已完成新手引导' : '' };
+      }
       if (settings.tutorialDone) {
         return { ok: true, reason: '', message: '' };
       }
@@ -9880,6 +11740,12 @@
     }
 
     function skipTutorial() {
+      if (activeMode === 'designer') {
+        designerTutorialStep = 3;
+        settings.designerTutorialDone = true;
+        saveSettingsNow();
+        return { ok: true, reason: '', message: '已跳过引导提示' };
+      }
       tutorialStep = 3;
       settings.tutorialDone = true;
       saveSettingsNow();
@@ -10044,7 +11910,7 @@
         const check = BC.economy.canPurchase(econ, 'upgrade', id);
         const isMaxed = maxLevel !== Infinity && level >= maxLevel;
         const requiredLevel = typeof extraUnlockLevel === 'number' ? extraUnlockLevel : 0;
-        const unlocked = isSandbox || econ.creatorLevel >= requiredLevel;
+        const unlocked = isSandbox || m.mode === 'designer' || econ.creatorLevel >= requiredLevel;
         let unlockText = unlocked ? '' : (String(requiredLevel) + ' 级解锁');
         if (isMaxed) {
           unlockText = '已满级';
@@ -10074,6 +11940,40 @@
           deficitFormatted: deficitFormatted,
           reason: check.reason
         });
+      }
+
+      if (m.mode === 'designer') {
+        const spInfo = BC.economy.getDesignerSpeedInfo(econ);
+        const nextSpeed = BC.economy.getDesignerSpeedValue(Math.min(spInfo.boughtLevel + 1, spInfo.maxLevel));
+        pushItem(
+          'designerSpeed',
+          'general',
+          '小球速度',
+          spInfo.boughtLevel >= spInfo.maxLevel
+            ? ('当前 ' + spInfo.speed.toFixed(1) + ' 格/秒（' + spInfo.controlLabel + '，已满级）')
+            : ('当前 ' + spInfo.speed.toFixed(1) + ' → ' + nextSpeed.toFixed(1) + ' 格/秒（' + spInfo.controlLabel + '）'),
+          spInfo.boughtLevel,
+          spInfo.maxLevel,
+          0
+        );
+        const gpLvl = (econ.upgrades && econ.upgrades.goldPower) || 0;
+        const gpCur = BC.economy.getInfiniteUpgradeMult(gpLvl);
+        const gpNext = BC.economy.getInfiniteUpgradeMult(gpLvl + 1);
+        const goldBase = cfg.designer.blocks.gold.baseIncome;
+        const curRaw = BigNum.mulNumber(gpCur, goldBase);
+        const nextRaw = BigNum.mulNumber(gpNext, goldBase);
+        const curIncomeBN = curRaw.e < 15 ? BigNum.fromNumber(Math.round(BigNum.toNumber(curRaw))) : curRaw;
+        const nextIncomeBN = nextRaw.e < 15 ? BigNum.fromNumber(Math.round(BigNum.toNumber(nextRaw))) : nextRaw;
+        pushItem(
+          'designerGoldPower',
+          'general',
+          '加分威力',
+          '加分方块每撞一下给 ' + formatBN(curIncomeBN, settings) + ' 金币（下一级 ' + formatBN(nextIncomeBN, settings) + '）',
+          gpLvl,
+          Infinity,
+          0
+        );
+        return list;
       }
 
       // 1. 通用与自动化、连锁/能量专项升级
@@ -10358,6 +12258,7 @@
       const econ = m.economy;
       const world = m.world;
       const isSandbox = m.mode === 'sandbox';
+      const isDesigner = m.mode === 'designer';
 
       const incomePerSecBN = computeIncomePerSecond(m);
       const globalMultBN = BC.economy.getGlobalMultiplier(econ);
@@ -10384,6 +12285,8 @@
       let levelHint = '';
       if (isSandbox) {
         levelHint = '自由创造模式不计入成长等级';
+      } else if (isDesigner) {
+        levelHint = '原创模式无等级系统';
       } else if (curLevel === 0) {
         levelHint = '再赚 ' + formatBN(remainingBN, settings) + ' 金币升到 1 级，解锁金币方块';
       } else {
@@ -10400,31 +12303,32 @@
         return { id: row.id, label: row.label, weight: row.weight, percent: String(row.weight) + '%' };
       });
 
-      // 方块列表（全部 12 种）
+      // 方块列表（原创模式 4 种，其他模式 12 种）
       const blocks = [];
-      for (let i = 0; i < cfg.blockOrder.length; i++) {
-        const id = cfg.blockOrder[i];
-        const def = cfg.blocks[id];
+      const blockIds = isDesigner ? cfg.designer.blockOrder : cfg.blockOrder;
+      for (let i = 0; i < blockIds.length; i++) {
+        const id = blockIds[i];
+        const def = isDesigner ? cfg.designer.blocks[id] : cfg.blocks[id];
         const entry = econ.blocks[id];
         const placed = BC.sim.countPlacedBlocks(world, id);
         const avail = BC.economy.getInventoryAvailable(econ, id, placed);
         const unlock = BC.economy.isUnlocked(econ, 'block', id);
-        const comingSoon = def.milestone > cfg.currentMilestone;
+        const comingSoon = !isDesigner && def.milestone > cfg.currentMilestone;
         const buyCheck = BC.economy.canPurchase(econ, 'block', id);
         const nextPriceBN = buyCheck.price || BigNum.ZERO;
 
         const unitDiv = def.pairPurchase ? (def.pairPurchaseCount || 2) : 1;
         let refundBN = BigNum.clone(BigNum.ZERO);
-        if (!isSandbox && entry && !BigNum.isZero(entry.lastPurchasePrice)) {
+        if (!isSandbox && !isDesigner && entry && !BigNum.isZero(entry.lastPurchasePrice)) {
           refundBN = BigNum.mulNumber(entry.lastPurchasePrice, cfg.starter.sellRefundRatio / unitDiv);
         }
         const refundFormatted = formatBN(refundBN, settings);
-        const canSell = !isSandbox && !comingSoon && avail > 0;
+        const canSell = !isSandbox && !isDesigner && !comingSoon && avail > 0;
         let sellDisabledReason = '';
-        if (!isSandbox && !canSell) {
+        if (!isSandbox && !isDesigner && !canSell) {
           sellDisabledReason = entry && entry.owned > 0 ? '库存里没有可卖的，先收回' : '还没有这种方块可卖';
         }
-        const incLvl = econ.upgrades.blockIncome[id] || 0;
+        const incLvl = (!isDesigner && econ.upgrades.blockIncome && econ.upgrades.blockIncome[id]) || 0;
         const incMultBN = BC.economy.getInfiniteUpgradeMult(incLvl);
 
         let unlockText = '';
@@ -10434,23 +12338,34 @@
           unlockText = String(def.unlockLevel) + ' 级解锁';
         }
 
+        const availText = isSandbox
+          ? '无限'
+          : (isDesigner
+            ? (def.pricing === 'free' ? '免费' : (def.pricing === 'perPlace' ? ('每块 ' + String(def.placeCost)) : String(avail)))
+            : String(avail));
+
         const blockItem = {
           id: id,
           name: def.name,
           description: BLOCK_DESCRIPTIONS[id] || '',
-          milestone: def.milestone,
+          milestone: isDesigner ? 1 : def.milestone,
           comingSoon: comingSoon,
-          unlockLevel: def.unlockLevel,
+          unlockLevel: isDesigner ? 0 : def.unlockLevel,
           unlocked: unlock.unlocked,
           unlockText: unlockText,
           baseIncome: def.baseIncome,
           pairPurchase: Boolean(def.pairPurchase),
-          owned: isSandbox ? null : (entry ? entry.owned : 0),
+          pricing: isDesigner ? def.pricing : 'inventory',
+          placeCost: isDesigner ? (def.placeCost || 0) : 0,
+          destructible: isDesigner ? Boolean(def.destructible) : false,
+          maxPairs: isDesigner && def.maxPairs ? def.maxPairs : null,
+          isMaxPairs: Boolean(isDesigner && def.maxPairs && entry && entry.owned >= def.maxPairs * 2),
+          owned: (isSandbox || (isDesigner && def.pricing !== 'inventory')) ? null : (entry ? entry.owned : 0),
           placed: placed,
-          available: isSandbox ? null : avail,
-          availableText: isSandbox ? '无限' : String(avail),
+          available: (isSandbox || (isDesigner && def.pricing !== 'inventory')) ? null : avail,
+          availableText: availText,
           nextPrice: BigNum.toString(nextPriceBN),
-          nextPriceFormatted: isSandbox ? '免费' : formatBN(nextPriceBN, settings),
+          nextPriceFormatted: isSandbox ? '免费' : (isDesigner && def.pricing === 'free' ? '免费' : formatBN(nextPriceBN, settings)),
           canBuy: buyCheck.ok,
           canAfford: buyCheck.canAfford,
           deficit: BigNum.toString(buyCheck.deficit || BigNum.ZERO),
@@ -10459,7 +12374,7 @@
           sellRefundFormatted: refundFormatted,
           canSell: canSell,
           sellDisabledReason: sellDisabledReason,
-          sellRefundIsZero: !isSandbox && BigNum.isZero(refundBN),
+          sellRefundIsZero: !isSandbox && !isDesigner && BigNum.isZero(refundBN),
           sellButtonText: '卖出返还 ' + refundFormatted,
           incomeUpgradeLevel: incLvl,
           incomeMultFormatted: formatMult(incMultBN, settings)
@@ -10470,14 +12385,15 @@
         blocks.push(blockItem);
       }
 
-      // 小球列表（全部 6 种）
+      // 小球列表（原创模式 1 种，其他模式 6 种）
       const balls = [];
-      for (let i = 0; i < cfg.ballOrder.length; i++) {
-        const id = cfg.ballOrder[i];
+      const ballIds = isDesigner ? cfg.designer.ballOrder : cfg.ballOrder;
+      for (let i = 0; i < ballIds.length; i++) {
+        const id = ballIds[i];
         const def = cfg.balls[id];
         const entry = econ.balls[id];
         const unlock = BC.economy.isUnlocked(econ, 'ball', id);
-        const comingSoon = def.milestone > cfg.currentMilestone;
+        const comingSoon = !isDesigner && def.milestone > cfg.currentMilestone;
         const buyCheck = BC.economy.canPurchase(econ, 'ball', id);
         const nextPriceBN = buyCheck.price || BigNum.ZERO;
         const capped = BC.economy.getTotalOwnedBalls(econ) >= ballCap;
@@ -10499,12 +12415,12 @@
           id: id,
           name: def.name,
           description: BALL_DESCRIPTIONS[id] || '',
-          milestone: def.milestone,
+          milestone: isDesigner ? 1 : def.milestone,
           comingSoon: comingSoon,
-          unlockLevel: def.unlockLevel,
+          unlockLevel: isDesigner ? 0 : def.unlockLevel,
           unlocked: unlock.unlocked,
           unlockText: unlockText,
-          baseSpeed: def.speed,
+          baseSpeed: isDesigner ? cfg.designer.speedUpgrade.baseSpeed : def.speed,
           currentSpeed: Number(BC.economy.getBallSpeedValue(econ, id).toFixed(2)),
           radius: def.radius,
           baseIncomeCoeff: def.incomeCoeff,
@@ -10571,7 +12487,11 @@
             sellRefundFormatted: bInfo ? bInfo.sellRefundFormatted : '0',
             sellButtonText: bInfo ? bInfo.sellButtonText : '卖出返还 0',
             hits: cellStat ? cellStat.hits : 0,
-            totalIncomeFormatted: cellStat ? formatBN(cellStat.income, settings) : '0'
+            totalIncomeFormatted: cellStat ? formatBN(cellStat.income, settings) : '0',
+            hp: typeof cellBlock.hp === 'number' ? cellBlock.hp : 0,
+            maxHp: typeof cellBlock.maxHp === 'number' ? cellBlock.maxHp : 0,
+            pricing: bInfo ? bInfo.pricing : 'inventory',
+            destructible: bInfo ? bInfo.destructible : false
           };
 
           if (cellBlock.type === 'launcher') {
@@ -10623,12 +12543,45 @@
         );
       }
 
-      const tutorialActive = !settings.tutorialDone && tutorialStep < TUTORIAL_STEPS.length && activeMode === 'growth';
+      const isDesignerTutorial = activeMode === 'designer';
+      const activeTutSteps = isDesignerTutorial ? DESIGNER_TUTORIAL_STEPS : TUTORIAL_STEPS;
+      const activeTutStep = isDesignerTutorial ? designerTutorialStep : tutorialStep;
+      const tutorialActive = isDesignerTutorial
+        ? (!settings.designerTutorialDone && designerTutorialStep < DESIGNER_TUTORIAL_STEPS.length)
+        : (!settings.tutorialDone && tutorialStep < TUTORIAL_STEPS.length && activeMode === 'growth');
+
+      let designerVM = null;
+      if (isDesigner) {
+        let waitingCount = 0;
+        for (let i = 0; i < world.balls.length; i++) {
+          if (world.balls[i].waiting) waitingCount += 1;
+        }
+        const spInfo = BC.economy.getDesignerSpeedInfo(econ);
+        const gpLvl = (econ.upgrades && econ.upgrades.goldPower) || 0;
+        const gpMult = BC.economy.getInfiniteUpgradeMult(gpLvl);
+        const goldRaw = BigNum.mulNumber(gpMult, cfg.designer.blocks.gold.baseIncome);
+        const goldIncomeBN = goldRaw.e < 15 ? BigNum.fromNumber(Math.round(BigNum.toNumber(goldRaw))) : goldRaw;
+        designerVM = {
+          launchCell: world.designer ? { gx: world.designer.launchGx, gy: world.designer.launchGy } : cfg.designer.launchCell,
+          aimAngleDeg: BC.sim.getAimAngleDeg(world.time),
+          waitingCount: waitingCount,
+          flyingCount: world.balls.length - waitingCount,
+          totalBalls: world.balls.length,
+          ballCap: cfg.designer.ballCap,
+          canLaunch: waitingCount > 0,
+          canRecall: (world.balls.length - waitingCount) > 0,
+          blueprintCount: world.designer ? world.designer.blueprints.length : 0,
+          speedInfo: spInfo,
+          goldPowerLevel: gpLvl,
+          goldHitIncomeFormatted: formatBN(goldIncomeBN, settings)
+        };
+      }
 
       return {
         version: cfg.version,
         mode: activeMode,
-        modeLabel: isSandbox ? '自由创造' : '成长模式',
+        modeLabel: isSandbox ? '自由创造' : (isDesigner ? '原创模式' : '成长模式'),
+        designer: designerVM,
         paused: m.paused,
         speedScale: m.paused ? 0 : m.speedScale,
         activeSpeedScale: m.speedScale,
@@ -10700,15 +12653,17 @@
           effectLevel: settings.effectLevel,
           autoAdjustEffects: settings.autoAdjustEffects,
           soundEnabled: settings.soundEnabled,
-          volume: settings.volume
+          volume: settings.volume,
+          designerTutorialDone: settings.designerTutorialDone,
+          designerModeNoticeSeen: settings.designerModeNoticeSeen
         },
         storageAvailable: storageAvailable,
         storageWarning: storageWarning,
         tutorial: {
           active: tutorialActive,
-          step: tutorialStep,
-          current: tutorialActive ? TUTORIAL_STEPS[tutorialStep] : null,
-          totalSteps: TUTORIAL_STEPS.length
+          step: activeTutStep,
+          current: tutorialActive ? activeTutSteps[activeTutStep] : null,
+          totalSteps: activeTutSteps.length
         },
         toast: lastToast ? Object.assign({}, lastToast) : null,
         startupMessages: startupMessages.slice(),
@@ -10772,6 +12727,10 @@
       sellBlock: sellBlock,
       buyBall: buyBall,
       buyUpgrade: buyUpgrade,
+      launchDesignerBalls: launchDesignerBalls,
+      recallDesignerBalls: recallDesignerBalls,
+      rebuildDesignerBlueprints: rebuildDesignerBlueprints,
+      setDesignerSpeedLevel: setDesignerSpeedLevel,
       clearField: clearField,
       setPaused: setPaused,
       togglePause: togglePause,
@@ -10877,7 +12836,11 @@
     sound('load-layout', '载入布局', '成功载入布局槽位时响。', 'ui'),
     sound('clear-field', '清空场地', '确认清空场地并完成时响。', 'ui'),
     sound('import-save', '导入成功', '确认导入的存档写入成功时响。', 'ui'),
-    sound('toggle', '开关和标签', '切换设置、工具、模式或标签时轻响，也用于确认音量。', 'ui')
+    sound('toggle', '开关和标签', '切换设置、工具、模式或标签时轻响，也用于确认音量。', 'ui'),
+    sound('hit-bouncy', '弹性方块', '原创模式小球撞上弹性方块时响。', 'collide'),
+    sound('block-break', '方块碎裂', '原创模式普通或加分方块撞碎时响。', 'special'),
+    sound('designer-launch', '发射小球', '原创模式点击发射小球时响。', 'ui'),
+    sound('designer-recall', '收球', '原创模式点击收球时响。', 'ui')
   ];
 
   const BALL_TIMBRES = {
@@ -11262,12 +13225,14 @@
         if (!events.length) return;
         const launches = new Set();
         const bursts = new Set();
+        const breaks = new Set();
         const changedEffects = new Set();
         const key = (event) => [event.time, event.ballId, event.gx, event.gy].join(':');
         const ballKey = (event) => [event.time, event.ballId].join(':');
         for (const event of events) {
           if (event.type === 'launch') launches.add(key(event));
           if (event.type === 'energy_burst') bursts.add(key(event));
+          if (event.type === 'block_break') breaks.add(key(event));
           if (event.type === 'effect_start' || event.type === 'effect_refresh') changedEffects.add(ballKey(event));
         }
 
@@ -11284,9 +13249,9 @@
 
           switch (event.type) {
             case 'hit': {
-              id = BLOCK_IDS[blockType];
+              id = blockType === 'bouncy' ? 'hit-bouncy' : BLOCK_IDS[blockType];
               if (blockType === 'portal' || blockType === 'random' || launches.has(key(event)) ||
-                  bursts.has(key(event))) {
+                  bursts.has(key(event)) || breaks.has(key(event))) {
                 id = null;
               } else if (blockType === 'split') {
                 const next = events[i + 1];
@@ -11323,6 +13288,9 @@
             case 'energy_burst':
               id = 'energy-burst';
               blockType = 'energy';
+              break;
+            case 'block_break':
+              id = 'block-break';
               break;
             case 'wall':
               id = 'wall';
@@ -11536,6 +13504,7 @@
     const floaters = new Map();
     const trails = new Map();
     const flashes = new Map();
+    const bounces = new Map();
     const marks = [];
     let effectLevel = BC.config.defaultSettings.effectLevel;
     let clock = 0;
@@ -11550,6 +13519,7 @@
       particles.length = 0;
       trails.clear();
       flashes.clear();
+      bounces.clear();
       marks.length = 0;
     }
 
@@ -11587,6 +13557,33 @@
       floater.text = '+' + BC.BigNum.format(floater.amount, { scientific });
     }
 
+    function addRefundFloater(gx, gy, amountNumber, scientific) {
+      if (!amountNumber || amountNumber <= 0) return;
+      const key = 'refund:' + gx + ',' + gy + ':' + clock.toFixed(3);
+      const amountBN = BC.BigNum.fromNumber(amountNumber);
+      floaters.set(key, {
+        gx, gy,
+        amount: amountBN,
+        age: 0,
+        duration: cfg.coinSeconds,
+        mergeUntil: clock,
+        text: '+' + BC.BigNum.format(amountBN, { scientific })
+      });
+    }
+
+    function burstBreak(event) {
+      const x = event.gx + 0.5;
+      const y = event.gy + 0.5;
+      const count = (cfg.particlesPerBreak && cfg.particlesPerBreak[effectLevel]) || cfg.particlesPerHit[effectLevel];
+      for (let i = 0; i < count && particles.length < cfg.particleCap; i += 1) {
+        const angle = (i / Math.max(1, count)) * Math.PI * 2 + random() * 0.5;
+        const speed = 1.6 + random() * 3.4;
+        particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          blockType: event.blockType, size: 1.8 + random() * 2.2, age: 0, duration: 0.28 + random() * 0.24 });
+      }
+      addMark('shatter', x, y, { blockType: event.blockType });
+    }
+
     function burst(event) {
       const x = event.gx + 0.5 + (event.normal?.x || 0) * 0.42;
       const y = event.gy + 0.5 + (event.normal?.y || 0) * 0.42;
@@ -11613,7 +13610,14 @@
           case 'hit':
             flashes.set(event.gx + ',' + event.gy, { gx: event.gx, gy: event.gy,
               blockType: event.blockType, age: 0, duration: cfg.flashSeconds });
+            if (event.blockType === 'bouncy') {
+              bounces.set(event.gx + ',' + event.gy, { gx: event.gx, gy: event.gy,
+                age: 0, duration: cfg.bouncySeconds || 0.22 });
+            }
             burst(event);
+            break;
+          case 'block_break':
+            burstBreak(event);
             break;
           case 'chain_hit':
             addMark('chain', event.fromGx + 0.5, event.fromGy + 0.5,
@@ -11669,6 +13673,10 @@
         flash.age += dt;
         if (flash.age >= flash.duration) flashes.delete(key);
       }
+      for (const [key, bounce] of bounces) {
+        bounce.age += dt;
+        if (bounce.age >= bounce.duration) bounces.delete(key);
+      }
       for (let i = marks.length - 1; i >= 0; i -= 1) {
         marks[i].age += dt;
         if (marks[i].age >= marks[i].duration) marks.splice(i, 1);
@@ -11681,7 +13689,7 @@
       return { particleCount: particles.length, floaterCount: floaters.size, trailPointCount, effectLevel };
     }
 
-    return { particles, floaters, trails, flashes, marks, reset, setLevel, addCellRipple, ingestEvents, update, getSummary };
+    return { particles, floaters, trails, flashes, bounces, marks, reset, setLevel, addCellRipple, addRefundFloater, ingestEvents, update, getSummary };
   }
 
   BC.effects = { createEffects };
@@ -11783,6 +13791,13 @@
       accent: '#f1f5f9',
       glow: 'rgba(203, 213, 225, 0.45)',
       particle: '#cbd5e1'
+    },
+    bouncy: {
+      fill: '#0c3b2e',
+      stroke: '#4ade80',
+      accent: '#bbf7d0',
+      glow: 'rgba(74, 222, 128, 0.5)',
+      particle: '#4ade80'
     }
   };
 
@@ -12034,6 +14049,23 @@
       ctx.rotate(Math.PI / 4);
       drawCapsule(ctx, half, rad);
       ctx.restore();
+    } else if (type === 'bouncy') {
+      // 弹簧波纹 + 上下弹性弧线，一眼看出有弹性
+      const w = size * 0.22;
+      const h = size * 0.2;
+      ctx.beginPath();
+      ctx.moveTo(cx - w * 0.7, cy - h);
+      ctx.lineTo(cx + w * 0.7, cy - h * 0.45);
+      ctx.lineTo(cx - w * 0.7, cy + h * 0.1);
+      ctx.lineTo(cx + w * 0.7, cy + h * 0.65);
+      ctx.lineTo(cx - w * 0.4, cy + h);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy, size * 0.31, -Math.PI * 0.72, -Math.PI * 0.28);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy, size * 0.31, Math.PI * 0.28, Math.PI * 0.72);
+      ctx.stroke();
     }
     ctx.restore();
   }
@@ -12095,7 +14127,7 @@
     const by = y + pad;
     const bw = cellSize - pad * 2;
     const bh = cellSize - pad * 2;
-    const radius = Math.max(2, cellSize * 0.16);
+    const radius = type === 'bouncy' ? Math.max(4, cellSize * 0.3) : Math.max(2, cellSize * 0.16);
 
     ctx.save();
     if (alpha != null && alpha < 1) {
@@ -12108,7 +14140,55 @@
     ctx.strokeStyle = style.stroke;
     ctx.stroke();
 
-    drawBlockSymbol(ctx, type, x + cellSize * 0.5, y + cellSize * 0.5, cellSize, style.accent, blk, info);
+    const hasHp = Boolean(blk && typeof blk.hp === 'number' && blk.maxHp > 0);
+    const symbolCy = hasHp ? y + cellSize * 0.44 : y + cellSize * 0.5;
+    drawBlockSymbol(ctx, type, x + cellSize * 0.5, symbolCy, hasHp ? cellSize * 0.86 : cellSize, style.accent, blk, info);
+    if (hasHp) {
+      const maxHp = blk.maxHp;
+      const hp = Math.max(0, Math.min(maxHp, blk.hp));
+      const damage = maxHp - hp;
+      // 裂纹：撞击越多裂纹越深
+      if (damage >= 1) {
+        ctx.save();
+        ctx.strokeStyle = damage >= 2 ? '#f8fafc' : 'rgba(248, 250, 252, 0.72)';
+        ctx.lineWidth = Math.max(1.2, cellSize * (damage >= 2 ? 0.07 : 0.045));
+        ctx.beginPath();
+        ctx.moveTo(bx + bw * 0.2, by + bh * 0.14);
+        ctx.lineTo(bx + bw * 0.44, by + bh * 0.42);
+        ctx.lineTo(bx + bw * 0.34, by + bh * 0.64);
+        ctx.stroke();
+        if (damage >= 2) {
+          ctx.beginPath();
+          ctx.moveTo(bx + bw * 0.82, by + bh * 0.18);
+          ctx.lineTo(bx + bw * 0.56, by + bh * 0.46);
+          ctx.lineTo(bx + bw * 0.72, by + bh * 0.7);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(bx + bw * 0.44, by + bh * 0.42);
+          ctx.lineTo(bx + bw * 0.56, by + bh * 0.46);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      // 3 个剩余次数小点：实心 = 剩余，空心 = 已耗尽
+      const dotR = Math.max(1.8, cellSize * 0.068);
+      const spacing = cellSize * 0.2;
+      const startX = x + cellSize * 0.5 - ((maxHp - 1) * spacing) * 0.5;
+      const dotY = y + cellSize * 0.8;
+      for (let d = 0; d < maxHp; d++) {
+        const dx = startX + d * spacing;
+        ctx.beginPath();
+        ctx.arc(dx, dotY, dotR, 0, Math.PI * 2);
+        if (d < hp) {
+          ctx.fillStyle = '#f8fafc';
+          ctx.fill();
+        } else {
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.65)';
+          ctx.lineWidth = Math.max(1, cellSize * 0.038);
+          ctx.stroke();
+        }
+      }
+    }
     ctx.restore();
   }
 
@@ -12192,16 +14272,24 @@
       staticDirty = true;
     }
 
-    // 静态层签名：类型、方向、调节值、配对序号任何一项变化都要重画缓存
+    // 静态层签名：类型、方向、调节值、配对序号、剩余耐久、图纸印任何一项变化都要重画缓存
     function computeBlockSignature(world, info) {
       const g = world.grid;
       const pairMap = info && info.portalPairIndex ? info.portalPairIndex : null;
-      let h = (world.size * 131 + world.blockCount) | 0;
+      let h = (world.size * 131 + world.blockCount + (world.designer ? 7919 : 0)) | 0;
       for (let i = 0; i < g.length; i++) {
         const b = g[i];
         if (b) {
           const pairIdx = b.pairId != null && pairMap ? (pairMap[b.pairId] || 0) : 0;
-          h = (Math.imul(h, 31) + i * 7 + b.type.charCodeAt(0) * 13 + b.type.charCodeAt(1) * 5 + (b.dir | 0) * 3 + (b.param | 0) * 17 + pairIdx * 11) | 0;
+          h = (Math.imul(h, 31) + i * 7 + b.type.charCodeAt(0) * 13 + b.type.charCodeAt(1) * 5 + (b.dir | 0) * 3 + (b.param | 0) * 17 + pairIdx * 11 + (b.hp | 0) * 23) | 0;
+        }
+      }
+      if (world.designer && Array.isArray(world.designer.blueprints)) {
+        const bps = world.designer.blueprints;
+        h = (Math.imul(h, 31) + bps.length * 19) | 0;
+        for (let i = 0; i < bps.length; i++) {
+          const bp = bps[i];
+          h = (Math.imul(h, 31) + bp.gx * 37 + bp.gy * 53 + bp.type.charCodeAt(0) * 7) | 0;
         }
       }
       return h;
@@ -12275,6 +14363,20 @@
         ctx.stroke();
       }
 
+      for (const bounce of effects.bounces.values()) {
+        const t = bounce.age / bounce.duration;
+        const expand = Math.sin(t * Math.PI) * cellSize * 0.14;
+        const pad = Math.max(1, cellSize * 0.08 - expand);
+        ctx.save();
+        ctx.globalAlpha = (1 - t) * 0.85 * strength;
+        ctx.strokeStyle = BLOCK_STYLES.bouncy.accent;
+        ctx.lineWidth = 2.4;
+        drawRoundedRect(ctx, bounce.gx * cellSize + pad, bounce.gy * cellSize + pad,
+          cellSize - pad * 2, cellSize - pad * 2, Math.max(4, cellSize * 0.3));
+        ctx.stroke();
+        ctx.restore();
+      }
+
       for (const mark of effects.marks) {
         const t = mark.age / mark.duration;
         const x = mark.x * cellSize;
@@ -12288,6 +14390,18 @@
           ctx.moveTo(x, y);
           ctx.lineTo(mark.toX * cellSize, mark.toY * cellSize);
           ctx.stroke();
+        } else if (mark.kind === 'shatter') {
+          const sStyle = BLOCK_STYLES[mark.blockType] || BLOCK_STYLES.normal;
+          ctx.strokeStyle = sStyle.accent;
+          const inner = cellSize * (0.18 + 0.35 * t);
+          const outer = cellSize * (0.45 + 0.55 * t);
+          for (let k = 0; k < 6; k++) {
+            const ang = k * (Math.PI / 3) + 0.25;
+            ctx.beginPath();
+            ctx.moveTo(x + Math.cos(ang) * inner, y + Math.sin(ang) * inner);
+            ctx.lineTo(x + Math.cos(ang) * outer, y + Math.sin(ang) * outer);
+            ctx.stroke();
+          }
         } else if (mark.kind === 'launch') {
           ctx.fillStyle = '#fdba74';
           for (let i = 1; i <= 3; i++) {
@@ -12404,6 +14518,47 @@
       targetCtx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
       targetCtx.lineWidth = 2;
       targetCtx.strokeRect(1, 1, cssSize - 2, cssSize - 2);
+
+      // 原创模式：发射台与图纸印（画在方块之下）
+      if (world.designer) {
+        const lgx = world.designer.launchGx;
+        const lgy = world.designer.launchGy;
+        const lx = lgx * cellSize;
+        const ly = lgy * cellSize;
+        const lpad = Math.max(1.5, cellSize * 0.08);
+        targetCtx.save();
+        drawRoundedRect(targetCtx, lx + lpad, ly + lpad, cellSize - lpad * 2, cellSize - lpad * 2, Math.max(3, cellSize * 0.2));
+        targetCtx.fillStyle = 'rgba(14, 116, 144, 0.34)';
+        targetCtx.fill();
+        targetCtx.lineWidth = Math.max(1.6, cellSize * 0.075);
+        targetCtx.strokeStyle = '#38bdf8';
+        targetCtx.stroke();
+        targetCtx.beginPath();
+        targetCtx.arc(lx + cellSize * 0.5, ly + cellSize * 0.5, cellSize * 0.28, 0, Math.PI * 2);
+        targetCtx.strokeStyle = 'rgba(125, 211, 252, 0.85)';
+        targetCtx.lineWidth = Math.max(1.2, cellSize * 0.05);
+        targetCtx.stroke();
+        targetCtx.restore();
+
+        const bps = world.designer.blueprints || [];
+        for (let i = 0; i < bps.length; i++) {
+          const bp = bps[i];
+          if (world.grid[bp.gy * size + bp.gx]) continue;
+          const bx = bp.gx * cellSize;
+          const by = bp.gy * cellSize;
+          const bStyle = BLOCK_STYLES[bp.type] || BLOCK_STYLES.normal;
+          const bpad = Math.max(2, cellSize * 0.11);
+          targetCtx.save();
+          targetCtx.globalAlpha = 0.42;
+          targetCtx.strokeStyle = bStyle.stroke;
+          targetCtx.lineWidth = Math.max(1.2, cellSize * 0.055);
+          targetCtx.setLineDash([Math.max(3, cellSize * 0.14), Math.max(2, cellSize * 0.11)]);
+          targetCtx.strokeRect(bx + bpad, by + bpad, cellSize - bpad * 2, cellSize - bpad * 2);
+          targetCtx.setLineDash([]);
+          drawBlockSymbol(targetCtx, bp.type, bx + cellSize * 0.5, by + cellSize * 0.5, cellSize * 0.68, bStyle.accent, null, info);
+          targetCtx.restore();
+        }
+      }
 
       // 所有静态方块
       for (let gy = 0; gy < size; gy++) {
@@ -12720,6 +14875,53 @@
         ctx.restore();
       }
 
+      // 原创模式：待发射瞄准箭头与待发射球数「×n」
+      if (world.designer) {
+        let waitingCount = 0;
+        for (let i = 0; i < world.balls.length; i++) {
+          if (world.balls[i].waiting) waitingCount += 1;
+        }
+        if (waitingCount > 0) {
+          const lcx = (world.designer.launchGx + 0.5) * cellSize;
+          const lcy = (world.designer.launchGy + 0.5) * cellSize;
+          const angleDeg = (vm && vm.designer && typeof vm.designer.aimAngleDeg === 'number') ? vm.designer.aimAngleDeg : 90;
+          const rad = (angleDeg * Math.PI) / 180;
+          const ux = Math.cos(rad);
+          const uy = -Math.sin(rad);
+          const arrowLen = cellSize * 1.45;
+          const tipX = lcx + ux * arrowLen;
+          const tipY = lcy + uy * arrowLen;
+          const headLen = cellSize * 0.32;
+          const spread = 0.52;
+          const bx = -ux;
+          const by = -uy;
+          const c = Math.cos(spread);
+          const s = Math.sin(spread);
+
+          ctx.save();
+          ctx.strokeStyle = '#7dd3fc';
+          ctx.lineWidth = Math.max(2, cellSize * 0.09);
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(lcx + ux * cellSize * 0.3, lcy + uy * cellSize * 0.3);
+          ctx.lineTo(tipX, tipY);
+          ctx.stroke();
+
+          ctx.fillStyle = '#e0f2fe';
+          ctx.beginPath();
+          ctx.moveTo(tipX, tipY);
+          ctx.lineTo(tipX + (bx * c - by * s) * headLen, tipY + (bx * s + by * c) * headLen);
+          ctx.lineTo(tipX + (bx * c + by * s) * headLen, tipY + (-bx * s + by * c) * headLen);
+          ctx.closePath();
+          ctx.fill();
+
+          if (waitingCount > 1) {
+            drawText(ctx, '×' + String(waitingCount), lcx + cellSize * 0.55, lcy - cellSize * 0.38, cellSize * 0.4, '#fde047');
+          }
+          ctx.restore();
+        }
+      }
+
       if (science && (science.speeds || science.selectedBallId !== null)) drawScienceBallLabels(world, cellSize, science);
 
       // 调试法线
@@ -12760,6 +14962,7 @@
       ingestEvents: ingestEvents,
       render: render,
       addCellRipple: effects.addCellRipple,
+      addRefundFloater: effects.addRefundFloater,
       setEffectLevel: effects.setLevel,
       getEffectsSummary: effects.getSummary,
       setShowNormals: setShowNormals,
@@ -13440,8 +15643,10 @@
       const detailMeta = el('inspector-meta');
       const extraEl = el('inspector-extra');
       const selActions = el('inspector-selected-actions');
+      const selRecallBtn = el('selected-recall');
       const selSellBtn = el('selected-sell');
       const sandbox = vm.mode === 'sandbox';
+      const isDesigner = vm.mode === 'designer';
       const globalMult = vm.topBar.globalMultiplier.formatted;
 
       let showEnergy = false;
@@ -13458,13 +15663,28 @@
         relatedFor = sb.blockType;
         setText(detailTitle, sb.name + '（第 ' + String(sb.gx + 1) + ' 列，第 ' + String(sb.gy + 1) + ' 行）');
         setText(detailDesc, sb.description);
-        setText(
-          detailMeta,
-          '基础收益：' + String(sb.baseIncome) + '\n' +
-          '当前收益倍率：类型 ' + sb.multFormatted + ' ｜ 全局 ' + globalMult + '\n' +
-          '本格累计：碰撞 ' + String(sb.hits) + ' 次，收益 ' + sb.totalIncomeFormatted + '\n' +
-          '场地：' + String(vm.worldSummary.size) + '×' + String(vm.worldSummary.size)
-        );
+        if (isDesigner) {
+          const hitCoinText = sb.blockType === 'gold' && vm.designer
+            ? vm.designer.goldHitIncomeFormatted
+            : String(sb.baseIncome);
+          const hpLine = sb.maxHp > 0
+            ? ('剩余次数：' + String(sb.hp) + ' / ' + String(sb.maxHp))
+            : '寿命：一直存在';
+          setText(
+            detailMeta,
+            '每次撞击：' + hitCoinText + ' 金币 ｜ ' + hpLine + '\n' +
+            '本格累计：碰撞 ' + String(sb.hits) + ' 次，收益 ' + sb.totalIncomeFormatted + '\n' +
+            '场地：' + String(vm.worldSummary.size) + '×' + String(vm.worldSummary.size)
+          );
+        } else {
+          setText(
+            detailMeta,
+            '基础收益：' + String(sb.baseIncome) + '\n' +
+            '当前收益倍率：类型 ' + sb.multFormatted + ' ｜ 全局 ' + globalMult + '\n' +
+            '本格累计：碰撞 ' + String(sb.hits) + ' 次，收益 ' + sb.totalIncomeFormatted + '\n' +
+            '场地：' + String(vm.worldSummary.size) + '×' + String(vm.worldSummary.size)
+          );
+        }
 
         if (sb.blockType === 'launcher') {
           extraText = '弹射方向：' + sb.dirLabel + ' ' + (DIR_ARROWS[sb.dir] || '');
@@ -13504,9 +15724,12 @@
           toggleClass(el('selected-adjust-mode-attract'), 'is-active', sb.magnetMode === 'attract');
           toggleClass(el('selected-adjust-mode-repel'), 'is-active', sb.magnetMode === 'repel');
         }
+        if (selRecallBtn) {
+          setText(selRecallBtn, isDesigner ? '删除' : '收回');
+        }
         const reasonEl = el('selected-sell-reason');
         if (selSellBtn) {
-          if (sandbox) {
+          if (sandbox || isDesigner) {
             setHidden(selSellBtn, true);
             setHidden(reasonEl, true);
           } else {
@@ -13528,11 +15751,19 @@
             relatedFor = bObj.id;
             setText(detailTitle, bObj.name);
             setText(detailDesc, bObj.description);
-            setText(
-              detailMeta,
-              '速度：' + String(bObj.currentSpeed) + ' 格/秒 ｜ 收益系数：' + String(bObj.baseIncomeCoeff) + ' ｜ 半径：' + String(bObj.radius) + '\n' +
-              '价格：' + bObj.nextPriceFormatted + ' ｜ 拥有：' + String(bObj.owned) + ' 个 ｜ 场上：' + String(bObj.inWorld) + ' 个'
-            );
+            if (isDesigner && vm.designer) {
+              setText(
+                detailMeta,
+                '当前速度：' + String(bObj.currentSpeed) + ' 格/秒（' + vm.designer.speedInfo.controlLabel + '）\n' +
+                '拥有：' + String(bObj.owned) + ' / ' + String(vm.designer.ballCap) + ' 个' + (bObj.capped ? '（已到上限）' : (' ｜ 下一个价格：' + bObj.nextPriceFormatted))
+              );
+            } else {
+              setText(
+                detailMeta,
+                '速度：' + String(bObj.currentSpeed) + ' 格/秒 ｜ 收益系数：' + String(bObj.baseIncomeCoeff) + ' ｜ 半径：' + String(bObj.radius) + '\n' +
+                '价格：' + bObj.nextPriceFormatted + ' ｜ 拥有：' + String(bObj.owned) + ' 个 ｜ 场上：' + String(bObj.inWorld) + ' 个'
+              );
+            }
           }
         } else {
           const kId = (vm.selectedCatalog && vm.selectedCatalog.id) || 'normal';
@@ -13543,13 +15774,31 @@
             relatedFor = kObj.id;
             setText(detailTitle, kObj.name);
             setText(detailDesc, kObj.description);
-            const priceText = sandbox ? '免费' : (kObj.nextPriceFormatted + (kObj.pairPurchase ? '（一对）' : ''));
-            const ownedText = sandbox ? '无限' : String(kObj.owned);
-            setText(
-              detailMeta,
-              '基础收益：' + String(kObj.baseIncome) + ' ｜ 当前倍率：' + kObj.incomeMultFormatted + '\n' +
-              '价格：' + priceText + ' ｜ 拥有：' + ownedText + ' ｜ 已摆：' + String(kObj.placed)
-            );
+            if (isDesigner) {
+              if (kObj.id === 'normal') {
+                setText(detailMeta, '免费，不限数量，撞 3 次消失，每撞一下给 1 金币\n已摆：' + String(kObj.placed));
+              } else if (kObj.id === 'gold') {
+                const gHit = vm.designer ? vm.designer.goldHitIncomeFormatted : String(kObj.baseIncome);
+                setText(detailMeta, '摆一块 ' + String(kObj.placeCost) + ' 金币，撞 3 次消失，每撞一下给 ' + gHit + ' 金币\n已摆：' + String(kObj.placed));
+              } else {
+                const priceText = kObj.isMaxPairs
+                  ? '已达上限'
+                  : (kObj.nextPriceFormatted + (kObj.pairPurchase ? '（一对）' : ''));
+                setText(
+                  detailMeta,
+                  '买了一直是你的，不会撞碎\n' +
+                  '价格：' + priceText + ' ｜ 拥有：' + String(kObj.owned) + ' ｜ 已摆：' + String(kObj.placed)
+                );
+              }
+            } else {
+              const priceText = sandbox ? '免费' : (kObj.nextPriceFormatted + (kObj.pairPurchase ? '（一对）' : ''));
+              const ownedText = sandbox ? '无限' : String(kObj.owned);
+              setText(
+                detailMeta,
+                '基础收益：' + String(kObj.baseIncome) + ' ｜ 当前倍率：' + kObj.incomeMultFormatted + '\n' +
+                '价格：' + priceText + ' ｜ 拥有：' + ownedText + ' ｜ 已摆：' + String(kObj.placed)
+              );
+            }
             if (kObj.id === 'random') {
               showRandom = true;
               setRandomTable(vm.randomTable, vm.randomTableTotalPercent);
@@ -14098,7 +16347,8 @@
     portal: SVG_HEAD + '<circle cx="12" cy="12" r="9.5" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#38bdf8" stroke-width="1.2"/><text x="12" y="15.5" text-anchor="middle" font-size="9" font-weight="700" fill="#f8fafc" font-family="system-ui, sans-serif">1</text>' + SVG_TAIL,
     magnet: SVG_HEAD + blockFrame('#4a1031', '#f472b6') + '<circle cx="12" cy="12" r="1.5" fill="#fbcfe8"/><path d="M14.5 9.5 A3.5 3.5 0 0 1 14.5 14.5" fill="none" stroke="#fbcfe8" stroke-width="1.4" stroke-linecap="round"/><path d="M9.5 9.5 A3.5 3.5 0 0 0 9.5 14.5" fill="none" stroke="#fbcfe8" stroke-width="1.4" stroke-linecap="round"/><polyline points="9.7,5.5 12,8 14.3,5.5" fill="none" stroke="#fbcfe8" stroke-width="1.4" stroke-linecap="round"/><polyline points="9.7,18.5 12,16 14.3,18.5" fill="none" stroke="#fbcfe8" stroke-width="1.4" stroke-linecap="round"/>' + SVG_TAIL,
     random: SVG_HEAD + blockFrame('#3d1148', '#e879f9') + '<text x="12" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="#f5d0fe" font-family="system-ui, sans-serif">?</text>' + SVG_TAIL,
-    chain: SVG_HEAD + blockFrame('#1f2937', '#cbd5e1') + '<g transform="rotate(45 12 12)" fill="none" stroke="#f1f5f9" stroke-width="1.6"><rect x="4" y="8.6" width="10" height="5.2" rx="2.6"/><rect x="10" y="10.2" width="10" height="5.2" rx="2.6"/></g>' + SVG_TAIL
+    chain: SVG_HEAD + blockFrame('#1f2937', '#cbd5e1') + '<g transform="rotate(45 12 12)" fill="none" stroke="#f1f5f9" stroke-width="1.6"><rect x="4" y="8.6" width="10" height="5.2" rx="2.6"/><rect x="10" y="10.2" width="10" height="5.2" rx="2.6"/></g>' + SVG_TAIL,
+    bouncy: SVG_HEAD + '<rect x="2" y="2" width="20" height="20" rx="7" fill="#0c3b2e" stroke="#4ade80" stroke-width="2"/><polyline points="8,7 16,10 8,13 16,16 10,18" fill="none" stroke="#bbf7d0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 5.2 A7 7 0 0 1 15.5 5.2" fill="none" stroke="#86efac" stroke-width="1.4" stroke-linecap="round"/>' + SVG_TAIL
   };
 
   const BALL_SVG_MAP = {
@@ -14123,7 +16373,8 @@
     portal: { select: 'select-block-portal', buy: 'buy-block-portal', sell: 'sell-block-portal' },
     magnet: { select: 'select-block-magnet', buy: 'buy-block-magnet', sell: 'sell-block-magnet' },
     random: { select: 'select-block-random', buy: 'buy-block-random', sell: 'sell-block-random' },
-    chain: { select: 'select-block-chain', buy: 'buy-block-chain', sell: 'sell-block-chain' }
+    chain: { select: 'select-block-chain', buy: 'buy-block-chain', sell: 'sell-block-chain' },
+    bouncy: { select: 'select-block-bouncy', buy: 'buy-block-bouncy', sell: 'sell-block-bouncy' }
   };
 
   const BALL_TESTIDS = {
@@ -14178,7 +16429,9 @@
     'blockSpecial:split': 'upgrade-block-special-split',
     'blockSpecial:energy': 'upgrade-block-special-energy',
     'blockSpecial:portal': 'upgrade-block-special-portal',
-    'blockSpecial:magnet': 'upgrade-block-special-magnet'
+    'blockSpecial:magnet': 'upgrade-block-special-magnet',
+    designerSpeed: 'upgrade-designer-speed',
+    designerGoldPower: 'upgrade-designer-gold-power'
   };
 
   const SPEED_TESTIDS = {
@@ -14192,7 +16445,7 @@
 
   const MODAL_IDS = [
     'confirm-modal', 'settings-modal', 'help-modal', 'layouts-modal',
-    'layout-missing-modal', 'save-modal', 'offline-summary'
+    'layout-missing-modal', 'save-modal', 'offline-summary', 'mode-modal'
   ];
 
   function speedToTestId(scale) {
@@ -14254,6 +16507,7 @@
     const ballCards = {};
     const upgradeRows = {};
     const speedButtons = {};
+    let lastBuiltDesignerMode = null;
     const inspector = BC.uiInspector.create(upgradeRows);
 
     function isPhonePortrait() {
@@ -14457,6 +16711,10 @@
 
     function buildDynamicLists() {
       const vm = app.getViewModel();
+      lastBuiltDesignerMode = vm.mode === 'designer';
+      Object.keys(blockCards).forEach(function (k) { delete blockCards[k]; });
+      Object.keys(ballCards).forEach(function (k) { delete ballCards[k]; });
+      Object.keys(upgradeRows).forEach(function (k) { delete upgradeRows[k]; });
 
       // 1. 方块列表（全部 12 种）
       const blocksBox = el('blocks-list');
@@ -14469,7 +16727,7 @@
             buy: 'buy-block-' + blk.id,
             sell: 'sell-block-' + blk.id
           };
-          const refs = buildCard(blk, btids, BLOCK_SVG_MAP, true, '选作画笔');
+          const refs = buildCard(blk, btids, BLOCK_SVG_MAP, vm.mode !== 'designer', '选作画笔');
           const blockId = blk.id;
 
           refs.selectBtn.addEventListener('click', function () {
@@ -14489,9 +16747,11 @@
             sync(app.getViewModel());
             onAfterAction();
           });
-          refs.sellBtn.addEventListener('click', function () {
-            requestSell(blockId);
-          });
+          if (refs.sellBtn) {
+            refs.sellBtn.addEventListener('click', function () {
+              requestSell(blockId);
+            });
+          }
 
           blocksBox.appendChild(refs.card);
           blockCards[blockId] = refs;
@@ -14545,11 +16805,12 @@
 
         for (let g = 0; g < groupOrder.length; g++) {
           const gKey = groupOrder[g];
-          upgradesBox.appendChild(h('div', { class: 'upgrade-group-title', text: groupLabels[gKey] }));
+          const groupItems = vm.upgrades.filter(function (u) { return u.group === gKey; });
+          if (groupItems.length === 0) continue;
+          upgradesBox.appendChild(h('div', { class: 'upgrade-group-title', text: vm.mode === 'designer' ? '原创模式升级' : groupLabels[gKey] }));
 
-          for (let i = 0; i < vm.upgrades.length; i++) {
-            const u = vm.upgrades[i];
-            if (u.group !== gKey) continue;
+          for (let i = 0; i < groupItems.length; i++) {
+            const u = groupItems[i];
 
             const upgTid = UPGRADE_TESTIDS[u.id] || u.testId;
             const lvlEl = h('span', { class: 'upgrade-lvl', text: '0 级' });
@@ -14800,9 +17061,12 @@
       const clearBtn = el('tool-clear-field');
       if (clearBtn) {
         clearBtn.addEventListener('click', function () {
+          const isDesigner = app.getViewModel().mode === 'designer';
           openConfirm(
             '确认清空场地？',
-            '场地上的所有方块都会免费回到库存，小球和金币不受影响。（清空后还可以撤销）',
+            isDesigner
+              ? '场地上的所有方块都会被删除，不会扣钱；未撞过的加分方块会退回 5 金币，弹性和传送方块回到库存。（清空后还可以撤销）'
+              : '场地上的所有方块都会免费回到库存，小球和金币不受影响。（清空后还可以撤销）',
             function () {
               playResult(app.clearField(), 'clear-field');
               if (renderer) renderer.invalidateStatic();
@@ -14840,6 +17104,9 @@
           if (res.ok && sel && renderer) {
             renderer.invalidateStatic();
             renderer.addCellRipple(sel.gx, sel.gy, '#fb7185');
+            if (res.refunded > 0) {
+              renderer.addRefundFloater(sel.gx, sel.gy, res.refunded, vmBefore.settings.scientificNotation);
+            }
           }
           sync(app.getViewModel());
           onAfterAction();
@@ -14910,17 +17177,94 @@
         });
       }
 
-      // 更多：模式切换、布局槽位、存档管理、设置、玩法说明
+      // 原创模式：发射、收球、重铺、速度免费调档
+      const designerLaunchBtn = el('designer-launch');
+      if (designerLaunchBtn) {
+        designerLaunchBtn.addEventListener('click', function () {
+          const res = app.launchDesignerBalls();
+          playResult(res, 'designer-launch');
+          sync(app.getViewModel());
+          onAfterAction();
+        });
+      }
+      const designerRecallBtn = el('designer-recall');
+      if (designerRecallBtn) {
+        designerRecallBtn.addEventListener('click', function () {
+          const res = app.recallDesignerBalls();
+          playResult(res, 'designer-recall');
+          sync(app.getViewModel());
+          onAfterAction();
+        });
+      }
+      const designerRebuildBtn = el('designer-rebuild');
+      if (designerRebuildBtn) {
+        designerRebuildBtn.addEventListener('click', function () {
+          const res = app.rebuildDesignerBlueprints();
+          playResult(res, 'place');
+          refreshAfterEdit();
+        });
+      }
+      const speedDownBtn = el('designer-speed-down');
+      if (speedDownBtn) {
+        speedDownBtn.addEventListener('click', function () {
+          const vmNow = app.getViewModel();
+          if (!vmNow.designer) return;
+          const res = app.setDesignerSpeedLevel(vmNow.designer.speedInfo.activeLevel - 1);
+          playResult(res, 'adjust');
+          sync(app.getViewModel());
+          onAfterAction();
+        });
+      }
+      const speedUpBtn = el('designer-speed-up');
+      if (speedUpBtn) {
+        speedUpBtn.addEventListener('click', function () {
+          const vmNow = app.getViewModel();
+          if (!vmNow.designer) return;
+          const res = app.setDesignerSpeedLevel(vmNow.designer.speedInfo.activeLevel + 1);
+          playResult(res, 'adjust');
+          sync(app.getViewModel());
+          onAfterAction();
+        });
+      }
+
+      // 模式切换三选一面板
+      function chooseMode(targetMode) {
+        playResult(app.switchMode(targetMode), 'toggle');
+        setHidden(el('mode-modal'), true);
+        if (renderer) renderer.resetVisualState();
+        science.onWorldChange();
+        if (usesTabLayout() && !isLandscapePhone()) setMobileTab(null);
+        else sync(app.getViewModel());
+        layoutCanvas();
+        onAfterAction();
+      }
+
       const modeBtn = el('mode-switch');
       if (modeBtn) {
         modeBtn.addEventListener('click', function () {
-          const cur = app.getViewModel().mode;
-          playResult(app.switchMode(cur === 'growth' ? 'sandbox' : 'growth'), 'toggle');
-          if (renderer) renderer.resetVisualState();
-          science.onWorldChange();
-          if (usesTabLayout() && !isLandscapePhone()) setMobileTab(null);
-          else sync(app.getViewModel());
-          onAfterAction();
+          audio.playUi('toggle');
+          sync(app.getViewModel());
+          setHidden(el('mode-modal'), false);
+        });
+      }
+      const modeChoices = [
+        ['mode-select-designer', 'designer'],
+        ['mode-select-growth', 'growth'],
+        ['mode-select-sandbox', 'sandbox']
+      ];
+      for (let i = 0; i < modeChoices.length; i++) {
+        const btn = el(modeChoices[i][0]);
+        const target = modeChoices[i][1];
+        if (btn) {
+          btn.addEventListener('click', function () {
+            chooseMode(target);
+          });
+        }
+      }
+      const modeModalClose = el('mode-modal-close');
+      if (modeModalClose) {
+        modeModalClose.addEventListener('click', function () {
+          setHidden(el('mode-modal'), true);
         });
       }
 
@@ -15176,6 +17520,9 @@
             if (firstRes.ok && !firstRes.skipped && renderer) {
               renderer.invalidateStatic();
               renderer.addCellRipple(pointer.startGx, pointer.startGy, vm.tool.kind === 'eraser' ? '#fb7185' : '#38bdf8');
+              if (firstRes.refunded > 0) {
+                renderer.addRefundFloater(pointer.startGx, pointer.startGy, firstRes.refunded, vm.settings.scientificNotation);
+              }
             }
           }
           const dragRes = app.dragCell(cell.gx, cell.gy);
@@ -15183,6 +17530,9 @@
           if (dragRes.ok && !dragRes.skipped && renderer) {
             renderer.invalidateStatic();
             renderer.addCellRipple(cell.gx, cell.gy, vm.tool.kind === 'eraser' ? '#fb7185' : '#38bdf8');
+            if (dragRes.refunded > 0) {
+              renderer.addRefundFloater(cell.gx, cell.gy, dragRes.refunded, vm.settings.scientificNotation);
+            }
             sync(app.getViewModel());
           }
         }
@@ -15212,9 +17562,12 @@
             const inspect = vm.tool.kind === 'block' && app.getCellInteraction(gx, gy).occupied;
             const res = inspect ? app.selectPlacedBlock(gx, gy) : app.tapCell(gx, gy);
             playCellResult(res);
-            if (res.ok && (res.action === 'place' || res.action === 'remove') && renderer) {
+            if (res.ok && (res.action === 'place' || res.action === 'remove' || res.action === 'remove_blueprint') && renderer) {
               renderer.invalidateStatic();
-              renderer.addCellRipple(pointer.startGx, pointer.startGy, res.action === 'remove' ? '#fb7185' : '#38bdf8');
+              renderer.addCellRipple(pointer.startGx, pointer.startGy, res.action === 'place' ? '#38bdf8' : '#fb7185');
+              if (res.refunded > 0) {
+                renderer.addRefundFloater(pointer.startGx, pointer.startGy, res.refunded, vm.settings.scientificNotation);
+              }
             }
             if (res.ok && res.action === 'select' && usesTabLayout()) setMobileTab('upgrades');
           }
@@ -15260,6 +17613,7 @@
 
     // ---------- 同步：物品栏 ----------
     function syncBlockCards(vm) {
+      const isDesigner = vm.mode === 'designer';
       for (let i = 0; i < vm.blocks.length; i++) {
         const blk = vm.blocks[i];
         const refs = blockCards[blk.id];
@@ -15269,6 +17623,47 @@
         const pairNote = blk.pairPurchase ? '（一对）' : '';
         toggleClass(refs.card, 'is-selected', isSelectedTool);
         toggleClass(refs.card, 'is-locked', !blk.unlocked);
+
+        if (isDesigner) {
+          if (blk.id === 'normal') {
+            setText(refs.badgeEl, '免费 · 已摆 ' + String(blk.placed));
+            setText(refs.subEl, '免费，撞 3 次消失');
+          } else if (blk.id === 'gold') {
+            const hitIncome = vm.designer ? vm.designer.goldHitIncomeFormatted : String(blk.baseIncome);
+            setText(refs.badgeEl, '已摆 ' + String(blk.placed));
+            setText(refs.subEl, '摆一块 ' + String(blk.placeCost) + ' 金币，撞 3 次消失，每撞一下给 ' + hitIncome + ' 金币');
+          } else if (blk.id === 'bouncy') {
+            setText(refs.badgeEl, '库存 ' + blk.availableText + ' / 拥有 ' + String(blk.owned) + '（已摆 ' + String(blk.placed) + '）');
+            setText(refs.subEl, '买了一直是你的，撞上加速 · 价格 ' + blk.nextPriceFormatted + ' 金币');
+          } else if (blk.id === 'portal') {
+            setText(refs.badgeEl, '库存 ' + blk.availableText + ' / 拥有 ' + String(blk.owned) + '（已摆 ' + String(blk.placed) + '）');
+            setText(refs.subEl, '一对一对买，最多 ' + String(blk.maxPairs || 4) + ' 对' + (blk.isMaxPairs ? ' · 已达上限' : ' · 价格 ' + blk.nextPriceFormatted + ' 金币'));
+          } else {
+            setText(refs.badgeEl, '已摆 ' + String(blk.placed));
+            setText(refs.subEl, blk.description || '');
+          }
+
+          refs.selectBtn.disabled = false;
+          setText(refs.selectBtn, isSelectedTool ? '使用中' : '选作画笔');
+          toggleClass(refs.selectBtn, 'is-active', isSelectedTool);
+
+          if (blk.pricing === 'inventory') {
+            setHidden(refs.buyBtn, false);
+            refs.buyBtn.disabled = !blk.canBuy;
+            if (blk.isMaxPairs) {
+              setText(refs.buyBtn, '已到 ' + String(blk.maxPairs || 4) + ' 对上限');
+            } else if (blk.canBuy) {
+              setText(refs.buyBtn, '买 ' + blk.nextPriceFormatted + pairNote);
+            } else {
+              setText(refs.buyBtn, '还差 ' + blk.deficitFormatted + pairNote);
+            }
+          } else {
+            setHidden(refs.buyBtn, true);
+          }
+          if (refs.sellBtn) setHidden(refs.sellBtn, true);
+          if (refs.reasonEl) setHidden(refs.reasonEl, true);
+          continue;
+        }
 
         if (!blk.unlocked) {
           setText(refs.badgeEl, blk.unlockText);
@@ -15288,8 +17683,8 @@
 
         if (sandbox) {
           setHidden(refs.buyBtn, true);
-          setHidden(refs.sellBtn, true);
-          setHidden(refs.reasonEl, true);
+          if (refs.sellBtn) setHidden(refs.sellBtn, true);
+          if (refs.reasonEl) setHidden(refs.reasonEl, true);
         } else {
           setHidden(refs.buyBtn, false);
           refs.buyBtn.disabled = !blk.canBuy;
@@ -15300,17 +17695,22 @@
           } else {
             setText(refs.buyBtn, '还差 ' + blk.deficitFormatted + pairNote);
           }
-          setHidden(refs.sellBtn, false);
-          refs.sellBtn.disabled = !blk.canSell;
-          setText(refs.sellBtn, '出售 · 返还 ' + blk.sellRefundFormatted);
-          const showReason = !blk.canSell && blk.unlocked && Boolean(blk.sellDisabledReason);
-          setText(refs.reasonEl, showReason ? blk.sellDisabledReason : '');
-          setHidden(refs.reasonEl, !showReason);
+          if (refs.sellBtn) {
+            setHidden(refs.sellBtn, false);
+            refs.sellBtn.disabled = !blk.canSell;
+            setText(refs.sellBtn, '出售 · 返还 ' + blk.sellRefundFormatted);
+          }
+          if (refs.reasonEl) {
+            const showReason = !blk.canSell && blk.unlocked && Boolean(blk.sellDisabledReason);
+            setText(refs.reasonEl, showReason ? blk.sellDisabledReason : '');
+            setHidden(refs.reasonEl, !showReason);
+          }
         }
       }
     }
 
     function syncBallCards(vm) {
+      const isDesigner = vm.mode === 'designer';
       for (let i = 0; i < vm.balls.length; i++) {
         const ball = vm.balls[i];
         const refs = ballCards[ball.id];
@@ -15319,15 +17719,20 @@
         toggleClass(refs.card, 'is-selected', isFocused);
         toggleClass(refs.card, 'is-locked', !ball.unlocked);
 
-        setText(refs.badgeEl, ball.unlocked ? ('场上 ' + String(ball.inWorld) + ' 个') : ball.unlockText);
-        setText(refs.subEl, '速度 ' + String(ball.currentSpeed) + ' · 收益×' + String(ball.baseIncomeCoeff));
+        if (isDesigner && vm.designer) {
+          setText(refs.badgeEl, '拥有 ' + String(ball.owned) + '/' + String(vm.designer.ballCap));
+          setText(refs.subEl, '速度 ' + String(ball.currentSpeed) + ' 格/秒 · ' + vm.designer.speedInfo.controlLabel);
+        } else {
+          setText(refs.badgeEl, ball.unlocked ? ('场上 ' + String(ball.inWorld) + ' 个') : ball.unlockText);
+          setText(refs.subEl, '速度 ' + String(ball.currentSpeed) + ' · 收益×' + String(ball.baseIncomeCoeff));
+        }
         toggleClass(refs.selectBtn, 'is-active', isFocused);
 
         refs.buyBtn.disabled = !ball.canBuy;
         if (!ball.unlocked) {
           setText(refs.buyBtn, ball.unlockText);
         } else if (ball.capped) {
-          setText(refs.buyBtn, '已达上限');
+          setText(refs.buyBtn, isDesigner ? '已到 8 个上限' : '已达上限');
         } else if (vm.mode === 'sandbox') {
           setText(refs.buyBtn, '免费添加');
         } else if (ball.canBuy) {
@@ -15356,7 +17761,70 @@
       if (vm.paused || !vm.settings.autoAdjustEffects) deps.onAutoEffectsInactive?.();
       if (!vm) return;
 
-      // 顶部七项信息
+      const isDesignerNow = vm.mode === 'designer';
+      if (lastBuiltDesignerMode !== isDesignerNow) {
+        buildDynamicLists();
+      }
+      const appRootEl = el('app-root');
+      if (appRootEl) appRootEl.setAttribute('data-mode', vm.mode);
+
+      // 原创模式场地正下方操作条与速度面板
+      setHidden(el('designer-action-bar'), !isDesignerNow);
+      setHidden(el('designer-speed-panel'), !isDesignerNow);
+      if (isDesignerNow && vm.designer) {
+        const d = vm.designer;
+        const sp = d.speedInfo;
+        const controlClass = sp.controlLabel === '稳'
+          ? 'control-steady'
+          : (sp.controlLabel === '有点飘' ? 'control-drifty' : 'control-wild');
+
+        const launchBtn = el('designer-launch');
+        if (launchBtn) {
+          launchBtn.disabled = !d.canLaunch;
+          setText(launchBtn, d.canLaunch ? (d.waitingCount > 1 ? '发射 (×' + String(d.waitingCount) + ')' : '发射') : '球都在场上');
+        }
+        const recallBtnEl = el('designer-recall');
+        if (recallBtnEl) {
+          recallBtnEl.disabled = !d.canRecall;
+          setText(recallBtnEl, '收球');
+        }
+        const rebuildBtn = el('designer-rebuild');
+        if (rebuildBtn) {
+          rebuildBtn.disabled = d.blueprintCount <= 0;
+          setText(rebuildBtn, '重铺（' + String(d.blueprintCount) + '）');
+        }
+
+        const speedStat = el('stat-speed');
+        if (speedStat) {
+          setText(speedStat, String(sp.activeLevel) + ' 级 · ' + sp.controlLabel);
+          toggleClass(speedStat, 'control-steady', controlClass === 'control-steady');
+          toggleClass(speedStat, 'control-drifty', controlClass === 'control-drifty');
+          toggleClass(speedStat, 'control-wild', controlClass === 'control-wild');
+        }
+        const ctrlBadge = el('designer-control-badge');
+        if (ctrlBadge) {
+          setText(ctrlBadge, sp.controlLabel);
+          toggleClass(ctrlBadge, 'control-steady', controlClass === 'control-steady');
+          toggleClass(ctrlBadge, 'control-drifty', controlClass === 'control-drifty');
+          toggleClass(ctrlBadge, 'control-wild', controlClass === 'control-wild');
+        }
+        setText(
+          el('designer-speed-meta'),
+          '当前 ' + String(sp.activeLevel) + ' 级 / 已买最高 ' + String(sp.boughtLevel) + ' 级 · ' + sp.speed.toFixed(1) + ' 格/秒'
+        );
+        const downBtn = el('designer-speed-down');
+        const upBtn = el('designer-speed-up');
+        if (downBtn) downBtn.disabled = sp.activeLevel <= 0;
+        if (upBtn) upBtn.disabled = sp.activeLevel >= sp.boughtLevel;
+      }
+
+      // 顶部信息栏：原创模式隐藏累计金币、收益倍率、创造者等级，改显示速度档
+      setHidden(el('stat-box-total-coins'), isDesignerNow);
+      setHidden(el('stat-box-mult'), isDesignerNow);
+      setHidden(el('stat-box-level'), isDesignerNow);
+      setHidden(el('stat-box-speed'), !isDesignerNow);
+      setHidden(el('stat-level-hint'), isDesignerNow);
+
       setText(el('stat-coins'), vm.topBar.coins.formatted);
       setText(el('stat-rate'), vm.topBar.incomePerSecond.formatted + '/秒');
       setText(el('stat-total-coins'), vm.topBar.totalCoins.formatted);
@@ -15370,9 +17838,15 @@
         lvlBar.style.width = String(Math.round(vm.topBar.creatorLevel.progressRatio * 100)) + '%';
       }
 
-      // 模式标签
+      // 模式标签与三选一面板当前态
       setText(el('mode-badge'), vm.modeLabel);
-      setText(el('mode-switch'), vm.mode === 'growth' ? '切换到自由创造' : '切回成长模式');
+      setText(el('mode-switch'), '切换模式');
+      const modeKeys = ['designer', 'growth', 'sandbox'];
+      for (let i = 0; i < modeKeys.length; i++) {
+        const mk = modeKeys[i];
+        toggleClass(el('mode-select-' + mk), 'is-active', vm.mode === mk);
+        setHidden(el('mode-current-' + mk), vm.mode !== mk);
+      }
 
       // 存储不可用警告
       const warnBar = el('storage-warning');
@@ -15402,12 +17876,17 @@
         if (showMini) {
           if (vm.tool.kind === 'block') {
             const bObj = vm.blocks.find(function (x) { return x.id === vm.tool.blockType; });
+            const infoPart = !bObj
+              ? ''
+              : (isDesignerNow && bObj.pricing !== 'inventory'
+                ? (bObj.pricing === 'free' ? '免费' : '每块 ' + String(bObj.placeCost) + ' 金币')
+                : '库存 ' + bObj.availableText);
             setText(
               el('mini-tool-label'),
-              '当前画笔：' + (bObj ? bObj.name + '（库存 ' + bObj.availableText + '）' : '')
+              '当前画笔：' + (bObj ? bObj.name + '（' + infoPart + '）' : '')
             );
           } else {
-            setText(el('mini-tool-label'), '当前工具：橡皮擦（点击或拖动收回方块）');
+            setText(el('mini-tool-label'), isDesignerNow ? '当前工具：橡皮擦（点击或拖动删除方块）' : '当前工具：橡皮擦（点击或拖动收回方块）');
           }
         }
       }
@@ -15461,7 +17940,7 @@
           } else if (!u.unlocked) {
             setText(refs.btnEl, u.unlockText);
           } else if (u.canBuy) {
-            setText(refs.btnEl, u.priceFormatted);
+            setText(refs.btnEl, u.id === 'designerSpeed' ? ('升级速度（' + u.priceFormatted + '）') : u.priceFormatted);
           } else {
             setText(refs.btnEl, '还差 ' + u.deficitFormatted);
           }
