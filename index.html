@@ -721,6 +721,59 @@
       font-size: 12px;
     }
 
+    .ball-extra-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ball-extra-actions button {
+      flex: 1 1 0;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+
+    .ball-upgrade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ball-upgrade-row {
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 10px 12px;
+      gap: 4px;
+    }
+
+    .ball-upgrade-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .ball-upgrade-cost {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      white-space: nowrap;
+    }
+
+    .ball-upgrade-row:disabled .ball-upgrade-cost {
+      color: #fda4af;
+    }
+
+    .ball-upgrade-desc {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-sub);
+    }
+
     /* 属性详情与升级 */
     .inspector-box {
       background: rgba(21, 33, 58, 0.9);
@@ -1173,10 +1226,20 @@
         --modal-bottom-padding: 8px;
       }
 
+      #ball-upgrade-modal {
+        align-items: flex-end;
+        --modal-bottom-padding: 8px;
+      }
+
       #layouts-modal .modal-card,
       #save-modal .modal-card {
         max-height: min(42vh, 100%);
         max-height: min(42dvh, 100%);
+      }
+
+      #ball-upgrade-modal .modal-card {
+        max-height: min(65vh, 100%);
+        max-height: min(65dvh, 100%);
       }
 
       #mobile-tab-bar button {
@@ -1617,7 +1680,8 @@
 
       .modal-card,
       #layouts-modal .modal-card,
-      #save-modal .modal-card {
+      #save-modal .modal-card,
+      #ball-upgrade-modal .modal-card {
         max-height: 100%;
         padding: 12px;
       }
@@ -1827,6 +1891,7 @@
           <button type="button" id="tool-none" data-testid="tool-none" class="is-active">选择/移动</button>
           <button type="button" id="tool-eraser" data-testid="tool-eraser">橡皮擦</button>
           <button type="button" id="tool-clear-field" data-testid="tool-clear-field" class="btn-danger">清空场地</button>
+          <button type="button" id="tool-reset-sandbox" data-testid="tool-reset-sandbox" class="btn-danger is-hidden">重置自由模式</button>
           <button type="button" id="ctrl-undo" data-testid="ctrl-undo" disabled>没有可撤销的操作</button>
           <button type="button" id="ctrl-pause" data-testid="ctrl-pause">暂停</button>
           <div id="speed-buttons" class="speed-group"></div>
@@ -1937,6 +2002,18 @@
       </div>
       <div class="modal-actions">
         <button type="button" id="mode-modal-close" data-testid="mode-modal-close" class="btn-ghost">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 换成更高级的球弹窗 -->
+  <div id="ball-upgrade-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="ball-upgrade-title" class="modal-title">换成更高级的球</h2>
+      <div id="ball-upgrade-hint" class="hint-line">原地替换最后一个该类型永久球，不占额外球数上限。</div>
+      <div id="ball-upgrade-list" class="ball-upgrade-list"></div>
+      <div class="modal-actions">
+        <button type="button" id="ball-upgrade-close" data-testid="ball-upgrade-close" class="btn-ghost">关闭</button>
       </div>
     </div>
   </div>
@@ -2104,6 +2181,7 @@
           <li><strong>移动与收回</strong>：取消画笔（选“选择/移动”）后，点击已摆方块可以查看数据或免费收回库存；长按已摆方块并拖动可以直接移动位置；也可以用“橡皮擦”快速收回。</li>
           <li><strong>买卖规则</strong>：买来的方块会进入库存，摆放、移动、收回全部免费。卖出库存里的方块会返还最近一次购买价的 <span id="help-refund-percent"></span>（开局免费赠送的普通方块卖出返还 0）。</li>
           <li><strong>买小球</strong>：攒够金币后，在小球栏购买新球，它会立刻从场地中间附近的空格出发。</li>
+          <li><strong>卖球与换高级球</strong>：在成长和自由创造模式的小球栏，可以卖掉多余的永久球（成长模式返还最近一次购买价的 <span id="help-ball-refund-percent"></span>，场上至少保留 1 个球），也可以把球原地换成已解锁的更高级小球（成长模式补差价，到了小球上限也能换）。</li>
         </ul>
 
         <h3>十二种方块与六种小球</h3>
@@ -2168,7 +2246,7 @@
         <ul>
           <li><strong>原创模式</strong>：按小设计者自己写的规则做：4 种方块、最多 8 个球、发射台瞄准、普通和加分方块撞 3 次消失。新玩家首次打开默认进入此模式。</li>
           <li><strong>成长模式</strong>：<span id="help-starter"></span>一步步赚金币、升创造者等级、解锁更多方块和小球。</li>
-          <li><strong>自由创造模式</strong>：金币无限，全部方块、小球和 <span id="help-sandbox-speeds"></span> 倍速直接开放，适合随心做实验；它的进度与成长模式完全分开，不会算进成长模式统计。</li>
+          <li><strong>自由创造模式</strong>：金币无限，全部方块、小球和 <span id="help-sandbox-speeds"></span> 倍速直接开放，适合随心做实验；它的进度与成长模式完全分开，不会算进成长模式统计。在「工具」里点「重置自由模式」可恢复初始状态，已保存的布局槽位会保留，不影响其他模式。</li>
         </ul>
 
         <h3>声音</h3>
@@ -2210,7 +2288,7 @@
   const chainGain = [0.76, 0.49, 0.34];
 
   const config = {
-    version: '1.2.0',
+    version: '1.3.0',
     saveVersion: 3,
 
     grid: {
@@ -2256,7 +2334,8 @@
       balls: [{ type: 'normal', count: 1 }],
       blocks: { normal: 12 },
       starterBlockRefundRatio: 0,
-      sellRefundRatio: 0.5
+      sellRefundRatio: 0.5,
+      minPermanentBalls: 1
     },
 
     ballOrder: ['normal', 'fast', 'gold', 'split', 'energy', 'pierce'],
@@ -4812,6 +4891,69 @@
     return { ok: true, count: world.balls.length };
   }
 
+  function countPermanentBalls(world) {
+    let count = 0;
+    for (let i = 0; i < world.balls.length; i++) {
+      if (!world.balls[i].isTemp) {
+        count += 1;
+      }
+    }
+    return count;
+  }
+
+  function findLastPermanentBall(world, ballType) {
+    let found = null;
+    for (let i = 0; i < world.balls.length; i++) {
+      const b = world.balls[i];
+      if (!b.isTemp && b.type === ballType) {
+        if (!found || b.id > found.id) {
+          found = b;
+        }
+      }
+    }
+    return found;
+  }
+
+  function replaceBallType(world, ballId, newType, options) {
+    const cfg = getConfig();
+    const ballCfg = cfg.balls[newType];
+    if (!ballCfg) {
+      return { ok: false, reason: '未知的小球类型' };
+    }
+    if (ballCfg.milestone > cfg.currentMilestone) {
+      return { ok: false, reason: '该小球将在下一版加入' };
+    }
+    let target = null;
+    for (let i = 0; i < world.balls.length; i++) {
+      if (world.balls[i].id === ballId) {
+        target = world.balls[i];
+        break;
+      }
+    }
+    if (!target) {
+      return { ok: false, reason: '未找到指定小球' };
+    }
+    if (target.isTemp) {
+      return { ok: false, reason: '临时球不能更换' };
+    }
+    if (target.type === newType) {
+      return { ok: false, reason: '目标小球类型与当前相同' };
+    }
+    const opts = options || {};
+    const oldType = target.type;
+    target.type = newType;
+    target.radius = ballCfg.radius;
+    target.baseSpeed = typeof opts.baseSpeed === 'number' ? opts.baseSpeed : ballCfg.speed;
+    target.splitCounter = 0;
+    target.contactingCells = [];
+    const r = target.radius;
+    if (target.x < r) target.x = r;
+    else if (target.x > world.size - r) target.x = world.size - r;
+    if (target.y < r) target.y = r;
+    else if (target.y > world.size - r) target.y = world.size - r;
+    return { ok: true, ball: target, oldType: oldType, newType: newType };
+  }
+
   function removeBall(world, ballId) {
     for (let i = 0; i < world.balls.length; i++) {
       if (world.balls[i].id === ballId) {
@@ -6016,6 +6158,9 @@
     advance,
     addBall,
     removeBall,
+    countPermanentBalls,
+    findLastPermanentBall,
+    replaceBallType,
     canPlaceBlock,
     placeBlock,
     removeBlock,
@@ -7425,6 +7570,202 @@
     return { ok: true, refund: refund, owned: entry.owned };
   }
 
+  function getBallSellRefund(state, ballType) {
+    const cfg = getConfig();
+    const BigNum = BC.BigNum;
+    if (state.mode === 'designer' || state.mode === 'sandbox') {
+      return BigNum.clone(BigNum.ZERO);
+    }
+    const def = cfg.balls[ballType];
+    const entry = state.balls[ballType];
+    if (!def || !entry || entry.purchasedCount <= 0) {
+      return BigNum.clone(BigNum.ZERO);
+    }
+    const lastPrice = getPrice(def.basePrice, def.priceGrowth, entry.purchasedCount - 1);
+    return BigNum.mulNumber(lastPrice, cfg.starter.sellRefundRatio);
+  }
+
+  function canSellBall(state, ballType) {
+    const cfg = getConfig();
+    const BigNum = BC.BigNum;
+    if (state.mode === 'designer') {
+      return { ok: false, code: 'designer_mode', refund: BigNum.clone(BigNum.ZERO), reason: '原创模式没有卖球功能' };
+    }
+    const def = cfg.balls[ballType];
+    const entry = state.balls[ballType];
+    if (!def || !entry) {
+      return { ok: false, code: 'unknown_ball', refund: BigNum.clone(BigNum.ZERO), reason: '未知小球类型' };
+    }
+    const refund = getBallSellRefund(state, ballType);
+    if (entry.owned <= 0) {
+      return { ok: false, code: 'none_owned', refund: refund, reason: '场上没有这种球' };
+    }
+    const minBalls = cfg.starter.minPermanentBalls || 1;
+    if (getTotalOwnedBalls(state) <= minBalls) {
+      return { ok: false, code: 'min_balls', refund: refund, reason: '至少留 ' + String(minBalls) + ' 个球' };
+    }
+    return { ok: true, code: '', refund: refund, reason: '' };
+  }
+
+  function sellBall(state, ballType) {
+    const BigNum = BC.BigNum;
+    const check = canSellBall(state, ballType);
+    if (!check.ok) {
+      return check;
+    }
+    const entry = state.balls[ballType];
+    if (state.mode === 'growth') {
+      const nextCoins = BigNum.add(state.coins, check.refund);
+      if (!BigNum.isValid(check.refund) || !BigNum.isValid(nextCoins)) {
+        return { ok: false, code: 'invalid_refund', refund: BigNum.clone(BigNum.ZERO), reason: '退款计算非法' };
+      }
+      state.coins = nextCoins;
+    }
+    entry.owned -= 1;
+    if (entry.purchasedCount > 0) {
+      entry.purchasedCount -= 1;
+    }
+    return { ok: true, code: '', refund: check.refund, owned: entry.owned };
+  }
+
+  function getHigherBallTypes(state, fromType) {
+    const cfg = getConfig();
+    if (state.mode === 'designer') {
+      return [];
+    }
+    const fromIdx = cfg.ballOrder.indexOf(fromType);
+    if (fromIdx < 0) {
+      return [];
+    }
+    const list = [];
+    for (let i = fromIdx + 1; i < cfg.ballOrder.length; i++) {
+      const id = cfg.ballOrder[i];
+      const def = cfg.balls[id];
+      if (!def || def.milestone > cfg.currentMilestone) continue;
+      if (isUnlocked(state, 'ball', id).unlocked) {
+        list.push(id);
+      }
+    }
+    return list;
+  }
+
+  function getBallUpgradeCost(state, fromType, toType) {
+    const BigNum = BC.BigNum;
+    if (state.mode === 'sandbox') {
+      return {
+        cost: BigNum.clone(BigNum.ZERO),
+        targetPrice: BigNum.clone(BigNum.ZERO),
+        refund: BigNum.clone(BigNum.ZERO)
+      };
+    }
+    const targetPrice = getItemPrice(state, 'ball', toType) || BigNum.clone(BigNum.ZERO);
+    const refund = getBallSellRefund(state, fromType);
+    const diff = BigNum.sub(targetPrice, refund);
+    return {
+      cost: diff.ok ? diff.value : BigNum.clone(BigNum.ZERO),
+      targetPrice: targetPrice,
+      refund: refund
+    };
+  }
+
+  function canUpgradeBall(state, fromType, toType) {
+    const cfg = getConfig();
+    const BigNum = BC.BigNum;
+    if (state.mode === 'designer') {
+      return { ok: false, code: 'designer_mode', cost: BigNum.clone(BigNum.ZERO), canAfford: false, deficit: BigNum.clone(BigNum.ZERO), reason: '原创模式没有换球功能' };
+    }
+    const fromIdx = cfg.ballOrder.indexOf(fromType);
+    const toIdx = cfg.ballOrder.indexOf(toType);
+    if (fromIdx < 0 || toIdx < 0 || !cfg.balls[fromType] || !cfg.balls[toType]) {
+      return { ok: false, code: 'unknown_ball', cost: BigNum.clone(BigNum.ZERO), canAfford: false, deficit: BigNum.clone(BigNum.ZERO), reason: '未知小球类型' };
+    }
+    if (toIdx <= fromIdx) {
+      return { ok: false, code: 'not_higher', cost: BigNum.clone(BigNum.ZERO), canAfford: false, deficit: BigNum.clone(BigNum.ZERO), reason: '只能换成更高级的小球' };
+    }
+    const unlock = isUnlocked(state, 'ball', toType);
+    if (!unlock.unlocked) {
+      return { ok: false, code: 'locked', cost: BigNum.clone(BigNum.ZERO), canAfford: false, deficit: BigNum.clone(BigNum.ZERO), reason: unlock.reason || '目标小球尚未解锁' };
+    }
+    const fromEntry = state.balls[fromType];
+    if (!fromEntry || fromEntry.owned <= 0) {
+      return { ok: false, code: 'none_owned', cost: BigNum.clone(BigNum.ZERO), canAfford: false, deficit: BigNum.clone(BigNum.ZERO), reason: '场上没有这种球' };
+    }
+    const costInfo = getBallUpgradeCost(state, fromType, toType);
+    if (state.mode === 'sandbox') {
+      return {
+        ok: true,
+        code: '',
+        cost: BigNum.clone(BigNum.ZERO),
+        targetPrice: BigNum.clone(BigNum.ZERO),
+        refund: BigNum.clone(BigNum.ZERO),
+        canAfford: true,
+        deficit: BigNum.clone(BigNum.ZERO),
+        reason: ''
+      };
+    }
+    if (!BigNum.isValid(costInfo.cost) || !BigNum.isValid(state.coins)) {
+      return { ok: false, code: 'invalid_amount', cost: costInfo.cost, canAfford: false, deficit: BigNum.clone(BigNum.ZERO), reason: '金额状态异常' };
+    }
+    if (BigNum.lt(state.coins, costInfo.cost)) {
+      const diff = BigNum.sub(costInfo.cost, state.coins);
+      return {
+        ok: false,
+        code: 'insufficient_coins',
+        cost: costInfo.cost,
+        targetPrice: costInfo.targetPrice,
+        refund: costInfo.refund,
+        canAfford: false,
+        deficit: diff.ok ? diff.value : BigNum.clone(BigNum.ZERO),
+        reason: '金币不足'
+      };
+    }
+    return {
+      ok: true,
+      code: '',
+      cost: costInfo.cost,
+      targetPrice: costInfo.targetPrice,
+      refund: costInfo.refund,
+      canAfford: true,
+      deficit: BigNum.clone(BigNum.ZERO),
+      reason: ''
+    };
+  }
+
+  function upgradeBall(state, fromType, toType) {
+    const BigNum = BC.BigNum;
+    const check = canUpgradeBall(state, fromType, toType);
+    if (!check.ok) {
+      return check;
+    }
+    if (state.mode === 'growth' && !BigNum.isZero(check.cost)) {
+      const subRes = BigNum.sub(state.coins, check.cost);
+      if (!subRes.ok || !BigNum.isValid(subRes.value)) {
+        return { ok: false, code: 'charge_failed', reason: '扣款校验失败' };
+      }
+      state.coins = subRes.value;
+    }
+    const fromEntry = state.balls[fromType];
+    const toEntry = state.balls[toType];
+    fromEntry.owned -= 1;
+    if (fromEntry.purchasedCount > 0) {
+      fromEntry.purchasedCount -= 1;
+    }
+    toEntry.owned += 1;
+    toEntry.purchasedCount += 1;
+    if (state.mode === 'growth') {
+      state.stats.totalPurchases += 1;
+    }
+    return {
+      ok: true,
+      code: '',
+      cost: check.cost,
+      refund: check.refund,
+      targetPrice: check.targetPrice,
+      fromOwned: fromEntry.owned,
+      toOwned: toEntry.owned
+    };
+  }
+
   function getAvailableSpeeds(state) {
     return computeUnlocksForState(state.mode, state.creatorLevel, state.upgrades.speedUnlock).speeds;
   }
@@ -7495,6 +7836,13 @@
     canPurchase,
     purchase,
     sellBlock,
+    getBallSellRefund,
+    canSellBall,
+    sellBall,
+    getHigherBallTypes,
+    getBallUpgradeCost,
+    canUpgradeBall,
+    upgradeBall,
     getInventoryAvailable,
     getAvailableSpeeds,
     isUnlocked,
@@ -10484,6 +10832,116 @@
       return { ok: true, reason: '', message: msg, ball: addRes.ball, owned: res.owned };
     }
 
+    function sellBall(ballType) {
+      const m = current();
+      if (m.mode === 'designer') {
+        const msg = '原创模式没有卖球功能';
+        pushToast('info', msg);
+        return { ok: false, reason: 'designer_mode', message: msg };
+      }
+      const def = cfg.balls[ballType];
+      if (!def) {
+        return { ok: false, reason: 'unknown_ball', message: '未知小球类型' };
+      }
+      const minBalls = cfg.starter.minPermanentBalls || 1;
+      const permCount = BC.sim.countPermanentBalls(m.world);
+      const targetBall = BC.sim.findLastPermanentBall(m.world, ballType);
+      if (!targetBall) {
+        const msg = '场上没有这种永久球';
+        pushToast('warn', msg);
+        return { ok: false, reason: 'no_ball', message: msg };
+      }
+      if (permCount <= minBalls) {
+        const msg = '至少留 ' + String(minBalls) + ' 个球';
+        pushToast('warn', msg);
+        return { ok: false, reason: 'min_balls', message: msg };
+      }
+      const check = BC.economy.canSellBall(m.economy, ballType);
+      if (!check.ok) {
+        const msg = check.reason || '无法卖球';
+        pushToast('warn', msg);
+        return { ok: false, reason: check.code || check.reason, message: msg };
+      }
+      const res = BC.economy.sellBall(m.economy, ballType);
+      if (!res.ok) {
+        const msg = res.reason || '卖球失败';
+        pushToast('warn', msg);
+        return { ok: false, reason: res.code || res.reason, message: msg };
+      }
+      const rem = BC.sim.removeBall(m.world, targetBall.id);
+      if (!rem.ok) {
+        pushToast('warn', rem.reason || '移除小球失败');
+        return { ok: false, reason: 'remove_failed', message: rem.reason || '移除小球失败' };
+      }
+      if (m.science.selectedBallId === targetBall.id) {
+        m.science.selectedBallId = null;
+      }
+      m.science.trails.delete(targetBall.id);
+      m.science.ballStats.delete(targetBall.id);
+      saveNow();
+      const refundText = formatBN(res.refund, settings);
+      const msg = m.mode === 'sandbox'
+        ? ('已卖掉 1 个' + def.name)
+        : ('已卖掉 1 个' + def.name + '，返还 ' + refundText);
+      pushToast('info', msg);
+      return { ok: true, reason: '', message: msg, ballId: targetBall.id, refund: res.refund, owned: res.owned };
+    }
+
+    function upgradeBall(fromType, toType) {
+      const m = current();
+      if (m.mode === 'designer') {
+        const msg = '原创模式没有换球功能';
+        pushToast('info', msg);
+        return { ok: false, reason: 'designer_mode', message: msg };
+      }
+      const fromDef = cfg.balls[fromType];
+      const toDef = cfg.balls[toType];
+      if (!fromDef || !toDef) {
+        return { ok: false, reason: 'unknown_ball', message: '未知小球类型' };
+      }
+      const targetBall = BC.sim.findLastPermanentBall(m.world, fromType);
+      if (!targetBall) {
+        const msg = '场上没有这种永久球';
+        pushToast('warn', msg);
+        return { ok: false, reason: 'no_ball', message: msg };
+      }
+      const check = BC.economy.canUpgradeBall(m.economy, fromType, toType);
+      if (!check.ok) {
+        let msg = check.reason || '无法换球';
+        if (check.code === 'insufficient_coins' && BigNum.isValid(check.deficit)) {
+          msg = '金币不够，还差 ' + formatBN(check.deficit, settings);
+        }
+        pushToast('warn', msg);
+        return { ok: false, reason: check.code || check.reason, deficit: check.deficit, message: msg };
+      }
+      const econRes = BC.economy.upgradeBall(m.economy, fromType, toType);
+      if (!econRes.ok) {
+        const msg = econRes.reason || '换球失败';
+        pushToast('warn', msg);
+        return { ok: false, reason: econRes.code || econRes.reason, message: msg };
+      }
+      const repRes = BC.sim.replaceBallType(m.world, targetBall.id, toType);
+      if (!repRes.ok) {
+        pushToast('warn', repRes.reason || '替换小球失败');
+        return { ok: false, reason: 'replace_failed', message: repRes.reason || '替换小球失败' };
+      }
+      saveNow();
+      const msg = '已把 1 个' + fromDef.name + '换成' + toDef.name;
+      pushToast('success', msg);
+      return {
+        ok: true,
+        reason: '',
+        message: msg,
+        ball: repRes.ball,
+        ballId: targetBall.id,
+        fromType: fromType,
+        toType: toType,
+        cost: econRes.cost,
+        fromOwned: econRes.fromOwned,
+        toOwned: econRes.toOwned
+      };
+    }
+
     function getUpgradeLabel(upgradeId) {
       if (upgradeId === 'designerSpeed') return '小球速度';
       if (upgradeId === 'designerGoldPower') return '加分威力';
@@ -11679,6 +12137,35 @@
       return { ok: true, reason: '', message: msg };
     }
 
+    function resetSandbox() {
+      if (activeMode !== 'sandbox') {
+        const msg = '仅自由创造模式支持重置';
+        pushToast('warn', msg);
+        return { ok: false, reason: 'not_sandbox', message: msg };
+      }
+      heavyScene = null;
+      const preservedLayouts = modes.sandbox.layouts.map(function (slot) {
+        if (!slot) return null;
+        return {
+          name: slot.name,
+          size: slot.size,
+          cells: slot.cells.map(function (c) { return Object.assign({}, c); })
+        };
+      });
+      const sandboxSeed = typeof baseSeed === 'number' ? baseSeed + 1 : String(baseSeed) + '_sb';
+      const freshBundle = makeFreshModeBundle('sandbox', sandboxSeed);
+      freshBundle.layouts = preservedLayouts;
+      modes.sandbox = createModeRuntime('sandbox', freshBundle);
+      tool = { kind: 'none', blockType: null };
+      selectedCell = null;
+      dragLastGx = null;
+      dragLastGy = null;
+      saveModeNow('sandbox');
+      const msg = '自由模式已重置';
+      pushToast('info', msg);
+      return { ok: true, reason: '', message: msg };
+    }
+
     function setScientificNotation(enabled) {
       settings.scientificNotation = Boolean(enabled);
       saveSettingsNow();
@@ -12411,6 +12898,46 @@
           unlockText = String(def.unlockLevel) + ' 级解锁';
         }
 
+        const minBalls = cfg.starter.minPermanentBalls || 1;
+        const sellCheck = !isDesigner ? BC.economy.canSellBall(econ, id) : null;
+        const sellRefundBN = sellCheck ? sellCheck.refund : BigNum.ZERO;
+        const sellRefundFormatted = isSandbox ? '0' : formatBN(sellRefundBN, settings);
+        const canSellBall = Boolean(!isDesigner && sellCheck && sellCheck.ok && inWorld > 0 && permBalls > minBalls);
+        let sellButtonText = '卖掉 1 个 · 返还 ' + sellRefundFormatted;
+        if (!isDesigner && inWorld > 0 && permBalls <= minBalls) {
+          sellButtonText = '至少留 ' + String(minBalls) + ' 个球';
+        }
+
+        const ballIdx = cfg.ballOrder.indexOf(id);
+        const isHighestTier = !isDesigner && ballIdx === cfg.ballOrder.length - 1;
+        const higherIds = !isDesigner ? BC.economy.getHigherBallTypes(econ, id) : [];
+        const upgradeOptions = [];
+        for (let h = 0; h < higherIds.length; h++) {
+          const targetId = higherIds[h];
+          const targetDef = cfg.balls[targetId];
+          const upgCheck = BC.economy.canUpgradeBall(econ, id, targetId);
+          const costBN = upgCheck.cost || BigNum.ZERO;
+          const deficitBN = upgCheck.deficit || BigNum.ZERO;
+          upgradeOptions.push({
+            id: targetId,
+            name: targetDef.name,
+            description: BALL_DESCRIPTIONS[targetId] || '',
+            cost: BigNum.toString(costBN),
+            costFormatted: isSandbox ? '免费' : formatBN(costBN, settings),
+            canAfford: upgCheck.canAfford,
+            canUpgrade: Boolean(upgCheck.ok && inWorld > 0),
+            deficit: BigNum.toString(deficitBN),
+            deficitFormatted: formatBN(deficitBN, settings)
+          });
+        }
+        const canOpenUpgrade = !isDesigner && inWorld > 0 && upgradeOptions.length > 0;
+        let upgradeButtonText = '换成更高级';
+        if (isHighestTier) {
+          upgradeButtonText = '已是最高级';
+        } else if (upgradeOptions.length === 0) {
+          upgradeButtonText = '更高级的还没解锁';
+        }
+
         balls.push({
           id: id,
           name: def.name,
@@ -12433,7 +12960,16 @@
           capped: capped,
           deficit: BigNum.toString(buyCheck.deficit || BigNum.ZERO),
           deficitFormatted: formatBN(buyCheck.deficit || BigNum.ZERO, settings),
-          reason: buyCheck.reason
+          reason: buyCheck.reason,
+          canSell: canSellBall,
+          sellRefund: BigNum.toString(sellRefundBN),
+          sellRefundFormatted: sellRefundFormatted,
+          sellButtonText: sellButtonText,
+          isHighestTier: isHighestTier,
+          hasUnlockedHigher: upgradeOptions.length > 0,
+          canOpenUpgrade: canOpenUpgrade,
+          upgradeButtonText: upgradeButtonText,
+          upgradeOptions: upgradeOptions
         });
       }
 
@@ -12726,6 +13262,8 @@
       buyBlock: buyBlock,
       sellBlock: sellBlock,
       buyBall: buyBall,
+      sellBall: sellBall,
+      upgradeBall: upgradeBall,
       buyUpgrade: buyUpgrade,
       launchDesignerBalls: launchDesignerBalls,
       recallDesignerBalls: recallDesignerBalls,
@@ -12738,6 +13276,7 @@
       switchMode: switchMode,
       saveNow: saveNow,
       resetSave: resetSave,
+      resetSandbox: resetSandbox,
       setScientificNotation: setScientificNotation,
       setEffectLevel: setEffectLevel,
       setAutoAdjustEffects: setAutoAdjustEffects,
@@ -16378,12 +16917,12 @@
   };
 
   const BALL_TESTIDS = {
-    normal: { select: 'select-ball-normal', buy: 'buy-ball-normal' },
-    fast: { select: 'select-ball-fast', buy: 'buy-ball-fast' },
-    gold: { select: 'select-ball-gold', buy: 'buy-ball-gold' },
-    split: { select: 'select-ball-split', buy: 'buy-ball-split' },
-    energy: { select: 'select-ball-energy', buy: 'buy-ball-energy' },
-    pierce: { select: 'select-ball-pierce', buy: 'buy-ball-pierce' }
+    normal: { select: 'select-ball-normal', buy: 'buy-ball-normal', sell: 'sell-ball-normal', upgrade: 'upgrade-ball-normal' },
+    fast: { select: 'select-ball-fast', buy: 'buy-ball-fast', sell: 'sell-ball-fast', upgrade: 'upgrade-ball-fast' },
+    gold: { select: 'select-ball-gold', buy: 'buy-ball-gold', sell: 'sell-ball-gold', upgrade: 'upgrade-ball-gold' },
+    split: { select: 'select-ball-split', buy: 'buy-ball-split', sell: 'sell-ball-split', upgrade: 'upgrade-ball-split' },
+    energy: { select: 'select-ball-energy', buy: 'buy-ball-energy', sell: 'sell-ball-energy', upgrade: 'upgrade-ball-energy' },
+    pierce: { select: 'select-ball-pierce', buy: 'buy-ball-pierce', sell: 'sell-ball-pierce', upgrade: 'upgrade-ball-pierce' }
   };
 
   const UPGRADE_TESTIDS = {
@@ -16445,7 +16984,7 @@
 
   const MODAL_IDS = [
     'confirm-modal', 'settings-modal', 'help-modal', 'layouts-modal',
-    'layout-missing-modal', 'save-modal', 'offline-summary', 'mode-modal'
+    'layout-missing-modal', 'save-modal', 'offline-summary', 'mode-modal', 'ball-upgrade-modal'
   ];
 
   function speedToTestId(scale) {
@@ -16474,6 +17013,7 @@
     let landscapeAutoTab = false; // 横屏时自动打开的标签（回到竖屏时自动收起）
     let desktopLeftTab = 'blocks'; // 'blocks' | 'balls'
     let pendingConfirm = null; // { title, body, onConfirm }
+    let upgradeModalBallType = null;
     let lastToastId = 0;
     let effectLevel = BC.config.defaultSettings.effectLevel;
     let pixelRatioCap = BC.config.autoEffects.defaultPixelRatioCap;
@@ -16570,6 +17110,69 @@
     function closeConfirm() {
       pendingConfirm = null;
       setHidden(el('confirm-modal'), true);
+    }
+
+    function closeBallUpgradeModal() {
+      upgradeModalBallType = null;
+      setHidden(el('ball-upgrade-modal'), true);
+    }
+
+    function renderBallUpgradeModal(vm) {
+      if (!upgradeModalBallType || !vm || vm.mode === 'designer') {
+        closeBallUpgradeModal();
+        return;
+      }
+      const ball = vm.balls.find(function (x) { return x.id === upgradeModalBallType; });
+      if (!ball || ball.inWorld <= 0 || !ball.upgradeOptions || ball.upgradeOptions.length === 0) {
+        closeBallUpgradeModal();
+        return;
+      }
+      setText(el('ball-upgrade-title'), '把 1 个' + ball.name + '换成更高级的球');
+      const listEl = el('ball-upgrade-list');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+      for (let i = 0; i < ball.upgradeOptions.length; i++) {
+        const opt = ball.upgradeOptions[i];
+        const targetId = opt.id;
+        const costText = vm.mode === 'sandbox'
+          ? '免费'
+          : (opt.canAfford ? ('补 ' + opt.costFormatted + ' 金币') : ('还差 ' + opt.deficitFormatted));
+        const rowBtn = h('button', {
+          type: 'button',
+          class: 'ball-upgrade-row',
+          'data-testid': 'ball-upgrade-to-' + targetId
+        }, [
+          h('span', { class: 'ball-upgrade-head' }, [
+            h('strong', { text: opt.name }),
+            h('span', { class: 'ball-upgrade-cost', text: costText })
+          ]),
+          h('span', { class: 'ball-upgrade-desc', text: opt.description })
+        ]);
+        rowBtn.disabled = !opt.canUpgrade;
+        rowBtn.addEventListener('click', function () {
+          const fromId = upgradeModalBallType;
+          const res = app.upgradeBall(fromId, targetId);
+          playResult(res, 'buy-ball');
+          if (res.ok) {
+            closeBallUpgradeModal();
+            flashPulse(el('stat-balls'));
+            flashPulse(el('stat-coins'));
+          }
+          sync(app.getViewModel());
+          onAfterAction();
+        });
+        listEl.appendChild(rowBtn);
+      }
+    }
+
+    function openBallUpgradeModal(ballType) {
+      const vm = app.getViewModel();
+      if (vm.mode === 'designer') return;
+      const ball = vm.balls.find(function (x) { return x.id === ballType; });
+      if (!ball || !ball.canOpenUpgrade) return;
+      upgradeModalBallType = ballType;
+      renderBallUpgradeModal(vm);
+      setHidden(el('ball-upgrade-modal'), false);
     }
 
     function anyModalOpen() {
@@ -16766,7 +17369,9 @@
           const ball = vm.balls[i];
           const ballTids = BALL_TESTIDS[ball.id] || {
             select: 'select-ball-' + ball.id,
-            buy: 'buy-ball-' + ball.id
+            buy: 'buy-ball-' + ball.id,
+            sell: 'sell-ball-' + ball.id,
+            upgrade: 'upgrade-ball-' + ball.id
           };
           const refs = buildCard(ball, ballTids, BALL_SVG_MAP, false, '查看属性');
           const ballId = ball.id;
@@ -16786,6 +17391,28 @@
             sync(app.getViewModel());
             onAfterAction();
           });
+
+          if (vm.mode !== 'designer') {
+            const ballSellBtn = h('button', { type: 'button', class: 'btn btn-ghost', 'data-testid': ballTids.sell, text: '卖掉 1 个' });
+            const ballUpgradeBtn = h('button', { type: 'button', class: 'btn btn-primary', 'data-testid': ballTids.upgrade, text: '换成更高级' });
+            ballSellBtn.addEventListener('click', function () {
+              const res = app.sellBall(ballId);
+              playResult(res, 'sell');
+              if (res.ok) {
+                flashPulse(el('stat-coins'));
+                flashPulse(el('stat-balls'));
+              }
+              sync(app.getViewModel());
+              onAfterAction();
+            });
+            ballUpgradeBtn.addEventListener('click', function () {
+              audio.playUi('toggle');
+              openBallUpgradeModal(ballId);
+            });
+            refs.card.appendChild(h('div', { class: 'ball-extra-actions' }, [ballSellBtn, ballUpgradeBtn]));
+            refs.ballSellBtn = ballSellBtn;
+            refs.ballUpgradeBtn = ballUpgradeBtn;
+          }
 
           ballsBox.appendChild(refs.card);
           ballCards[ballId] = refs;
@@ -17077,6 +17704,28 @@
         });
       }
 
+      const resetSandboxBtn = el('tool-reset-sandbox');
+      if (resetSandboxBtn) {
+        resetSandboxBtn.addEventListener('click', function () {
+          openConfirm(
+            '确认重置自由模式？',
+            '把自由模式的场地、小球和设置都恢复成刚进来时的样子？保存的布局槽位不会删。成长模式和原创模式不受影响。',
+            function () {
+              playResult(app.resetSandbox(), 'clear-field');
+              if (renderer) renderer.resetVisualState();
+              refreshAfterEdit();
+            }
+          );
+        });
+      }
+
+      const ballUpgradeClose = el('ball-upgrade-close');
+      if (ballUpgradeClose) {
+        ballUpgradeClose.addEventListener('click', function () {
+          closeBallUpgradeModal();
+        });
+      }
+
       const undoBtn = el('ctrl-undo');
       if (undoBtn) {
         undoBtn.addEventListener('click', function () {
@@ -17229,6 +17878,7 @@
 
       // 模式切换三选一面板
       function chooseMode(targetMode) {
+        closeBallUpgradeModal();
         playResult(app.switchMode(targetMode), 'toggle');
         setHidden(el('mode-modal'), true);
         if (renderer) renderer.resetVisualState();
@@ -17740,6 +18390,15 @@
         } else {
           setText(refs.buyBtn, '还差 ' + ball.deficitFormatted);
         }
+
+        if (refs.ballSellBtn) {
+          refs.ballSellBtn.disabled = !ball.canSell;
+          setText(refs.ballSellBtn, ball.sellButtonText);
+        }
+        if (refs.ballUpgradeBtn) {
+          refs.ballUpgradeBtn.disabled = !ball.canOpenUpgrade;
+          setText(refs.ballUpgradeBtn, ball.upgradeButtonText);
+        }
       }
     }
 
@@ -17894,6 +18553,7 @@
       // 工具状态
       toggleClass(el('tool-eraser'), 'is-active', vm.tool.kind === 'eraser');
       toggleClass(el('tool-none'), 'is-active', vm.tool.kind === 'none');
+      setHidden(el('tool-reset-sandbox'), vm.mode !== 'sandbox');
       setText(el('ctrl-pause'), vm.paused ? '继续' : '暂停');
       toggleClass(el('ctrl-pause'), 'is-active', vm.paused);
       syncUndo(vm);
@@ -17924,6 +18584,9 @@
 
       syncBlockCards(vm);
       syncBallCards(vm);
+      if (upgradeModalBallType && isShown(el('ball-upgrade-modal'))) {
+        renderBallUpgradeModal(vm);
+      }
       inspector.sync(vm);
 
       // 升级列表同步
@@ -18026,6 +18689,7 @@
       setText(el('help-ball-gold'), `黄金球单次撞击的基础收益系数为 ${cfg.balls.gold.incomeCoeff}。`);
       setText(el('help-empty-percent'), percent(cfg.grid.minEmptyRatio));
       setText(el('help-refund-percent'), percent(cfg.starter.sellRefundRatio));
+      setText(el('help-ball-refund-percent'), percent(cfg.starter.sellRefundRatio));
       setText(el('help-temp-ball-percent'), percent(cfg.tempBall.incomeMult));
       setText(el('help-offline-baseline'), `成长模式初始按离开前平均收益的 ${percent(cfg.offline.baseRatio)} 计算，最多计算 ${cfg.offline.baseMaxSeconds / 3600} 小时。`);
       setText(el('help-starter'), `从 ${cfg.starter.coins} 金币、${cfg.starter.balls[0].count} 个普通球和 ${cfg.starter.blocks.normal} 个免费普通方块起步，`);
