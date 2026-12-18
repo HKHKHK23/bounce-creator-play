@@ -182,6 +182,31 @@
       z-index: 20;
     }
 
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    #btn-minigames {
+      min-width: 44px;
+      min-height: 44px;
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      font-size: 13px;
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.32), rgba(124, 58, 237, 0.32));
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+      white-space: nowrap;
+    }
+
+    #btn-minigames .mg-btn-svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+    }
+
     #ctrl-sound {
       min-width: 44px;
       min-height: 44px;
@@ -1095,6 +1120,14 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
 
+      .stat-box {
+        padding: 4px 6px;
+      }
+
+      .stat-value {
+        font-size: 13px;
+      }
+
       #workspace {
         grid-template-columns: 1fr 1fr;
         grid-template-rows: minmax(0, 1fr) auto minmax(0, 0.65fr);
@@ -1110,7 +1143,7 @@
     /* 手机竖屏断点：< 600px */
     @media (max-width: 599px) {
       #top-bar {
-        padding: 5px 8px;
+        padding: 5px 6px;
         gap: 4px;
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
@@ -1125,16 +1158,20 @@
         gap: 4px;
       }
 
+      #app-root[data-mode="designer"] .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
       .stat-box {
-        padding: 3px 5px;
+        padding: 3px 4px;
       }
 
       .stat-label {
-        font-size: 10px;
+        font-size: 11px;
       }
 
       .stat-value {
-        font-size: 12px;
+        font-size: 11px;
       }
 
       .level-stat {
@@ -1229,6 +1266,41 @@
       #ball-upgrade-modal {
         align-items: flex-end;
         --modal-bottom-padding: 8px;
+      }
+
+      #minigame-modal {
+        align-items: flex-end;
+        --modal-bottom-padding: 8px;
+      }
+
+      #minigame-modal .modal-card {
+        max-height: min(88vh, 100%);
+        max-height: min(88dvh, 100%);
+        border-radius: 16px 16px 12px 12px;
+      }
+
+      .top-bar-actions {
+        gap: 4px;
+      }
+
+      #btn-minigames {
+        padding: 0;
+        width: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        gap: 0;
+      }
+
+      #btn-minigames .mg-btn-label {
+        display: none;
+      }
+
+      .stat-box {
+        padding: 3px 4px;
+      }
+
+      .stat-value {
+        font-size: 11px;
       }
 
       #layouts-modal .modal-card,
@@ -1607,9 +1679,10 @@
 
       .brand-group { display: none; }
       .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-      .stat-box { padding: 3px 5px; }
-      .stat-label { font-size: 10px; }
-      .stat-value { font-size: 12px; }
+      #app-root[data-mode="designer"] .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stat-box { padding: 3px 4px; }
+      .stat-label { font-size: 11px; }
+      .stat-value { font-size: 11px; }
       .level-stat { grid-column: span 2; }
       .left-switcher { display: none; }
 
@@ -1685,6 +1758,450 @@
         max-height: 100%;
         padding: 12px;
       }
+
+      #minigame-modal {
+        --modal-field-width: 0px;
+      }
+
+      .top-bar-actions {
+        gap: 4px;
+      }
+
+      #btn-minigames {
+        padding: 0;
+        width: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        gap: 0;
+      }
+
+      #btn-minigames .mg-btn-label {
+        display: none;
+      }
+    }
+
+    /* ===== 小游戏面板与玩法样式 ===== */
+    #minigame-modal {
+      z-index: 82;
+    }
+
+    .minigame-card {
+      max-width: 560px;
+      gap: 12px;
+    }
+
+    .minigame-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .minigame-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .mg-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mg-hub-card {
+      width: 100%;
+      min-height: 124px;
+      padding: 12px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      text-align: left;
+      gap: 6px;
+      background: linear-gradient(160deg, rgba(21, 33, 58, 0.96), rgba(14, 22, 40, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+    }
+
+    .mg-hub-card.is-upcoming {
+      opacity: 0.62;
+      background: rgba(15, 23, 42, 0.82);
+      border-color: rgba(148, 163, 184, 0.24);
+      color: var(--text-sub);
+    }
+
+    .mg-hub-card-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #e0f2fe;
+    }
+
+    .mg-hub-card.is-upcoming .mg-hub-card-head {
+      color: #94a3b8;
+    }
+
+    .mg-hub-card-desc {
+      font-size: 13px;
+      font-weight: 400;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .mg-hub-card-best {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    .mg-hub-card.is-upcoming .mg-hub-card-best {
+      color: #94a3b8;
+    }
+
+    .mg-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mg-row-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mg-row-btns button {
+      flex: 1 1 0;
+      min-height: 44px;
+      font-size: 15px;
+    }
+
+    .quiz-banner {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(21, 33, 58, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .quiz-stats {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .quiz-question-box {
+      padding: 16px 12px;
+      border-radius: 12px;
+      background: #090f1d;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-progress {
+      font-size: 13px;
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    .quiz-expression {
+      font-size: 28px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: 1px;
+    }
+
+    .quiz-choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .quiz-choices button {
+      min-height: 54px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .quiz-choices button.is-correct {
+      background: rgba(52, 211, 153, 0.28);
+      border-color: #34d399;
+      color: #d1fae5;
+    }
+
+    .quiz-choices button.is-wrong {
+      background: rgba(251, 113, 133, 0.25);
+      border-color: #fb7185;
+      color: #ffe4e6;
+    }
+
+    .quiz-feedback {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .quiz-feedback.is-ok {
+      background: rgba(52, 211, 153, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #86efac;
+    }
+
+    .quiz-feedback.is-error {
+      background: rgba(251, 113, 133, 0.18);
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      color: #fda4af;
+    }
+
+    .quiz-summary-card {
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(21, 33, 58, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .runner-canvas-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    #runner-canvas {
+      width: min(100%, 340px);
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: #090f1d;
+      touch-action: manipulation;
+      display: block;
+    }
+
+    .runner-lane-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .runner-lane-controls button {
+      min-height: 52px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .runner-result-title {
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .runner-result-title.is-ok {
+      background: rgba(52, 211, 153, 0.18);
+      color: #86efac;
+    }
+
+    .runner-result-title.is-error {
+      background: rgba(251, 113, 133, 0.18);
+      color: #fda4af;
+    }
+
+    .runner-result-numbers {
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .runner-result-correct {
+      text-align: center;
+      font-size: 15px;
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    .runner-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .runner-check-row {
+      display: grid;
+      grid-template-columns: 62px 1fr 1fr 24px;
+      gap: 6px;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .runner-check-row.is-ok strong { color: #34d399; }
+    .runner-check-row.is-miss strong { color: #fb7185; }
+    .runner-check-idx { color: var(--text-sub); font-size: 13px; }
+
+    /* 跳跳球样式 */
+    .jump-canvas-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    #jump-canvas {
+      width: min(100%, 360px);
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: #090f1d;
+      touch-action: none;
+      display: block;
+    }
+
+    .jump-charge-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+
+    .jump-charge-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24);
+      transition: width 0.04s linear;
+    }
+
+    #jump-hold {
+      min-height: 54px;
+      font-size: 17px;
+      font-weight: 700;
+      touch-action: none;
+    }
+
+    /* 方块三连样式 */
+    .triple-board-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      border-radius: 12px;
+      background: #090f1d;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    .triple-board-stage {
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .triple-tile {
+      position: absolute;
+      min-width: 36px;
+      min-height: 36px;
+      padding: 2px;
+      border-radius: 8px;
+      background: #162442;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 3px 0 rgba(2, 6, 23, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .triple-tile.is-covered {
+      filter: brightness(0.42);
+      opacity: 0.72;
+      border-color: rgba(148, 163, 184, 0.35);
+      cursor: not-allowed;
+    }
+
+    .triple-tile .item-svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .triple-tray {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(21, 33, 58, 0.7);
+      border: 1px dashed rgba(251, 191, 36, 0.45);
+    }
+
+    .triple-tray-label {
+      font-size: 12px;
+      color: #fde68a;
+      margin-right: 4px;
+    }
+
+    .triple-tray-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 4px;
+    }
+
+    .triple-slot-bar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .triple-slot-cell {
+      height: 44px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .triple-slot-cell.is-filled {
+      background: #162442;
+      border-color: #38bdf8;
+    }
+
+    .triple-slot-cell .item-svg,
+    .triple-tray-btn .item-svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    @media (max-width: 599px) {
+      .mg-hub-card-head,
+      .mg-hub-card-desc,
+      .quiz-banner,
+      .quiz-stats,
+      .runner-check-row {
+        font-size: 16px;
+      }
+      .mg-hub-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media not all and (min-width: 1024px) {
@@ -1748,7 +2265,10 @@
           </div>
         </div>
       </div>
-      <button type="button" id="ctrl-sound" data-testid="ctrl-sound" aria-label="静音" aria-pressed="true"><span id="sound-icon" aria-hidden="true">🔊</span></button>
+      <div class="top-bar-actions">
+        <button type="button" id="btn-minigames" data-testid="btn-minigames" aria-label="小游戏"><svg viewBox="0 0 24 24" class="mg-btn-svg" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#13314c" stroke="#38bdf8" stroke-width="2"></rect><circle cx="9" cy="12" r="3" fill="#fde047"></circle><rect x="13.5" y="9" width="5" height="6" rx="1.5" fill="#4ade80"></rect></svg><span class="mg-btn-label">小游戏</span></button>
+        <button type="button" id="ctrl-sound" data-testid="ctrl-sound" aria-label="静音" aria-pressed="true"><span id="sound-icon" aria-hidden="true">🔊</span></button>
+      </div>
 
       <!-- 窄屏调试面板在顶栏内占位 -->
       <div id="debug-panel" class="is-hidden" hidden>
@@ -2270,6 +2790,161 @@
     </div>
   </div>
 
+  <!-- 小游戏全屏遮罩面板 -->
+  <div id="minigame-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="minigame-title">
+    <div class="modal-card minigame-card">
+      <div class="minigame-head">
+        <div class="minigame-head-left">
+          <button type="button" id="minigame-top-back" data-testid="minigame-top-back" class="btn-ghost is-hidden">返回小游戏</button>
+          <h2 id="minigame-title" class="modal-title">小游戏</h2>
+        </div>
+        <button type="button" id="minigame-close" data-testid="minigame-close" class="btn-ghost">关闭</button>
+      </div>
+
+      <!-- 大厅 4 张大卡片 -->
+      <div id="minigame-view-hub" class="mg-hub-grid">
+        <button type="button" id="mg-quiz" data-testid="mg-quiz" class="mg-hub-card">
+          <span class="mg-hub-card-head"><svg viewBox="0 0 24 24" class="item-svg" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#422f0a" stroke="#fbbf24" stroke-width="2"></rect><text x="12" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#fde68a">+×</text></svg><span>答题领金币</span></span>
+          <span class="mg-hub-card-desc">答对数学题就领当前模式的金币，按年级出题。</span>
+          <span id="mg-quiz-best" class="mg-hub-card-best">已答对 0 题 · 最长连对 0</span>
+        </button>
+        <button type="button" id="mg-runner" data-testid="mg-runner" class="mg-hub-card">
+          <span class="mg-hub-card-head"><svg viewBox="0 0 24 24" class="item-svg" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0c3b2e" stroke="#4ade80" stroke-width="2"></rect><circle cx="8" cy="14" r="3" fill="#e0f2fe"></circle><text x="15.5" y="15" text-anchor="middle" font-size="10" font-weight="700" fill="#bbf7d0">×2</text></svg><span>加倍跑道</span></span>
+          <span class="mg-hub-card-desc">选对左右运算门把数变大，打赢终点大 Boss。</span>
+          <span id="mg-runner-best" class="mg-hub-card-best">已过 0/3 关</span>
+        </button>
+        <button type="button" id="mg-jump" data-testid="mg-jump" class="mg-hub-card">
+          <span class="mg-hub-card-head"><svg viewBox="0 0 24 24" class="item-svg" aria-hidden="true"><rect x="3" y="15" width="8" height="6" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.8"></rect><rect x="13" y="15" width="8" height="6" rx="2" fill="#422f0a" stroke="#fbbf24" stroke-width="1.8"></rect><circle cx="7" cy="10" r="3" fill="#e0f2fe"></circle></svg><span>跳跳球</span></span>
+          <span class="mg-hub-card-desc">按住蓄力跳到下一块方块台子上。</span>
+          <span id="mg-jump-best" class="mg-hub-card-best">最高分 0</span>
+        </button>
+        <button type="button" id="mg-triple" data-testid="mg-triple" class="mg-hub-card">
+          <span class="mg-hub-card-head"><svg viewBox="0 0 24 24" class="item-svg" aria-hidden="true"><rect x="2" y="5" width="9" height="9" rx="2" fill="#13314c" stroke="#38bdf8" stroke-width="1.6"></rect><rect x="8" y="8" width="9" height="9" rx="2" fill="#083344" stroke="#22d3ee" stroke-width="1.6"></rect><rect x="13" y="10" width="9" height="9" rx="2" fill="#422f0a" stroke="#fbbf24" stroke-width="1.6"></rect></svg><span>方块三连</span></span>
+          <span class="mg-hub-card-desc">点开叠层方块放进槽里，三个一样就消掉。</span>
+          <span id="mg-triple-best" class="mg-hub-card-best">已过 0/3 关</span>
+        </button>
+      </div>
+
+      <!-- 答题领金币视图 -->
+      <div id="minigame-view-quiz" class="mg-section is-hidden">
+        <div class="mg-row-btns">
+          <button type="button" id="quiz-grade-1" data-testid="quiz-grade-1" aria-pressed="true">一年级</button>
+          <button type="button" id="quiz-grade-2" data-testid="quiz-grade-2" aria-pressed="false">二年级</button>
+          <button type="button" id="quiz-grade-3" data-testid="quiz-grade-3" aria-pressed="false">三年级</button>
+        </div>
+        <div id="quiz-stats-line" class="quiz-stats">累计答题 0 题 · 答对 0 题 · 最长连对 0</div>
+        <div id="quiz-reward-banner" class="quiz-banner">答对每题奖 5 金币</div>
+
+        <div id="quiz-play-box" class="mg-section">
+          <div class="quiz-question-box">
+            <div id="quiz-progress" class="quiz-progress">第 1/5 题</div>
+            <div id="quiz-expression" class="quiz-expression">1 + 1 = ?</div>
+          </div>
+          <div class="quiz-choices">
+            <button type="button" id="quiz-choice-0" data-testid="quiz-choice-0">0</button>
+            <button type="button" id="quiz-choice-1" data-testid="quiz-choice-1">1</button>
+            <button type="button" id="quiz-choice-2" data-testid="quiz-choice-2">2</button>
+            <button type="button" id="quiz-choice-3" data-testid="quiz-choice-3">3</button>
+          </div>
+          <div id="quiz-feedback" class="quiz-feedback is-hidden"></div>
+          <button type="button" id="quiz-next" data-testid="quiz-next" class="btn-primary is-hidden">下一题</button>
+        </div>
+
+        <div id="quiz-result-box" class="mg-section is-hidden">
+          <div id="quiz-round-summary" class="quiz-summary-card">答对 0/5，得了 0 金币</div>
+          <div class="mg-row-btns">
+            <button type="button" id="quiz-again" data-testid="quiz-again" class="btn-primary">再来一轮</button>
+            <button type="button" id="quiz-back" data-testid="quiz-back">返回小游戏</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 加倍跑道视图 -->
+      <div id="minigame-view-runner" class="mg-section is-hidden">
+        <div class="mg-row-btns">
+          <button type="button" id="runner-level-1" data-testid="runner-level-1">第 1 关</button>
+          <button type="button" id="runner-level-2" data-testid="runner-level-2" disabled>第 2 关 🔒</button>
+          <button type="button" id="runner-level-3" data-testid="runner-level-3" disabled>第 3 关 🔒</button>
+        </div>
+        <div id="runner-status-line" class="quiz-stats">第 1 关 · 6 排门（慢）</div>
+
+        <div id="runner-play-box" class="mg-section">
+          <div class="runner-canvas-wrap">
+            <canvas id="runner-canvas" data-testid="runner-canvas" width="320" height="360"></canvas>
+          </div>
+          <div class="runner-lane-controls">
+            <button type="button" id="runner-left" data-testid="runner-left" aria-pressed="true">◀ 左道</button>
+            <button type="button" id="runner-right" data-testid="runner-right" aria-pressed="false">▶ 右道</button>
+          </div>
+        </div>
+
+        <div id="runner-result-box" class="mg-section is-hidden">
+          <div id="runner-result-title" class="runner-result-title"></div>
+          <div id="runner-result-numbers" class="runner-result-numbers"></div>
+          <div id="runner-result-correct" class="runner-result-correct"></div>
+          <div id="runner-breakdown-list" class="runner-check-list"></div>
+          <div class="mg-row-btns">
+            <button type="button" id="runner-again" data-testid="runner-again" class="btn-primary">再来一次</button>
+            <button type="button" id="runner-back" data-testid="runner-back">返回小游戏</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 跳跳球视图 -->
+      <div id="minigame-view-jump" class="mg-section is-hidden">
+        <div id="jump-score-line" class="quiz-stats">当前分数：0 ｜ 最好成绩：0</div>
+        <div id="jump-play-box" class="mg-section">
+          <div class="jump-canvas-wrap">
+            <canvas id="jump-canvas" data-testid="jump-canvas" width="320" height="220"></canvas>
+          </div>
+          <div class="jump-charge-track" aria-label="蓄力进度条">
+            <div id="jump-charge-fill" class="jump-charge-fill"></div>
+          </div>
+          <button type="button" id="jump-hold" data-testid="jump-hold" class="btn-primary">按住蓄力，松手起跳</button>
+        </div>
+        <div id="jump-result-box" class="mg-section is-hidden">
+          <div id="jump-result-summary" class="quiz-summary-card">本局得分：0 ｜ 最好成绩：0</div>
+          <div class="mg-row-btns">
+            <button type="button" id="jump-again" data-testid="jump-again" class="btn-primary">再来一次</button>
+            <button type="button" id="jump-back" data-testid="jump-back">返回小游戏</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 方块三连视图 -->
+      <div id="minigame-view-triple" class="mg-section is-hidden">
+        <div class="mg-row-btns">
+          <button type="button" id="triple-level-1" data-testid="triple-level-1">第 1 关</button>
+          <button type="button" id="triple-level-2" data-testid="triple-level-2" disabled>第 2 关 🔒</button>
+          <button type="button" id="triple-level-3" data-testid="triple-level-3" disabled>第 3 关 🔒</button>
+        </div>
+        <div id="triple-status-line" class="quiz-stats">第 1 关 · 剩余 18 张 · 用时 0.0 秒</div>
+
+        <div id="triple-play-box" class="mg-section">
+          <div class="triple-board-wrap">
+            <div id="triple-board" data-testid="triple-board" class="triple-board-stage"></div>
+          </div>
+          <div id="triple-tray" data-testid="triple-tray" class="triple-tray is-hidden"></div>
+          <div id="triple-slot" data-testid="triple-slot" class="triple-slot-bar" aria-label="7 格消除槽"></div>
+          <div class="mg-row-btns">
+            <button type="button" id="triple-undo" data-testid="triple-undo">撤回 1 步</button>
+            <button type="button" id="triple-pop3" data-testid="triple-pop3">移出 3 张</button>
+            <button type="button" id="triple-shuffle" data-testid="triple-shuffle">洗牌</button>
+          </div>
+        </div>
+
+        <div id="triple-result-box" class="mg-section is-hidden">
+          <div id="triple-result-title" class="runner-result-title"></div>
+          <div id="triple-result-summary" class="quiz-summary-card"></div>
+          <div class="mg-row-btns">
+            <button type="button" id="triple-again" data-testid="triple-again" class="btn-primary">再来一次</button>
+            <button type="button" id="triple-back" data-testid="triple-back">返回小游戏</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
     <script data-module="config.js">
 (function (root) {
   'use strict';
@@ -2288,8 +2963,8 @@
   const chainGain = [0.76, 0.49, 0.34];
 
   const config = {
-    version: '1.3.0',
-    saveVersion: 3,
+    version: '1.4.0',
+    saveVersion: 4,
 
     grid: {
       initialSize: 15,
@@ -3106,6 +3781,104 @@
           baseIncome: 0,
           effect: { type: 'portal', cooldown: 0.5, maxPairs: 4 }
         }
+      }
+    },
+
+    minigames: {
+      sounds: {
+        correct: 'hit-gold',
+        wrong: 'denied',
+        clear: 'buy-ball'
+      },
+      quiz: {
+        grades: [1, 2, 3],
+        defaultGrade: 1,
+        questionsPerRound: 5,
+        choiceCount: 4,
+        distractorOffsets: [-10, -3, -2, -1, 1, 2, 3, 10],
+        gradeRanges: {
+          1: { maxVal: 20 },
+          2: { addSubMax: 100, mulMin: 2, mulMax: 9 },
+          3: { mulTwoMin: 10, mulTwoMax: 99, mulOneMin: 2, mulOneMax: 9, divMin: 2, divMax: 9, divQuotientMin: 2, divQuotientMax: 12, mixAddMax: 30 }
+        },
+        rewards: {
+          designerCoins: 5,
+          growthRateSeconds: 15,
+          growthMinCoins: 10,
+          sandboxCoins: 0
+        },
+        antiFarm: {
+          windowMs: 3600000,
+          maxRewardedPerWindow: 20
+        }
+      },
+      runner: {
+        startValue: 5,
+        minValue: 1,
+        addSubMin: 1,
+        addSubMax: 20,
+        mulFactors: [2, 3],
+        divFactor: 2,
+        rowSpacing: 1,
+        levels: [
+          { id: 1, name: '第 1 关', rows: 6, speed: 0.72, speedLabel: '慢', bossRatio: 0.6 },
+          { id: 2, name: '第 2 关', rows: 8, speed: 0.95, speedLabel: '中', bossRatio: 0.75 },
+          { id: 3, name: '第 3 关', rows: 10, speed: 1.2, speedLabel: '快', bossRatio: 0.9 }
+        ]
+      },
+      jump: {
+        chargeMaxSeconds: 1.2,
+        minJumpDistance: 24,
+        maxJumpDistance: 260,
+        jumpArcDuration: 0.42,
+        jumpArcHeight: 68,
+        centerHitRatio: 0.15,
+        edgeScore: 1,
+        centerScore: 2,
+        comboStep: 1,
+        maxComboBonus: 5,
+        goldBonus: 2,
+        bouncyAnimationSec: 0.28,
+        platformTypes: ['normal', 'gold', 'bouncy', 'portal'],
+        platformWeights: {
+          normal: 45,
+          gold: 25,
+          bouncy: 15,
+          portal: 15
+        },
+        difficultyCurve: {
+          initialWidth: 84,
+          minWidth: 34,
+          widthDecayPerStep: 2.2,
+          baseGapMin: 48,
+          baseGapMax: 110,
+          gapMinDecayPerStep: 0.8,
+          gapMinFloor: 36,
+          gapMaxGrowPerStep: 3.5,
+          gapMaxCap: 195
+        }
+      },
+      triple: {
+        slotCapacity: 7,
+        matchCount: 3,
+        pop3Count: 3,
+        solverMaxSteps: 4000,
+        maxDealRetries: 200,
+        icons: [
+          'block_normal',
+          'block_gold',
+          'block_bouncy',
+          'block_portal',
+          'ball_normal',
+          'ball_fast',
+          'ball_gold',
+          'ball_split'
+        ],
+        levels: [
+          { id: 1, name: '第 1 关', tileCount: 18, layers: 2, iconCount: 3 },
+          { id: 2, name: '第 2 关', tileCount: 45, layers: 3, iconCount: 6 },
+          { id: 3, name: '第 3 关', tileCount: 72, layers: 3, iconCount: 8 }
+        ]
       }
     },
 
@@ -7870,6 +8643,7 @@
     sandbox: 'bc_save_sandbox_v1',
     designer: 'bc_save_designer_v1',
     settings: 'bc_save_settings_v1',
+    minigames: 'bc_save_minigames_v1',
     backupPrefix: 'bc_save_backup_'
   };
 
@@ -8726,12 +9500,209 @@
     return out;
   }
 
+  function createDefaultMinigames() {
+    const mgCfg = BC.config.minigames;
+    return {
+      quiz: {
+        grade: mgCfg.quiz.defaultGrade,
+        totalAnswered: 0,
+        totalCorrect: 0,
+        currentStreak: 0,
+        bestStreak: 0,
+        rewardTimestamps: []
+      },
+      runner: {
+        clearedLevels: [],
+        bestByLevel: {}
+      },
+      jump: {
+        bestScore: 0,
+        gamesPlayed: 0
+      },
+      triple: {
+        clearedLevels: [],
+        bestTimeByLevel: {}
+      }
+    };
+  }
+
+  function sanitizeMinigames(raw, issues) {
+    const mgCfg = BC.config.minigames;
+    const base = createDefaultMinigames();
+    if (raw === undefined || raw === null) {
+      return base;
+    }
+    if (!isPlainObject(raw)) {
+      issues.push('minigames 格式错误，已重置');
+      return base;
+    }
+
+    if (isPlainObject(raw.quiz)) {
+      const rq = raw.quiz;
+      if (mgCfg.quiz.grades.indexOf(rq.grade) !== -1) {
+        base.quiz.grade = rq.grade;
+      } else if (rq.grade !== undefined) {
+        issues.push('minigames.quiz.grade 非法，已使用默认值');
+      }
+      base.quiz.totalAnswered = sanitizeNonNegInt(
+        rq.totalAnswered === undefined ? 0 : rq.totalAnswered,
+        0,
+        undefined,
+        'minigames.quiz.totalAnswered',
+        issues
+      );
+      base.quiz.totalCorrect = sanitizeNonNegInt(
+        rq.totalCorrect === undefined ? 0 : rq.totalCorrect,
+        0,
+        base.quiz.totalAnswered,
+        'minigames.quiz.totalCorrect',
+        issues
+      );
+      base.quiz.currentStreak = sanitizeNonNegInt(
+        rq.currentStreak === undefined ? 0 : rq.currentStreak,
+        0,
+        base.quiz.totalCorrect,
+        'minigames.quiz.currentStreak',
+        issues
+      );
+      base.quiz.bestStreak = sanitizeNonNegInt(
+        rq.bestStreak === undefined ? 0 : rq.bestStreak,
+        0,
+        base.quiz.totalCorrect,
+        'minigames.quiz.bestStreak',
+        issues
+      );
+      if (Array.isArray(rq.rewardTimestamps)) {
+        const cleanTs = [];
+        for (let i = 0; i < rq.rewardTimestamps.length; i++) {
+          const ts = rq.rewardTimestamps[i];
+          if (typeof ts === 'number' && Number.isFinite(ts) && ts >= 0) {
+            cleanTs.push(ts);
+          }
+        }
+        base.quiz.rewardTimestamps = cleanTs;
+      } else if (rq.rewardTimestamps !== undefined) {
+        issues.push('minigames.quiz.rewardTimestamps 非数组，已重置');
+      }
+    } else if (raw.quiz !== undefined) {
+      issues.push('minigames.quiz 格式非法，已重置');
+    }
+
+    if (isPlainObject(raw.runner)) {
+      const rr = raw.runner;
+      const validLevelIds = mgCfg.runner.levels.map(function (lv) { return lv.id; });
+      if (Array.isArray(rr.clearedLevels)) {
+        const cleanCleared = [];
+        for (let i = 0; i < rr.clearedLevels.length; i++) {
+          const lvId = rr.clearedLevels[i];
+          if (validLevelIds.indexOf(lvId) !== -1 && cleanCleared.indexOf(lvId) === -1) {
+            cleanCleared.push(lvId);
+          }
+        }
+        cleanCleared.sort(function (a, b) { return a - b; });
+        base.runner.clearedLevels = cleanCleared;
+      } else if (rr.clearedLevels !== undefined) {
+        issues.push('minigames.runner.clearedLevels 非数组，已重置');
+      }
+
+      if (isPlainObject(rr.bestByLevel)) {
+        const keys = Object.keys(rr.bestByLevel);
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          const numId = Number(k);
+          if (validLevelIds.indexOf(numId) === -1) continue;
+          const rec = rr.bestByLevel[k];
+          if (!isPlainObject(rec)) continue;
+          const lvDef = mgCfg.runner.levels.find(function (lv) { return lv.id === numId; });
+          const maxRows = lvDef ? lvDef.rows : undefined;
+          base.runner.bestByLevel[String(numId)] = {
+            bestValue: sanitizeNonNegInt(rec.bestValue === undefined ? 0 : rec.bestValue, 0, undefined, 'minigames.runner.bestByLevel.' + k + '.bestValue', issues),
+            bestCorrect: sanitizeNonNegInt(rec.bestCorrect === undefined ? 0 : rec.bestCorrect, 0, maxRows, 'minigames.runner.bestByLevel.' + k + '.bestCorrect', issues),
+            totalRows: sanitizeNonNegInt(rec.totalRows === undefined ? (maxRows || 0) : rec.totalRows, maxRows || 0, maxRows, 'minigames.runner.bestByLevel.' + k + '.totalRows', issues)
+          };
+        }
+      } else if (rr.bestByLevel !== undefined) {
+        issues.push('minigames.runner.bestByLevel 格式非法，已重置');
+      }
+    } else if (raw.runner !== undefined) {
+      issues.push('minigames.runner 格式非法，已重置');
+    }
+
+    if (isPlainObject(raw.jump)) {
+      const rj = raw.jump;
+      base.jump.bestScore = sanitizeNonNegInt(
+        rj.bestScore === undefined ? 0 : rj.bestScore,
+        0,
+        undefined,
+        'minigames.jump.bestScore',
+        issues
+      );
+      base.jump.gamesPlayed = sanitizeNonNegInt(
+        rj.gamesPlayed === undefined ? 0 : rj.gamesPlayed,
+        0,
+        undefined,
+        'minigames.jump.gamesPlayed',
+        issues
+      );
+    } else if (raw.jump !== undefined) {
+      issues.push('minigames.jump 格式非法，已重置');
+    }
+
+    if (isPlainObject(raw.triple)) {
+      const rt = raw.triple;
+      const validTripleIds = mgCfg.triple.levels.map(function (lv) { return lv.id; });
+      if (Array.isArray(rt.clearedLevels)) {
+        const cleanCleared = [];
+        for (let i = 0; i < rt.clearedLevels.length; i++) {
+          const lvId = rt.clearedLevels[i];
+          if (validTripleIds.indexOf(lvId) !== -1 && cleanCleared.indexOf(lvId) === -1) {
+            cleanCleared.push(lvId);
+          }
+        }
+        cleanCleared.sort(function (a, b) { return a - b; });
+        base.triple.clearedLevels = cleanCleared;
+      } else if (rt.clearedLevels !== undefined) {
+        issues.push('minigames.triple.clearedLevels 非数组，已重置');
+      }
+
+      if (isPlainObject(rt.bestTimeByLevel)) {
+        const keys = Object.keys(rt.bestTimeByLevel);
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          const numId = Number(k);
+          if (validTripleIds.indexOf(numId) === -1) continue;
+          const val = rt.bestTimeByLevel[k];
+          if (typeof val === 'number' && Number.isFinite(val) && val >= 0) {
+            base.triple.bestTimeByLevel[String(numId)] = val;
+          } else if (val !== undefined) {
+            issues.push('minigames.triple.bestTimeByLevel.' + k + ' 非法，已忽略');
+          }
+        }
+      } else if (rt.bestTimeByLevel !== undefined) {
+        issues.push('minigames.triple.bestTimeByLevel 格式非法，已重置');
+      }
+    } else if (raw.triple !== undefined) {
+      issues.push('minigames.triple 格式非法，已重置');
+    }
+    return base;
+  }
+
   function migrateV2ToV3(raw) {
     // v2 -> v3 保留 growth / sandbox / activeMode / settings，新增全新原创模式档
     const out = Object.assign({}, raw);
-    out.version = BC.config.saveVersion;
+    out.version = 2 + 1;
     if ((isPlainObject(out.growth) || isPlainObject(out.sandbox)) && !isPlainObject(out.designer)) {
       out.designer = createEmptyDesignerMode();
+    }
+    return out;
+  }
+
+  function migrateV3ToV4(raw) {
+    // v3 -> v4 保留全部已有数据，新增小游戏字段（不产生告警）
+    const out = Object.assign({}, raw);
+    out.version = BC.config.saveVersion;
+    if (!isPlainObject(out.minigames)) {
+      out.minigames = createDefaultMinigames();
     }
     return out;
   }
@@ -8758,6 +9729,10 @@
     if (current.version === 2 && targetVersion > 2) {
       if (migratedFrom === null) migratedFrom = 2;
       current = migrateV2ToV3(current);
+    }
+    if (current.version < targetVersion) {
+      if (migratedFrom === null) migratedFrom = current.version;
+      current = migrateV3ToV4(current);
     }
     return { ok: true, data: current, migratedFrom: migratedFrom };
   }
@@ -8792,7 +9767,8 @@
         layoutTests: []
       },
       designer: createEmptyDesignerMode(),
-      settings: { ...cfg.defaultSettings }
+      settings: { ...cfg.defaultSettings },
+      minigames: createDefaultMinigames()
     };
   }
 
@@ -8808,7 +9784,8 @@
         growth: bundle.growth || null,
         sandbox: bundle.sandbox || null,
         designer: bundle.designer || null,
-        settings: bundle.settings || BC.config.defaultSettings
+        settings: bundle.settings || BC.config.defaultSettings,
+        minigames: bundle.minigames || createDefaultMinigames()
       };
       const text = JSON.stringify(payload);
       return { ok: true, text: text };
@@ -8910,7 +9887,8 @@
       growth: sanitizeModeBlock('growth'),
       sandbox: sanitizeModeBlock('sandbox'),
       designer: sanitizeModeBlock('designer'),
-      settings: sanitizeSettings(data.settings, issues)
+      settings: sanitizeSettings(data.settings, issues),
+      minigames: sanitizeMinigames(data.minigames, issues)
     };
 
     return {
@@ -9171,6 +10149,28 @@
       }
     }
 
+    function saveMinigames(minigames) {
+      try {
+        return safeWrite(keys.minigames, JSON.stringify(minigames));
+      } catch (err) {
+        return { ok: false, reason: '小游戏存档序列化失败: ' + String(err && err.message || err) };
+      }
+    }
+
+    function loadMinigames() {
+      const readRes = safeRead(keys.minigames);
+      if (!readRes.ok || readRes.value == null) {
+        return { ok: true, data: createDefaultMinigames(), issues: [] };
+      }
+      try {
+        const issues = [];
+        const data = sanitizeMinigames(JSON.parse(readRes.value), issues);
+        return { ok: true, data: data, issues: issues };
+      } catch (_err) {
+        return { ok: true, data: createDefaultMinigames(), issues: ['小游戏存档损坏，已重置'] };
+      }
+    }
+
     function backupRaw(mode, rawText, tag) {
       const backupKey = keys.backupPrefix + String(mode) + '_' + String(tag || '0');
       return safeWrite(backupKey, String(rawText));
@@ -9187,6 +10187,8 @@
       loadMode,
       saveSettings,
       loadSettings,
+      saveMinigames,
+      loadMinigames,
       backupRaw,
       clearMode
     };
@@ -9220,6 +10222,8 @@
 
   BC.save = {
     DEFAULT_KEYS,
+    createDefaultMinigames,
+    sanitizeMinigames,
     createEmptyBundle,
     serialize,
     parse,
@@ -9235,7 +10239,1438 @@
 })(globalThis);
 
   </script>
-    <script data-app-module="app.js">
+    <script data-app-module="minigames/quiz.js">
+(function (root) {
+  'use strict';
+
+  const BC = (root.BC = root.BC || {});
+  BC.minigames = BC.minigames || {};
+
+  function getQuizConfig() {
+    return BC.config.minigames.quiz;
+  }
+
+  function nextInt(rng, min, max) {
+    return BC.RNG.int(rng, min, max);
+  }
+
+  function shuffleArray(rng, arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = nextInt(rng, 0, i);
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  }
+
+  function buildChoices(rng, answer) {
+    const qCfg = getQuizConfig();
+    const count = qCfg.choiceCount;
+    const offsets = shuffleArray(rng, qCfg.distractorOffsets);
+    const chosen = [answer];
+    const seen = Object.create(null);
+    seen[String(answer)] = true;
+
+    for (let i = 0; i < offsets.length && chosen.length < count; i++) {
+      const cand = answer + offsets[i];
+      if (cand >= 0 && Number.isInteger(cand) && !seen[String(cand)]) {
+        seen[String(cand)] = true;
+        chosen.push(cand);
+      }
+    }
+
+    let step = 1;
+    while (chosen.length < count) {
+      const cand = answer + step;
+      if (cand >= 0 && !seen[String(cand)]) {
+        seen[String(cand)] = true;
+        chosen.push(cand);
+      }
+      step += 1;
+    }
+
+    const shuffled = shuffleArray(rng, chosen);
+    return {
+      choices: shuffled,
+      correctIndex: shuffled.indexOf(answer)
+    };
+  }
+
+  function generateGrade1(rng) {
+    const r = getQuizConfig().gradeRanges[1];
+    const isAdd = nextInt(rng, 0, 1) === 0;
+    if (isAdd) {
+      const a = nextInt(rng, 0, r.maxVal);
+      const b = nextInt(rng, 0, r.maxVal - a);
+      const answer = a + b;
+      return { grade: 1, kind: 'add', expression: String(a) + ' + ' + String(b), answer: answer };
+    }
+    const a = nextInt(rng, 0, r.maxVal);
+    const b = nextInt(rng, 0, a);
+    const answer = a - b;
+    return { grade: 1, kind: 'sub', expression: String(a) + ' − ' + String(b), answer: answer };
+  }
+
+  function generateGrade2(rng) {
+    const r = getQuizConfig().gradeRanges[2];
+    const pick = nextInt(rng, 0, 2);
+    if (pick === 0) {
+      const a = nextInt(rng, 0, r.addSubMax);
+      const b = nextInt(rng, 0, r.addSubMax - a);
+      return { grade: 2, kind: 'add', expression: String(a) + ' + ' + String(b), answer: a + b };
+    }
+    if (pick === 1) {
+      const a = nextInt(rng, 0, r.addSubMax);
+      const b = nextInt(rng, 0, a);
+      return { grade: 2, kind: 'sub', expression: String(a) + ' − ' + String(b), answer: a - b };
+    }
+    const a = nextInt(rng, r.mulMin, r.mulMax);
+    const b = nextInt(rng, r.mulMin, r.mulMax);
+    return { grade: 2, kind: 'mul', expression: String(a) + ' × ' + String(b), answer: a * b };
+  }
+
+  function generateGrade3(rng) {
+    const r = getQuizConfig().gradeRanges[3];
+    const pick = nextInt(rng, 0, 2);
+    if (pick === 0) {
+      const a = nextInt(rng, r.mulTwoMin, r.mulTwoMax);
+      const b = nextInt(rng, r.mulOneMin, r.mulOneMax);
+      return { grade: 3, kind: 'mul2x1', expression: String(a) + ' × ' + String(b), answer: a * b };
+    }
+    if (pick === 1) {
+      const b = nextInt(rng, r.divMin, r.divMax);
+      const q = nextInt(rng, r.divQuotientMin, r.divQuotientMax);
+      const a = b * q;
+      return { grade: 3, kind: 'div', expression: String(a) + ' ÷ ' + String(b), answer: q };
+    }
+    // 两步混合运算：先乘除后加减，结果非负
+    const subKind = nextInt(rng, 0, 4);
+    if (subKind === 0) {
+      const a = nextInt(rng, r.mulOneMin, r.mulOneMax);
+      const b = nextInt(rng, r.mulOneMin, r.mulOneMax);
+      const c = nextInt(rng, 1, r.mixAddMax);
+      return { grade: 3, kind: 'mix', expression: String(a) + ' × ' + String(b) + ' + ' + String(c), answer: a * b + c };
+    }
+    if (subKind === 1) {
+      const a = nextInt(rng, r.mulOneMin, r.mulOneMax);
+      const b = nextInt(rng, r.mulOneMin, r.mulOneMax);
+      const prod = a * b;
+      const c = nextInt(rng, 1, Math.min(r.mixAddMax, prod));
+      return { grade: 3, kind: 'mix', expression: String(a) + ' × ' + String(b) + ' − ' + String(c), answer: prod - c };
+    }
+    if (subKind === 2) {
+      const a = nextInt(rng, r.mulOneMin, r.mulOneMax);
+      const b = nextInt(rng, r.mulOneMin, r.mulOneMax);
+      const c = nextInt(rng, 1, r.mixAddMax);
+      return { grade: 3, kind: 'mix', expression: String(c) + ' + ' + String(a) + ' × ' + String(b), answer: c + a * b };
+    }
+    if (subKind === 3) {
+      const b = nextInt(rng, r.divMin, r.divMax);
+      const q = nextInt(rng, r.divQuotientMin, r.divQuotientMax);
+      const a = b * q;
+      const c = nextInt(rng, 1, r.mixAddMax);
+      return { grade: 3, kind: 'mix', expression: String(a) + ' ÷ ' + String(b) + ' + ' + String(c), answer: q + c };
+    }
+    const b = nextInt(rng, r.divMin, r.divMax);
+    const q = nextInt(rng, r.divQuotientMin, r.divQuotientMax);
+    const a = b * q;
+    const c = nextInt(rng, 1, q);
+    return { grade: 3, kind: 'mix', expression: String(a) + ' ÷ ' + String(b) + ' − ' + String(c), answer: q - c };
+  }
+
+  function generateQuestion(grade, rng) {
+    const qCfg = getQuizConfig();
+    const g = qCfg.grades.indexOf(grade) !== -1 ? grade : qCfg.defaultGrade;
+    const state = rng || BC.RNG.create(1);
+    let raw;
+    if (g === 1) {
+      raw = generateGrade1(state);
+    } else if (g === 2) {
+      raw = generateGrade2(state);
+    } else {
+      raw = generateGrade3(state);
+    }
+    const built = buildChoices(state, raw.answer);
+    return {
+      grade: raw.grade,
+      kind: raw.kind,
+      expression: raw.expression,
+      fullEquation: raw.expression + ' = ' + String(raw.answer),
+      answer: raw.answer,
+      choices: built.choices,
+      correctIndex: built.correctIndex
+    };
+  }
+
+  function generateRound(grade, seed) {
+    const qCfg = getQuizConfig();
+    const rng = typeof seed === 'object' && seed !== null && typeof seed.s0 === 'number'
+      ? seed
+      : BC.RNG.create(seed == null ? 1 : seed);
+    const questions = [];
+    for (let i = 0; i < qCfg.questionsPerRound; i++) {
+      questions.push(generateQuestion(grade, rng));
+    }
+    return {
+      grade: qCfg.grades.indexOf(grade) !== -1 ? grade : qCfg.defaultGrade,
+      questions: questions,
+      index: 0,
+      correctCount: 0,
+      totalRewardBN: BC.BigNum.clone(BC.BigNum.ZERO),
+      answeredCurrent: false,
+      lastFeedback: null,
+      finished: false
+    };
+  }
+
+  function computeReward(mode, incomePerSecBN) {
+    const BigNum = BC.BigNum;
+    const r = getQuizConfig().rewards;
+    if (mode === 'designer') {
+      return BigNum.fromNumber(r.designerCoins);
+    }
+    if (mode === 'growth') {
+      const rate = BigNum.from(incomePerSecBN || BigNum.ZERO);
+      const validRate = BigNum.isValid(rate) ? rate : BigNum.clone(BigNum.ZERO);
+      const scaled = BigNum.mulNumber(validRate, r.growthRateSeconds);
+      const minBN = BigNum.fromNumber(r.growthMinCoins);
+      return BigNum.gte(scaled, minBN) ? scaled : minBN;
+    }
+    return BigNum.clone(BigNum.ZERO);
+  }
+
+  function pruneRewardTimestamps(timestamps, nowMs) {
+    const af = getQuizConfig().antiFarm;
+    const nowVal = typeof nowMs === 'number' && Number.isFinite(nowMs) ? nowMs : 0;
+    const out = [];
+    if (!Array.isArray(timestamps)) return out;
+    for (let i = 0; i < timestamps.length; i++) {
+      const ts = timestamps[i];
+      if (typeof ts === 'number' && Number.isFinite(ts) && ts >= 0 && (nowVal - ts) < af.windowMs) {
+        out.push(ts);
+      }
+    }
+    return out;
+  }
+
+  function getRewardQuota(timestamps, nowMs) {
+    const af = getQuizConfig().antiFarm;
+    const nowVal = typeof nowMs === 'number' && Number.isFinite(nowMs) ? nowMs : 0;
+    const active = pruneRewardTimestamps(timestamps, nowVal);
+    const used = active.length;
+    const remaining = Math.max(0, af.maxRewardedPerWindow - used);
+    let waitMinutes = 0;
+    if (remaining <= 0 && active.length > 0) {
+      let oldest = active[0];
+      for (let i = 1; i < active.length; i++) {
+        if (active[i] < oldest) oldest = active[i];
+      }
+      const waitMs = Math.max(1, oldest + af.windowMs - nowVal);
+      waitMinutes = Math.max(1, Math.ceil(waitMs / 60000));
+    }
+    return {
+      activeTimestamps: active,
+      used: used,
+      max: af.maxRewardedPerWindow,
+      remaining: remaining,
+      canReward: remaining > 0,
+      waitMinutes: waitMinutes
+    };
+  }
+
+  BC.minigames.quiz = {
+    generateQuestion: generateQuestion,
+    generateRound: generateRound,
+    computeReward: computeReward,
+    pruneRewardTimestamps: pruneRewardTimestamps,
+    getRewardQuota: getRewardQuota
+  };
+})(globalThis);
+
+  </script>
+  <script data-app-module="minigames/runner.js">
+(function (root) {
+  'use strict';
+
+  const BC = (root.BC = root.BC || {});
+  BC.minigames = BC.minigames || {};
+
+  function getRunnerConfig() {
+    return BC.config.minigames.runner;
+  }
+
+  function getLevelConfig(levelId) {
+    const levels = getRunnerConfig().levels;
+    for (let i = 0; i < levels.length; i++) {
+      if (levels[i].id === levelId) return levels[i];
+    }
+    return levels[0];
+  }
+
+  function formatGate(gate) {
+    if (!gate) return '';
+    if (gate.op === 'add') return '+' + String(gate.value);
+    if (gate.op === 'sub') return '−' + String(gate.value);
+    if (gate.op === 'mul') return '×' + String(gate.value);
+    if (gate.op === 'div') return '÷' + String(gate.value);
+    return '';
+  }
+
+  function gateVisualType(gate) {
+    if (!gate) return 'normal';
+    if (gate.op === 'add') return 'gold';
+    if (gate.op === 'mul') return 'bouncy';
+    return 'normal';
+  }
+
+  function applyGate(currentValue, gate) {
+    const minVal = getRunnerConfig().minValue;
+    const base = Math.max(minVal, Math.floor(Number(currentValue) || minVal));
+    if (!gate) return base;
+    let next = base;
+    if (gate.op === 'add') {
+      next = base + gate.value;
+    } else if (gate.op === 'sub') {
+      next = base - gate.value;
+    } else if (gate.op === 'mul') {
+      next = base * gate.value;
+    } else if (gate.op === 'div') {
+      next = Math.floor(base / gate.value);
+    }
+    return Math.max(minVal, Math.floor(next));
+  }
+
+  function randomGate(rng) {
+    const rCfg = getRunnerConfig();
+    const pick = BC.RNG.int(rng, 0, 9);
+    // 权重分配：加 3、乘 3、减 2、除 2，让算术选择更有趣
+    if (pick <= 2) {
+      const k = BC.RNG.int(rng, rCfg.addSubMin, rCfg.addSubMax);
+      return { op: 'add', value: k, label: '+' + String(k), visual: 'gold' };
+    }
+    if (pick <= 5) {
+      const idx = BC.RNG.int(rng, 0, rCfg.mulFactors.length - 1);
+      const f = rCfg.mulFactors[idx];
+      return { op: 'mul', value: f, label: '×' + String(f), visual: 'bouncy' };
+    }
+    if (pick <= 7) {
+      const k = BC.RNG.int(rng, rCfg.addSubMin, rCfg.addSubMax);
+      return { op: 'sub', value: k, label: '−' + String(k), visual: 'normal' };
+    }
+    const d = rCfg.divFactor;
+    return { op: 'div', value: d, label: '÷' + String(d), visual: 'normal' };
+  }
+
+  function solveOptimal(rows, startValue) {
+    const rCfg = getRunnerConfig();
+    const start = startValue == null ? rCfg.startValue : startValue;
+    const optimalLanes = [];
+    const valuesByRow = [start];
+    let cur = Math.max(rCfg.minValue, Math.floor(start));
+
+    for (let i = 0; i < rows.length; i++) {
+      const row = rows[i];
+      const leftVal = applyGate(cur, row.left);
+      const rightVal = applyGate(cur, row.right);
+      const bestLane = leftVal >= rightVal ? 0 : 1;
+      cur = bestLane === 0 ? leftVal : rightVal;
+      optimalLanes.push(bestLane);
+      valuesByRow.push(cur);
+    }
+
+    return {
+      optimalValue: cur,
+      optimalLanes: optimalLanes,
+      valuesByRow: valuesByRow
+    };
+  }
+
+  function generateLevel(levelId, seed) {
+    const rCfg = getRunnerConfig();
+    const lvCfg = getLevelConfig(levelId);
+    const rng = BC.RNG.create(seed == null ? 1 : seed);
+    const rows = [];
+    let curBest = rCfg.startValue;
+
+    for (let i = 0; i < lvCfg.rows; i++) {
+      let left = randomGate(rng);
+      let right = randomGate(rng);
+      let leftVal = applyGate(curBest, left);
+      let rightVal = applyGate(curBest, right);
+      let tries = 0;
+      while (leftVal === rightVal && tries < 24) {
+        right = randomGate(rng);
+        rightVal = applyGate(curBest, right);
+        tries += 1;
+      }
+      if (leftVal === rightVal) {
+        const bump = BC.RNG.int(rng, rCfg.addSubMin, rCfg.addSubMax);
+        const forced = { op: 'add', value: bump, label: '+' + String(bump), visual: 'gold' };
+        if (BC.RNG.int(rng, 0, 1) === 0) {
+          left = forced;
+          leftVal = applyGate(curBest, left);
+        } else {
+          right = forced;
+          rightVal = applyGate(curBest, right);
+        }
+        if (leftVal === rightVal) {
+          const bump2 = bump < rCfg.addSubMax ? bump + 1 : bump - 1;
+          right = { op: 'add', value: bump2, label: '+' + String(bump2), visual: 'gold' };
+          rightVal = applyGate(curBest, right);
+        }
+      }
+      rows.push({ index: i, left: left, right: right });
+      curBest = Math.max(leftVal, rightVal);
+    }
+
+    const opt = solveOptimal(rows, rCfg.startValue);
+    const bossValue = Math.max(rCfg.minValue, Math.floor(opt.optimalValue * lvCfg.bossRatio));
+
+    return {
+      levelId: lvCfg.id,
+      name: lvCfg.name,
+      rowCount: lvCfg.rows,
+      speed: lvCfg.speed,
+      speedLabel: lvCfg.speedLabel,
+      bossRatio: lvCfg.bossRatio,
+      startValue: rCfg.startValue,
+      rows: rows,
+      optimalValue: opt.optimalValue,
+      optimalLanes: opt.optimalLanes,
+      bossValue: bossValue,
+      seed: seed == null ? 1 : seed
+    };
+  }
+
+  function evaluateRun(levelData, choices) {
+    const rows = levelData.rows;
+    const opt = solveOptimal(rows, levelData.startValue);
+    let val = Math.max(getRunnerConfig().minValue, Math.floor(levelData.startValue));
+    let correctRows = 0;
+    const breakdown = [];
+
+    for (let i = 0; i < rows.length; i++) {
+      const row = rows[i];
+      const chosenLane = choices[i] === 1 ? 1 : 0;
+      const chosenGate = chosenLane === 0 ? row.left : row.right;
+      const bestLane = opt.optimalLanes[i];
+      const bestGate = bestLane === 0 ? row.left : row.right;
+      const valueBefore = val;
+      val = applyGate(val, chosenGate);
+      const isBest = chosenLane === bestLane;
+      if (isBest) correctRows += 1;
+      breakdown.push({
+        rowIndex: i,
+        chosenLane: chosenLane,
+        chosenGate: chosenGate,
+        bestLane: bestLane,
+        bestGate: bestGate,
+        isBest: isBest,
+        valueBefore: valueBefore,
+        valueAfter: val
+      });
+    }
+
+    return {
+      levelId: levelData.levelId,
+      finalValue: val,
+      bossValue: levelData.bossValue,
+      optimalValue: opt.optimalValue,
+      won: val >= levelData.bossValue,
+      correctRows: correctRows,
+      totalRows: rows.length,
+      breakdown: breakdown
+    };
+  }
+
+  function createRunState(levelData) {
+    return {
+      levelData: levelData,
+      lane: 0,
+      progress: 0,
+      passedRows: 0,
+      currentValue: levelData.startValue,
+      choices: [],
+      finished: false,
+      result: null
+    };
+  }
+
+  function setLane(runState, lane) {
+    if (!runState || runState.finished) return;
+    runState.lane = lane === 1 ? 1 : 0;
+  }
+
+  function stepRun(runState, dt) {
+    if (!runState || runState.finished) return [];
+    const safeDt = typeof dt === 'number' && Number.isFinite(dt) && dt > 0 ? Math.min(dt, 0.1) : 0;
+    const events = [];
+    const lv = runState.levelData;
+    runState.progress += lv.speed * safeDt;
+
+    while (runState.passedRows < lv.rows.length && runState.progress >= runState.passedRows + 1) {
+      const row = lv.rows[runState.passedRows];
+      const lane = runState.lane;
+      const gate = lane === 0 ? row.left : row.right;
+      const before = runState.currentValue;
+      const after = applyGate(before, gate);
+      runState.currentValue = after;
+      runState.choices.push(lane);
+      events.push({
+        type: 'gate',
+        rowIndex: runState.passedRows,
+        lane: lane,
+        gate: gate,
+        before: before,
+        after: after
+      });
+      runState.passedRows += 1;
+    }
+
+    if (runState.progress >= lv.rows.length + 1) {
+      runState.progress = lv.rows.length + 1;
+      runState.finished = true;
+      runState.result = evaluateRun(lv, runState.choices);
+      events.push({
+        type: 'finish',
+        result: runState.result
+      });
+    }
+
+    return events;
+  }
+
+  const GATE_STYLES = {
+    gold: {
+      fill: '#422f0a',
+      stroke: '#fbbf24',
+      text: '#fde68a',
+      particle: '#fbbf24'
+    },
+    bouncy: {
+      fill: '#083344',
+      stroke: '#22d3ee',
+      text: '#a5f3fc',
+      particle: '#22d3ee'
+    },
+    normal: {
+      fill: '#334155',
+      stroke: '#94a3b8',
+      text: '#e2e8f0',
+      particle: '#94a3b8'
+    }
+  };
+
+  function getGateStyle(gate) {
+    const visual = gate && gate.visual ? gate.visual : gateVisualType(gate);
+    return GATE_STYLES[visual] || GATE_STYLES.normal;
+  }
+
+  function getResultMessage(result) {
+    if (!result) return '';
+    if (result.won) return '✓ 挑战成功！打赢了大 Boss';
+    if (result.finalValue >= result.bossValue * 0.8) {
+      return '✗ 差一点就赢了，再算算看';
+    }
+    return '✗ 这次没打过 Boss，看看下面哪几排可以选得更好';
+  }
+
+  function isLevelUnlocked(levelId, clearedLevels) {
+    if (levelId <= 1) return true;
+    return Array.isArray(clearedLevels) && clearedLevels.indexOf(levelId - 1) !== -1;
+  }
+
+  BC.minigames.runner = {
+    GATE_STYLES: GATE_STYLES,
+    getGateStyle: getGateStyle,
+    getResultMessage: getResultMessage,
+    getLevelConfig: getLevelConfig,
+    formatGate: formatGate,
+    gateVisualType: gateVisualType,
+    applyGate: applyGate,
+    solveOptimal: solveOptimal,
+    generateLevel: generateLevel,
+    evaluateRun: evaluateRun,
+    createRunState: createRunState,
+    setLane: setLane,
+    stepRun: stepRun,
+    isLevelUnlocked: isLevelUnlocked
+  };
+})(globalThis);
+
+  </script>
+  <script data-app-module="minigames/jump.js">
+(function (root) {
+  'use strict';
+
+  const BC = (root.BC = root.BC || {});
+  BC.minigames = BC.minigames || {};
+
+  function getJumpConfig() {
+    return BC.config.minigames.jump;
+  }
+
+  function clampCharge(chargeSec) {
+    const cfg = getJumpConfig();
+    const n = typeof chargeSec === 'number' && Number.isFinite(chargeSec) ? chargeSec : 0;
+    if (n <= 0) return 0;
+    if (n >= cfg.chargeMaxSeconds) return cfg.chargeMaxSeconds;
+    return n;
+  }
+
+  // 纯函数：蓄力时长 -> 跳远距离
+  function computeJumpDistance(chargeSec) {
+    const cfg = getJumpConfig();
+    const clamped = clampCharge(chargeSec);
+    const ratio = cfg.chargeMaxSeconds > 0 ? clamped / cfg.chargeMaxSeconds : 0;
+    return cfg.minJumpDistance + ratio * (cfg.maxJumpDistance - cfg.minJumpDistance);
+  }
+
+  // 纯函数：起点 + 蓄力时长 -> 落点 X
+  function computeLandingX(startX, chargeSec) {
+    return startX + computeJumpDistance(chargeSec);
+  }
+
+  function getDifficultyForStep(stepIndex) {
+    const curve = getJumpConfig().difficultyCurve;
+    const step = Math.max(0, Math.floor(Number(stepIndex) || 0));
+    const width = Math.max(curve.minWidth, curve.initialWidth - step * curve.widthDecayPerStep);
+    const gapMin = Math.max(curve.gapMinFloor, curve.baseGapMin - step * curve.gapMinDecayPerStep);
+    const gapMax = Math.min(curve.gapMaxCap, curve.baseGapMax + step * curve.gapMaxGrowPerStep);
+    return {
+      width: width,
+      gapMin: gapMin,
+      gapMax: Math.max(gapMin + 8, gapMax)
+    };
+  }
+
+  function pickPlatformType(rng) {
+    const cfg = getJumpConfig();
+    const weights = cfg.platformWeights;
+    const types = cfg.platformTypes;
+    let total = 0;
+    for (let i = 0; i < types.length; i++) {
+      total += weights[types[i]] || 0;
+    }
+    const roll = BC.RNG.next(rng) * total;
+    let acc = 0;
+    for (let i = 0; i < types.length; i++) {
+      acc += weights[types[i]] || 0;
+      if (roll < acc) return types[i];
+    }
+    return 'normal';
+  }
+
+  function generateNextPlatform(prevPlatform, stepIndex, rng) {
+    const diff = getDifficultyForStep(stepIndex);
+    const cfg = getJumpConfig();
+    const width = Math.round(diff.width * 10) / 10;
+    // 保证中心距始终在 [minJumpDistance + 8, maxJumpDistance - 12] 可达区间内
+    const maxAllowedGap = Math.max(
+      diff.gapMin,
+      cfg.maxJumpDistance - 12 - (prevPlatform.width / 2 + width / 2)
+    );
+    const effectiveGapMax = Math.max(diff.gapMin, Math.min(diff.gapMax, maxAllowedGap));
+    const gap = diff.gapMin + BC.RNG.next(rng) * (effectiveGapMax - diff.gapMin);
+    const x = Math.round((prevPlatform.x + prevPlatform.width / 2 + gap + width / 2) * 100) / 100;
+    const type = pickPlatformType(rng);
+    return {
+      index: prevPlatform.index + 1,
+      x: x,
+      width: width,
+      type: type
+    };
+  }
+
+  // 纯函数：根据目标台子、落点 X 与当前连击，计算本次落点得分
+  function scoreLanding(platform, landX, prevCenterCombo) {
+    const cfg = getJumpConfig();
+    const halfW = platform.width / 2;
+    const dx = Math.abs(landX - platform.x);
+    if (dx > halfW) {
+      return {
+        landed: false,
+        isCenter: false,
+        baseScore: 0,
+        comboBonus: 0,
+        typeBonus: 0,
+        gained: 0,
+        centerCombo: 0
+      };
+    }
+
+    const isCenter = dx <= platform.width * cfg.centerHitRatio;
+    let nextCombo = 0;
+    let baseScore = cfg.edgeScore;
+    let comboBonus = 0;
+    if (isCenter) {
+      nextCombo = (prevCenterCombo || 0) + 1;
+      baseScore = cfg.centerScore;
+      comboBonus = Math.min(cfg.maxComboBonus, (nextCombo - 1) * cfg.comboStep);
+    }
+    const typeBonus = platform.type === 'gold' ? cfg.goldBonus : 0;
+    return {
+      landed: true,
+      isCenter: isCenter,
+      baseScore: baseScore,
+      comboBonus: comboBonus,
+      typeBonus: typeBonus,
+      gained: baseScore + comboBonus + typeBonus,
+      centerCombo: nextCombo
+    };
+  }
+
+  function createGame(seed) {
+    const s = seed == null ? 1 : seed;
+    const rng = BC.RNG.create(s);
+    const curve = getJumpConfig().difficultyCurve;
+    const first = {
+      index: 0,
+      x: 0,
+      width: curve.initialWidth,
+      type: 'normal'
+    };
+    const second = generateNextPlatform(first, 1, rng);
+    return {
+      seed: s,
+      rng: rng,
+      platforms: [first, second],
+      currentIndex: 0,
+      ballX: first.x,
+      ballY: 0,
+      score: 0,
+      centerCombo: 0,
+      jumps: 0,
+      phase: 'idle', // 'idle' | 'charging' | 'jumping' | 'finished'
+      chargeTime: 0,
+      jumpAnim: null,
+      bounceTimer: 0,
+      lastEvent: null,
+      finished: false
+    };
+  }
+
+  // 确定性结算一次跳跃（可由动画结束或无头测试直接调用）
+  function resolveJump(state, chargeSec) {
+    if (!state || state.finished) {
+      return { ok: false, landed: false, finished: true, gained: 0, landX: state ? state.ballX : 0 };
+    }
+    const curPlat = state.platforms[state.currentIndex];
+    const nextPlat = state.platforms[state.currentIndex + 1];
+    const clampedCharge = clampCharge(chargeSec);
+    const distance = computeJumpDistance(clampedCharge);
+    const landX = Math.round((state.ballX + distance) * 100) / 100;
+
+    state.jumps += 1;
+    state.chargeTime = 0;
+    state.jumpAnim = null;
+
+    // 仍在当前台子上：原地站稳，不加分不结束
+    if (Math.abs(landX - curPlat.x) <= curPlat.width / 2) {
+      state.ballX = landX;
+      state.ballY = 0;
+      state.phase = 'idle';
+      state.lastEvent = {
+        outcome: 'stay',
+        landX: landX,
+        gained: 0,
+        isCenter: false,
+        comboBonus: 0,
+        typeBonus: 0,
+        platformType: curPlat.type
+      };
+      return {
+        ok: true,
+        outcome: 'stay',
+        landed: true,
+        finished: false,
+        landX: landX,
+        gained: 0,
+        score: state.score,
+        centerCombo: state.centerCombo
+      };
+    }
+
+    const evalRes = scoreLanding(nextPlat, landX, state.centerCombo);
+    if (!evalRes.landed) {
+      state.ballX = landX;
+      state.ballY = -28;
+      state.centerCombo = 0;
+      state.phase = 'finished';
+      state.finished = true;
+      state.lastEvent = {
+        outcome: 'miss',
+        landX: landX,
+        gained: 0,
+        isCenter: false,
+        comboBonus: 0,
+        typeBonus: 0,
+        platformType: nextPlat.type
+      };
+      return {
+        ok: true,
+        outcome: 'miss',
+        landed: false,
+        finished: true,
+        landX: landX,
+        gained: 0,
+        score: state.score,
+        centerCombo: 0
+      };
+    }
+
+    state.ballX = landX;
+    state.ballY = 0;
+    state.score += evalRes.gained;
+    state.centerCombo = evalRes.centerCombo;
+    state.currentIndex += 1;
+    if (nextPlat.type === 'bouncy') {
+      state.bounceTimer = getJumpConfig().bouncyAnimationSec;
+    } else {
+      state.bounceTimer = 0;
+    }
+    const upcoming = generateNextPlatform(nextPlat, state.currentIndex + 1, state.rng);
+    state.platforms.push(upcoming);
+    state.phase = 'idle';
+    state.lastEvent = {
+      outcome: 'land',
+      landX: landX,
+      gained: evalRes.gained,
+      baseScore: evalRes.baseScore,
+      comboBonus: evalRes.comboBonus,
+      typeBonus: evalRes.typeBonus,
+      isCenter: evalRes.isCenter,
+      centerCombo: evalRes.centerCombo,
+      platformType: nextPlat.type
+    };
+    return {
+      ok: true,
+      outcome: 'land',
+      landed: true,
+      finished: false,
+      landX: landX,
+      gained: evalRes.gained,
+      isCenter: evalRes.isCenter,
+      comboBonus: evalRes.comboBonus,
+      typeBonus: evalRes.typeBonus,
+      score: state.score,
+      centerCombo: state.centerCombo,
+      platformType: nextPlat.type
+    };
+  }
+
+  function startCharge(state) {
+    if (!state || state.finished || state.phase !== 'idle') return false;
+    state.phase = 'charging';
+    state.chargeTime = 0;
+    return true;
+  }
+
+  function releaseCharge(state) {
+    if (!state || state.finished || state.phase !== 'charging') return null;
+    const cfg = getJumpConfig();
+    const chargeSec = clampCharge(state.chargeTime);
+    const targetX = Math.round(computeLandingX(state.ballX, chargeSec) * 100) / 100;
+    state.phase = 'jumping';
+    state.jumpAnim = {
+      startX: state.ballX,
+      targetX: targetX,
+      chargeSec: chargeSec,
+      elapsed: 0,
+      duration: cfg.jumpArcDuration
+    };
+    return state.jumpAnim;
+  }
+
+  function stepFrame(state, dt) {
+    if (!state) return [];
+    const safeDt = typeof dt === 'number' && Number.isFinite(dt) && dt > 0 ? Math.min(dt, 0.1) : 0;
+    const cfg = getJumpConfig();
+    const events = [];
+
+    if (state.bounceTimer > 0) {
+      state.bounceTimer = Math.max(0, state.bounceTimer - safeDt);
+    }
+
+    if (state.phase === 'charging') {
+      state.chargeTime = clampCharge(state.chargeTime + safeDt);
+      return events;
+    }
+
+    if (state.phase === 'jumping' && state.jumpAnim) {
+      state.jumpAnim.elapsed += safeDt;
+      const t = Math.min(1, state.jumpAnim.elapsed / state.jumpAnim.duration);
+      state.ballX = state.jumpAnim.startX + (state.jumpAnim.targetX - state.jumpAnim.startX) * t;
+      state.ballY = Math.sin(t * Math.PI) * cfg.jumpArcHeight;
+      if (t >= 1) {
+        const chargeSec = state.jumpAnim.chargeSec;
+        state.ballX = state.jumpAnim.startX;
+        const res = resolveJump(state, chargeSec);
+        events.push({ type: res.finished ? 'finish' : 'land', result: res });
+      }
+    }
+
+    return events;
+  }
+
+  // 纯函数：同种子 + 同一串蓄力时长 -> 确定性分数与落点序列
+  function simulateSequence(seed, chargeDurations) {
+    const state = createGame(seed);
+    const steps = [];
+    const arr = Array.isArray(chargeDurations) ? chargeDurations : [];
+    for (let i = 0; i < arr.length; i++) {
+      if (state.finished) break;
+      const res = resolveJump(state, arr[i]);
+      steps.push(res);
+    }
+    return {
+      seed: state.seed,
+      score: state.score,
+      finished: state.finished,
+      centerCombo: state.centerCombo,
+      landings: steps.map(function (s) { return s.landX; }),
+      steps: steps
+    };
+  }
+
+  BC.minigames.jump = {
+    clampCharge: clampCharge,
+    computeJumpDistance: computeJumpDistance,
+    computeLandingX: computeLandingX,
+    getDifficultyForStep: getDifficultyForStep,
+    scoreLanding: scoreLanding,
+    createGame: createGame,
+    resolveJump: resolveJump,
+    startCharge: startCharge,
+    releaseCharge: releaseCharge,
+    stepFrame: stepFrame,
+    simulateSequence: simulateSequence
+  };
+})(globalThis);
+
+  </script>
+  <script data-app-module="minigames/triple.js">
+(function (root) {
+  'use strict';
+
+  const BC = (root.BC = root.BC || {});
+  BC.minigames = BC.minigames || {};
+
+  function getTripleConfig() {
+    return BC.config.minigames.triple;
+  }
+
+  function getLevelConfig(levelId) {
+    const levels = getTripleConfig().levels;
+    for (let i = 0; i < levels.length; i++) {
+      if (levels[i].id === levelId) return levels[i];
+    }
+    return levels[0];
+  }
+
+  function isLevelUnlocked(levelId, clearedLevels) {
+    if (levelId <= 1) return true;
+    return Array.isArray(clearedLevels) && clearedLevels.indexOf(levelId - 1) !== -1;
+  }
+
+  // 生成每关固定的叠层坐标布局（单位为半格，每张牌占 2×2）
+  function buildLayout(levelId) {
+    const slots = [];
+    let id = 0;
+
+    function addGrid(xs, ys, layer) {
+      for (let yi = 0; yi < ys.length; yi++) {
+        for (let xi = 0; xi < xs.length; xi++) {
+          slots.push({ id: id++, x: xs[xi], y: ys[yi], layer: layer });
+        }
+      }
+    }
+
+    if (levelId === 1) {
+      // 18 张，2 层：底层 4×3=12，顶层 3×2=6
+      addGrid([0, 2, 4, 6], [0, 2, 4], 0);
+      addGrid([1, 3, 5], [1, 3], 1);
+    } else if (levelId === 2) {
+      // 45 张，3 层：底层 5×4=20，中层 4×4=16，顶层 3×3=9
+      addGrid([0, 2, 4, 6, 8], [0, 2, 4, 6], 0);
+      addGrid([1, 3, 5, 7], [0, 2, 4, 6], 1);
+      addGrid([2, 4, 6], [1, 3, 5], 2);
+    } else {
+      // 72 张，3 层：底层 6×5=30，中层 6×4=24，顶层 6×3=18
+      addGrid([0, 2, 4, 6, 8, 10], [0, 2, 4, 6, 8], 0);
+      addGrid([0, 2, 4, 6, 8, 10], [1, 3, 5, 7], 1);
+      addGrid([0, 2, 4, 6, 8, 10], [2, 4, 6], 2);
+    }
+
+    return slots;
+  }
+
+  function overlaps(a, b) {
+    return Math.abs(a.x - b.x) < 2 && Math.abs(a.y - b.y) < 2;
+  }
+
+  function isTileCovered(tiles, targetIndex) {
+    const t = tiles[targetIndex];
+    if (!t || t.removed) return false;
+    for (let i = 0; i < tiles.length; i++) {
+      const other = tiles[i];
+      if (other.removed || other.layer <= t.layer) continue;
+      if (overlaps(t, other)) return true;
+    }
+    return false;
+  }
+
+  function getExposedTileIds(tiles) {
+    const exposed = [];
+    for (let i = 0; i < tiles.length; i++) {
+      if (!tiles[i].removed && !isTileCovered(tiles, i)) {
+        exposed.push(tiles[i].id);
+      }
+    }
+    return exposed;
+  }
+
+  // 生成牌池：每种图标张数必为 3 的倍数，总张数等于 levelCfg.tileCount
+  function buildIconPool(levelCfg) {
+    const cfg = getTripleConfig();
+    const icons = cfg.icons.slice(0, levelCfg.iconCount);
+    const totalTriples = levelCfg.tileCount / 3;
+    const baseTriples = Math.floor(totalTriples / icons.length);
+    const extraTriples = totalTriples % icons.length;
+    const pool = [];
+    for (let i = 0; i < icons.length; i++) {
+      const copies = (baseTriples + (i < extraTriples ? 1 : 0)) * 3;
+      for (let c = 0; c < copies; c++) {
+        pool.push(icons[i]);
+      }
+    }
+    return pool;
+  }
+
+  function shuffleArray(arr, rng) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = BC.RNG.int(rng, 0, i);
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  }
+
+  // 纯函数：深度优先 + 剪枝求解器（带步数上限）
+  function solveBoard(tiles, options) {
+    const cfg = getTripleConfig();
+    const maxSteps = (options && options.maxSteps) || cfg.solverMaxSteps;
+    const slotCap = (options && options.slotCapacity) || cfg.slotCapacity;
+    const matchCount = cfg.matchCount;
+    const n = tiles.length;
+
+    // 预计算覆盖关系（coverers[i] = 压在 i 上面的牌索引列表；coversCount[i] = i 压住的牌数量）
+    const coverers = new Array(n);
+    const coversCount = new Int32Array(n);
+    const iconIndexMap = {};
+    const tileIconIdx = new Int32Array(n);
+    let iconTypes = 0;
+
+    for (let i = 0; i < n; i++) {
+      coverers[i] = [];
+      const ic = tiles[i].icon;
+      if (iconIndexMap[ic] === undefined) {
+        iconIndexMap[ic] = iconTypes++;
+      }
+      tileIconIdx[i] = iconIndexMap[ic];
+    }
+
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n; j++) {
+        if (tiles[j].layer > tiles[i].layer && overlaps(tiles[i], tiles[j])) {
+          coverers[i].push(j);
+          coversCount[j] += 1;
+        }
+      }
+    }
+
+    const removed = new Uint8Array(n);
+    const slotCounts = new Int32Array(iconTypes);
+    let initialRemaining = 0;
+    for (let i = 0; i < n; i++) {
+      if (tiles[i].removed) {
+        removed[i] = 1;
+      } else {
+        initialRemaining += 1;
+      }
+    }
+
+    const visited = new Set();
+    let steps = 0;
+    const moveStack = [];
+
+    // 用 BigInt 位掩码唯一表示剩余牌集合（因每张牌对应唯一图标，槽状态由剩余牌唯一决定）
+    let mask = 0n;
+    for (let i = 0; i < n; i++) {
+      if (!removed[i]) mask |= (1n << BigInt(i));
+    }
+
+    function dfs(remCount, slotLen, curMask) {
+      if (remCount === 0) return slotLen === 0;
+      if (steps >= maxSteps) return false;
+      if (visited.has(curMask)) return false;
+      visited.add(curMask);
+      steps += 1;
+
+      // 收集当前可点牌
+      const exposed = [];
+      const exposedByIcon = new Int32Array(iconTypes);
+      for (let i = 0; i < n; i++) {
+        if (removed[i]) continue;
+        const cov = coverers[i];
+        let blocked = false;
+        for (let k = 0; k < cov.length; k++) {
+          if (!removed[cov[k]]) {
+            blocked = true;
+            break;
+          }
+        }
+        if (!blocked) {
+          exposed.push(i);
+          exposedByIcon[tileIconIdx[i]] += 1;
+        }
+      }
+
+      if (exposed.length === 0) return false;
+
+      // 启发式排序：优先能立刻三连消 > 槽里已有 1 张且场上还有露出同类 > 槽里已有 1 张 > 场上露出 >= 3 同类 > 露出 >= 2 > 压住更多牌
+      exposed.sort(function (a, b) {
+        const ia = tileIconIdx[a];
+        const ib = tileIconIdx[b];
+        const pa = (slotCounts[ia] === matchCount - 1 ? 1000 : 0) +
+          (slotCounts[ia] === 1 && exposedByIcon[ia] >= 2 ? 400 : 0) +
+          (slotCounts[ia] === 1 ? 200 : 0) +
+          (exposedByIcon[ia] >= 3 ? 120 : (exposedByIcon[ia] === 2 ? 60 : 0)) +
+          coversCount[a] * 3 + tiles[a].layer * 2;
+        const pb = (slotCounts[ib] === matchCount - 1 ? 1000 : 0) +
+          (slotCounts[ib] === 1 && exposedByIcon[ib] >= 2 ? 400 : 0) +
+          (slotCounts[ib] === 1 ? 200 : 0) +
+          (exposedByIcon[ib] >= 3 ? 120 : (exposedByIcon[ib] === 2 ? 60 : 0)) +
+          coversCount[b] * 3 + tiles[b].layer * 2;
+        return pb - pa;
+      });
+
+      // 如果有能直接凑 3 消除的牌，直接优先尝试（它严格减少槽占用 2 格并释放下层牌）
+      for (let idx = 0; idx < exposed.length; idx++) {
+        const ti = exposed[idx];
+        const ic = tileIconIdx[ti];
+        const prevCount = slotCounts[ic];
+        let nextSlotLen;
+        let cleared = false;
+
+        if (prevCount + 1 >= matchCount) {
+          slotCounts[ic] = 0;
+          nextSlotLen = slotLen - (matchCount - 1);
+          cleared = true;
+        } else {
+          nextSlotLen = slotLen + 1;
+          if (nextSlotLen >= slotCap) continue; // 槽满 7 张未消，剪枝
+          slotCounts[ic] = prevCount + 1;
+        }
+
+        removed[ti] = 1;
+        moveStack.push(tiles[ti].id);
+        const nextMask = curMask ^ (1n << BigInt(ti));
+
+        if (dfs(remCount - 1, nextSlotLen, nextMask)) {
+          return true;
+        }
+
+        moveStack.pop();
+        removed[ti] = 0;
+        slotCounts[ic] = prevCount;
+        if (cleared && steps < maxSteps) {
+          // 如果立即可消的分支在步数内已经探索，不强行截断其他分支，继续回溯
+        }
+        if (steps >= maxSteps) return false;
+      }
+
+      return false;
+    }
+
+    const ok = dfs(initialRemaining, 0, mask);
+    return {
+      solvable: ok,
+      steps: steps,
+      moves: ok ? moveStack.slice() : []
+    };
+  }
+
+  // 发牌并由求解器验证可解，解不出就换种子重发
+  function dealLevel(levelId, seed) {
+    const cfg = getTripleConfig();
+    const lv = getLevelConfig(levelId);
+    const baseSeed = seed == null ? 1 : seed;
+    const layout = buildLayout(lv.id);
+    const pool = buildIconPool(lv);
+
+    for (let attempt = 0; attempt < cfg.maxDealRetries; attempt++) {
+      const trySeed = (baseSeed + attempt * 7919) >>> 0;
+      const rng = BC.RNG.create(trySeed === 0 ? 1 : trySeed);
+      const shuffled = shuffleArray(pool, rng);
+      const tiles = layout.map(function (pos, i) {
+        return {
+          id: pos.id,
+          x: pos.x,
+          y: pos.y,
+          layer: pos.layer,
+          icon: shuffled[i],
+          removed: false
+        };
+      });
+      const solved = solveBoard(tiles, { maxSteps: cfg.solverMaxSteps });
+      if (solved.solvable) {
+        return {
+          levelId: lv.id,
+          name: lv.name,
+          tileCount: lv.tileCount,
+          layers: lv.layers,
+          iconCount: lv.iconCount,
+          seed: baseSeed,
+          usedSeed: trySeed === 0 ? 1 : trySeed,
+          attempts: attempt + 1,
+          solverSteps: solved.steps,
+          tiles: tiles
+        };
+      }
+    }
+
+    throw new Error('方块三连发牌超过重发上限仍无解: level=' + String(lv.id) + ', seed=' + String(baseSeed));
+  }
+
+  function cloneStateSnapshot(state) {
+    return {
+      tiles: state.tiles.map(function (t) {
+        return { id: t.id, x: t.x, y: t.y, layer: t.layer, icon: t.icon, removed: t.removed };
+      }),
+      slot: state.slot.map(function (s) {
+        return { id: s.id, icon: s.icon, fromTileId: s.fromTileId };
+      }),
+      tray: state.tray.map(function (s) {
+        return { id: s.id, icon: s.icon, fromTileId: s.fromTileId };
+      }),
+      status: state.status
+    };
+  }
+
+  function createGame(levelId, seed) {
+    const deal = dealLevel(levelId, seed);
+    return {
+      levelId: deal.levelId,
+      name: deal.name,
+      seed: deal.seed,
+      usedSeed: deal.usedSeed,
+      attempts: deal.attempts,
+      tiles: deal.tiles,
+      slot: [],
+      tray: [],
+      history: [],
+      helpersUsed: {
+        undo: false,
+        pop3: false,
+        shuffle: false
+      },
+      status: 'playing', // 'playing' | 'won' | 'lost'
+      elapsedSec: 0,
+      rng: BC.RNG.create((deal.usedSeed * 1664525 + 1013904223) >>> 0),
+      lastMatchedIcon: null
+    };
+  }
+
+  function insertIntoSlotAndCheck(state, item) {
+    const cfg = getTripleConfig();
+    // 同类自动排在一起：插在最后一个同类之后，否则放末尾
+    let insertIdx = state.slot.length;
+    for (let i = state.slot.length - 1; i >= 0; i--) {
+      if (state.slot[i].icon === item.icon) {
+        insertIdx = i + 1;
+        break;
+      }
+    }
+    state.slot.splice(insertIdx, 0, item);
+
+    // 检查是否有同类达到 3 张
+    let matchedIcon = null;
+    const counts = {};
+    for (let i = 0; i < state.slot.length; i++) {
+      const ic = state.slot[i].icon;
+      counts[ic] = (counts[ic] || 0) + 1;
+      if (counts[ic] >= cfg.matchCount) {
+        matchedIcon = ic;
+        break;
+      }
+    }
+
+    if (matchedIcon) {
+      let toRemove = cfg.matchCount;
+      const nextSlot = [];
+      for (let i = 0; i < state.slot.length; i++) {
+        if (state.slot[i].icon === matchedIcon && toRemove > 0) {
+          toRemove -= 1;
+        } else {
+          nextSlot.push(state.slot[i]);
+        }
+      }
+      state.slot = nextSlot;
+    }
+    state.lastMatchedIcon = matchedIcon;
+
+    // 判赢或判输
+    const boardRemaining = state.tiles.some(function (t) { return !t.removed; });
+    if (!boardRemaining && state.slot.length === 0 && state.tray.length === 0) {
+      state.status = 'won';
+    } else if (state.slot.length >= cfg.slotCapacity) {
+      state.status = 'lost';
+    }
+
+    return { matchedIcon: matchedIcon, status: state.status };
+  }
+
+  function pickTile(state, tileId) {
+    if (!state || state.status !== 'playing') {
+      return { ok: false, reason: 'not_playing' };
+    }
+    const idx = state.tiles.findIndex(function (t) { return t.id === tileId; });
+    if (idx === -1 || state.tiles[idx].removed) {
+      return { ok: false, reason: 'invalid_tile' };
+    }
+    if (isTileCovered(state.tiles, idx)) {
+      return { ok: false, reason: 'covered' };
+    }
+
+    state.history.push(cloneStateSnapshot(state));
+    const tile = state.tiles[idx];
+    tile.removed = true;
+    const res = insertIntoSlotAndCheck(state, {
+      id: tile.id,
+      icon: tile.icon,
+      fromTileId: tile.id
+    });
+    return {
+      ok: true,
+      matchedIcon: res.matchedIcon,
+      status: res.status
+    };
+  }
+
+  function pickTrayTile(state, trayIndex) {
+    if (!state || state.status !== 'playing') {
+      return { ok: false, reason: 'not_playing' };
+    }
+    if (!Number.isInteger(trayIndex) || trayIndex < 0 || trayIndex >= state.tray.length) {
+      return { ok: false, reason: 'invalid_tray_index' };
+    }
+    state.history.push(cloneStateSnapshot(state));
+    const item = state.tray.splice(trayIndex, 1)[0];
+    const res = insertIntoSlotAndCheck(state, item);
+    return {
+      ok: true,
+      matchedIcon: res.matchedIcon,
+      status: res.status
+    };
+  }
+
+  function useUndo(state) {
+    if (!state || state.status !== 'playing') {
+      return { ok: false, reason: 'not_playing' };
+    }
+    if (state.helpersUsed.undo) {
+      return { ok: false, reason: 'already_used' };
+    }
+    if (state.history.length === 0) {
+      return { ok: false, reason: 'no_history' };
+    }
+    const snap = state.history.pop();
+    state.tiles = snap.tiles;
+    state.slot = snap.slot;
+    state.tray = snap.tray;
+    state.status = snap.status;
+    state.helpersUsed.undo = true;
+    state.lastMatchedIcon = null;
+    return { ok: true };
+  }
+
+  function usePop3(state) {
+    if (!state || state.status !== 'playing') {
+      return { ok: false, reason: 'not_playing' };
+    }
+    if (state.helpersUsed.pop3) {
+      return { ok: false, reason: 'already_used' };
+    }
+    if (state.slot.length === 0) {
+      return { ok: false, reason: 'slot_empty' };
+    }
+    const count = Math.min(getTripleConfig().pop3Count, state.slot.length);
+    const popped = state.slot.splice(0, count);
+    for (let i = 0; i < popped.length; i++) {
+      state.tray.push(popped[i]);
+    }
+    state.helpersUsed.pop3 = true;
+    return { ok: true, movedCount: popped.length };
+  }
+
+  function useShuffle(state) {
+    if (!state || state.status !== 'playing') {
+      return { ok: false, reason: 'not_playing' };
+    }
+    if (state.helpersUsed.shuffle) {
+      return { ok: false, reason: 'already_used' };
+    }
+    const active = [];
+    const icons = [];
+    for (let i = 0; i < state.tiles.length; i++) {
+      if (!state.tiles[i].removed) {
+        active.push(state.tiles[i]);
+        icons.push(state.tiles[i].icon);
+      }
+    }
+    if (active.length <= 1) {
+      return { ok: false, reason: 'nothing_to_shuffle' };
+    }
+    const shuffled = shuffleArray(icons, state.rng);
+    for (let i = 0; i < active.length; i++) {
+      active[i].icon = shuffled[i];
+    }
+    state.helpersUsed.shuffle = true;
+    return { ok: true, shuffledCount: active.length };
+  }
+
+  function tickGame(state, dt) {
+    if (!state || state.status !== 'playing') return;
+    const safeDt = typeof dt === 'number' && Number.isFinite(dt) && dt > 0 ? Math.min(dt, 0.1) : 0;
+    state.elapsedSec += safeDt;
+  }
+
+  BC.minigames.triple = {
+    getLevelConfig: getLevelConfig,
+    isLevelUnlocked: isLevelUnlocked,
+    buildLayout: buildLayout,
+    isTileCovered: isTileCovered,
+    getExposedTileIds: getExposedTileIds,
+    buildIconPool: buildIconPool,
+    solveBoard: solveBoard,
+    dealLevel: dealLevel,
+    createGame: createGame,
+    pickTile: pickTile,
+    pickTrayTile: pickTrayTile,
+    useUndo: useUndo,
+    usePop3: usePop3,
+    useShuffle: useShuffle,
+    tickGame: tickGame
+  };
+})(globalThis);
+
+  </script>
+  <script data-app-module="app.js">
 (function (root) {
   'use strict';
 
@@ -9603,6 +12038,15 @@
       return loaded.data;
     }
 
+    function loadMinigamesSafe() {
+      const rawCheck = safeReadRaw(storage.keys.minigames);
+      if (!rawCheck.ok || rawCheck.value === null || rawCheck.value === undefined) {
+        return BC.save.createDefaultMinigames();
+      }
+      const loaded = storage.loadMinigames();
+      return loaded.data;
+    }
+
     function loadModeSafe(mode, seed) {
       const modeLabel = mode === 'sandbox' ? '自由创造模式' : (mode === 'designer' ? '原创模式' : '成长模式');
       const rawRes = safeReadRaw(storage.keys[mode]);
@@ -9641,6 +12085,7 @@
     }
 
     const settings = loadSettingsSafe();
+    let minigamesState = loadMinigamesSafe();
     const growthLoad = loadModeSafe('growth', baseSeed);
     const sandboxLoad = loadModeSafe('sandbox', typeof baseSeed === 'number' ? baseSeed + 1 : String(baseSeed) + '_sb');
     const designerLoad = loadModeSafe('designer', typeof baseSeed === 'number' ? baseSeed + 2 : String(baseSeed) + '_ds');
@@ -9713,6 +12158,18 @@
       return { ok: true, reason: '', message: '' };
     }
 
+    function saveMinigamesNow() {
+      if (saveBlocked) {
+        return { ok: false, reason: 'save_blocked', message: '发生异常，已暂停保存' };
+      }
+      const res = storage.saveMinigames(minigamesState);
+      if (!res.ok) {
+        markStorageBroken();
+        return { ok: false, reason: 'storage_error', message: '本次进度无法保存' };
+      }
+      return { ok: true, reason: '', message: '' };
+    }
+
     function saveModeNow(modeKey) {
       if (saveBlocked) {
         return { ok: false, reason: 'save_blocked', message: '发生异常，已暂停保存' };
@@ -9743,8 +12200,10 @@
     function saveNow() {
       const r1 = saveModeNow(activeMode);
       const r2 = saveSettingsNow();
+      const r3 = saveMinigamesNow();
       if (!r1.ok) return r1;
       if (!r2.ok) return r2;
+      if (!r3.ok) return r3;
       return { ok: true, reason: '', message: '存档已保存' };
     }
 
@@ -11482,7 +13941,8 @@
           offlineRate: BigNum.clone(BigNum.ZERO),
           layoutTests: modes.designer.layoutTests
         },
-        settings: Object.assign({}, settings)
+        settings: Object.assign({}, settings),
+        minigames: JSON.parse(JSON.stringify(minigamesState))
       };
       const enc = BC.save.encodeExport(bundle);
       if (!enc.ok) {
@@ -11593,7 +14053,8 @@
       const sandboxWrite = growthWrite.ok && storage.saveMode('sandbox', data.sandbox, nowMs).ok;
       const designerWrite = sandboxWrite && storage.saveMode('designer', data.designer, nowMs).ok;
       const settingsWritten = designerWrite && storage.saveSettings(data.settings).ok;
-      if (!settingsWritten) {
+      const mgWritten = settingsWritten && storage.saveMinigames(data.minigames || BC.save.createDefaultMinigames()).ok;
+      if (!mgWritten) {
         const restoredGrowth = !growthWrite.ok || saveModeNow('growth').ok;
         const restoredSandbox = !sandboxWrite || saveModeNow('sandbox').ok;
         const restoredDesigner = !designerWrite || saveModeNow('designer').ok;
@@ -11619,6 +14080,7 @@
       settings.designerTutorialDone = Boolean(data.settings.designerTutorialDone);
       settings.designerModeNoticeSeen = Boolean(data.settings.designerModeNoticeSeen);
       settings.lastActiveMode = data.settings.lastActiveMode || null;
+      minigamesState = data.minigames ? JSON.parse(JSON.stringify(data.minigames)) : BC.save.createDefaultMinigames();
       tutorialStep = settings.tutorialDone ? 3 : 0;
       designerTutorialStep = settings.designerTutorialDone ? 3 : 0;
       heavyScene = null;
@@ -13203,7 +15665,227 @@
         },
         toast: lastToast ? Object.assign({}, lastToast) : null,
         startupMessages: startupMessages.slice(),
+        minigames: getMinigamesState(),
         worldSummary: getWorldSummary(includeDiagnostics)
+      };
+    }
+
+    function getQuizRewardInfo() {
+      const m = current();
+      const nowMs = nowFn();
+      const rateBN = computeIncomePerSecond(m);
+      const quizMod = BC.minigames && BC.minigames.quiz;
+      const rewardBN = quizMod
+        ? quizMod.computeReward(m.mode, rateBN)
+        : BigNum.clone(BigNum.ZERO);
+      const quota = quizMod
+        ? quizMod.getRewardQuota(minigamesState.quiz.rewardTimestamps, nowMs)
+        : { activeTimestamps: [], used: 0, max: cfg.minigames.quiz.antiFarm.maxRewardedPerWindow, remaining: cfg.minigames.quiz.antiFarm.maxRewardedPerWindow, canReward: true, waitMinutes: 0 };
+      return {
+        mode: m.mode,
+        rewardBN: rewardBN,
+        rewardRaw: BigNum.toString(rewardBN),
+        rewardFormatted: formatBN(rewardBN, settings),
+        used: quota.used,
+        max: quota.max,
+        remaining: quota.remaining,
+        canReward: m.mode !== 'sandbox' && quota.canReward,
+        capped: m.mode !== 'sandbox' && !quota.canReward,
+        waitMinutes: quota.waitMinutes
+      };
+    }
+
+    function setQuizGrade(grade) {
+      if (cfg.minigames.quiz.grades.indexOf(grade) === -1) {
+        return { ok: false, reason: 'invalid_grade', message: '无效年级' };
+      }
+      minigamesState.quiz.grade = grade;
+      saveMinigamesNow();
+      return { ok: true, grade: grade };
+    }
+
+    function submitQuizAnswer(isCorrect) {
+      const m = current();
+      const nowMs = nowFn();
+      const qState = minigamesState.quiz;
+      const quizMod = BC.minigames && BC.minigames.quiz;
+      qState.totalAnswered += 1;
+
+      if (!isCorrect) {
+        qState.currentStreak = 0;
+        saveMinigamesNow();
+        return {
+          ok: true,
+          isCorrect: false,
+          rewarded: false,
+          capped: false,
+          waitMinutes: 0,
+          mode: m.mode,
+          rewardBN: BigNum.clone(BigNum.ZERO),
+          rewardRaw: BigNum.toString(BigNum.ZERO),
+          rewardFormatted: '0',
+          stats: {
+            grade: qState.grade,
+            totalAnswered: qState.totalAnswered,
+            totalCorrect: qState.totalCorrect,
+            currentStreak: qState.currentStreak,
+            bestStreak: qState.bestStreak
+          }
+        };
+      }
+
+      qState.totalCorrect += 1;
+      qState.currentStreak += 1;
+      if (qState.currentStreak > qState.bestStreak) {
+        qState.bestStreak = qState.currentStreak;
+      }
+
+      const quota = quizMod
+        ? quizMod.getRewardQuota(qState.rewardTimestamps, nowMs)
+        : { activeTimestamps: [], used: 0, max: cfg.minigames.quiz.antiFarm.maxRewardedPerWindow, remaining: 1, canReward: true, waitMinutes: 0 };
+      qState.rewardTimestamps = quota.activeTimestamps;
+
+      let rewardBN = BigNum.clone(BigNum.ZERO);
+      let rewarded = false;
+      let capped = false;
+      let waitMinutes = 0;
+
+      if (m.mode === 'sandbox') {
+        rewarded = false;
+      } else if (!quota.canReward) {
+        capped = true;
+        waitMinutes = quota.waitMinutes;
+      } else {
+        const rateBN = computeIncomePerSecond(m);
+        const calcBN = quizMod
+          ? quizMod.computeReward(m.mode, rateBN)
+          : BigNum.clone(BigNum.ZERO);
+        if (BigNum.isValid(calcBN) && BigNum.gt(calcBN, BigNum.ZERO)) {
+          const addRes = BC.economy.addIncome(m.economy, calcBN);
+          if (addRes.ok) {
+            rewardBN = calcBN;
+            rewarded = true;
+            qState.rewardTimestamps.push(nowMs);
+            saveModeNow(activeMode);
+          }
+        }
+      }
+
+      saveMinigamesNow();
+      return {
+        ok: true,
+        isCorrect: true,
+        rewarded: rewarded,
+        capped: capped,
+        waitMinutes: waitMinutes,
+        mode: m.mode,
+        rewardBN: rewardBN,
+        rewardRaw: BigNum.toString(rewardBN),
+        rewardFormatted: formatBN(rewardBN, settings),
+        stats: {
+          grade: qState.grade,
+          totalAnswered: qState.totalAnswered,
+          totalCorrect: qState.totalCorrect,
+          currentStreak: qState.currentStreak,
+          bestStreak: qState.bestStreak
+        }
+      };
+    }
+
+    function recordRunnerResult(result) {
+      if (!result || typeof result.levelId !== 'number') {
+        return { ok: false, reason: 'invalid_result' };
+      }
+      const rState = minigamesState.runner;
+      const lvId = result.levelId;
+      if (result.won && rState.clearedLevels.indexOf(lvId) === -1) {
+        rState.clearedLevels.push(lvId);
+        rState.clearedLevels.sort(function (a, b) { return a - b; });
+      }
+      const key = String(lvId);
+      const prev = rState.bestByLevel[key];
+      const nextBestVal = prev ? Math.max(prev.bestValue, result.finalValue) : result.finalValue;
+      const nextBestCorrect = prev ? Math.max(prev.bestCorrect, result.correctRows) : result.correctRows;
+      rState.bestByLevel[key] = {
+        bestValue: nextBestVal,
+        bestCorrect: nextBestCorrect,
+        totalRows: result.totalRows
+      };
+      saveMinigamesNow();
+      return {
+        ok: true,
+        runner: JSON.parse(JSON.stringify(rState))
+      };
+    }
+
+    function recordJumpResult(score) {
+      const safeScore = typeof score === 'number' && Number.isFinite(score) && score >= 0 ? Math.floor(score) : 0;
+      const jState = minigamesState.jump;
+      jState.gamesPlayed = (jState.gamesPlayed || 0) + 1;
+      if (safeScore > (jState.bestScore || 0)) {
+        jState.bestScore = safeScore;
+      }
+      saveMinigamesNow();
+      return {
+        ok: true,
+        jump: Object.assign({}, jState)
+      };
+    }
+
+    function recordTripleResult(result) {
+      if (!result || typeof result.levelId !== 'number') {
+        return { ok: false, reason: 'invalid_result' };
+      }
+      const tState = minigamesState.triple;
+      if (!Array.isArray(tState.clearedLevels)) tState.clearedLevels = [];
+      if (!tState.bestTimeByLevel || typeof tState.bestTimeByLevel !== 'object') tState.bestTimeByLevel = {};
+      const lvId = result.levelId;
+      if (result.won) {
+        if (tState.clearedLevels.indexOf(lvId) === -1) {
+          tState.clearedLevels.push(lvId);
+          tState.clearedLevels.sort(function (a, b) { return a - b; });
+        }
+        const rawTime = typeof result.elapsedSec === 'number' && Number.isFinite(result.elapsedSec) && result.elapsedSec >= 0
+          ? Math.round(result.elapsedSec * 100) / 100
+          : 0;
+        const key = String(lvId);
+        const prev = tState.bestTimeByLevel[key];
+        if (typeof prev !== 'number' || rawTime < prev) {
+          tState.bestTimeByLevel[key] = rawTime;
+        }
+      }
+      saveMinigamesNow();
+      return {
+        ok: true,
+        triple: JSON.parse(JSON.stringify(tState))
+      };
+    }
+
+    function getMinigamesState() {
+      const nowMs = nowFn();
+      const quizMod = BC.minigames && BC.minigames.quiz;
+      const quota = quizMod
+        ? quizMod.getRewardQuota(minigamesState.quiz.rewardTimestamps, nowMs)
+        : { used: 0, max: cfg.minigames.quiz.antiFarm.maxRewardedPerWindow, remaining: cfg.minigames.quiz.antiFarm.maxRewardedPerWindow, canReward: true, waitMinutes: 0 };
+      const rewardInfo = getQuizRewardInfo();
+      return {
+        quiz: {
+          grade: minigamesState.quiz.grade,
+          totalAnswered: minigamesState.quiz.totalAnswered,
+          totalCorrect: minigamesState.quiz.totalCorrect,
+          currentStreak: minigamesState.quiz.currentStreak,
+          bestStreak: minigamesState.quiz.bestStreak,
+          usedInHour: quota.used,
+          maxInHour: quota.max,
+          remainingInHour: quota.remaining,
+          capped: rewardInfo.capped,
+          waitMinutes: quota.waitMinutes,
+          rewardPerQuestionFormatted: rewardInfo.rewardFormatted,
+          rewardPerQuestionRaw: rewardInfo.rewardRaw
+        },
+        runner: JSON.parse(JSON.stringify(minigamesState.runner)),
+        jump: Object.assign({ bestScore: 0, gamesPlayed: 0 }, minigamesState.jump),
+        triple: JSON.parse(JSON.stringify(Object.assign({ clearedLevels: [], bestTimeByLevel: {} }, minigamesState.triple)))
       };
     }
 
@@ -13289,6 +15971,13 @@
       debugSkipSeconds: debugSkipSeconds,
       debugGrantAll: debugGrantAll,
       debugSeedHeavyScene: debugSeedHeavyScene,
+      getMinigamesState: getMinigamesState,
+      getQuizRewardInfo: getQuizRewardInfo,
+      setQuizGrade: setQuizGrade,
+      submitQuizAnswer: submitQuizAnswer,
+      recordRunnerResult: recordRunnerResult,
+      recordJumpResult: recordJumpResult,
+      recordTripleResult: recordTripleResult,
       getViewModel: getViewModel,
       getWorldSummary: getWorldSummary,
       getWorld: getWorld,
@@ -16854,6 +19543,1108 @@
 })(globalThis);
 
   </script>
+  <script data-app-module="minigames/hub.js">
+(function (root) {
+  'use strict';
+
+  const BC = (root.BC = root.BC || {});
+  BC.minigames = BC.minigames || {};
+
+  function createHubUI(deps) {
+    const app = deps.app;
+    const audio = deps.audio;
+    const onToast = typeof deps.toast === 'function' ? deps.toast : function () {};
+    const onAfterCoinChange = typeof deps.onAfterCoinChange === 'function' ? deps.onAfterCoinChange : function () {};
+    const onCloseCallback = typeof deps.onClose === 'function' ? deps.onClose : function () {};
+
+    const kit = BC.uiKit;
+    const el = kit.el;
+    const setText = kit.setText;
+    const setHidden = kit.setHidden;
+    const toggleClass = kit.toggleClass;
+    const h = kit.h;
+
+    const sounds = BC.config.minigames.sounds;
+    let open = false;
+    let activeView = 'hub'; // 'hub' | 'quiz' | 'runner' | 'jump' | 'triple'
+    let seedCounter = 1001;
+
+    // 答题状态
+    let quizRound = null;
+    let quizSelectedChoice = -1;
+
+    // 跑道状态
+    let runnerLevelId = 1;
+    let runnerState = null;
+    let runnerParticles = [];
+
+    // 跳跳球状态
+    let jumpState = null;
+
+    // 方块三连状态
+    let tripleLevelId = 1;
+    let tripleState = null;
+
+    // 本游戏 4 种方块 + 4 种球的 8 种三连图标（复用现有配色与图形）
+    const TRIPLE_SVG_HEAD = '<svg viewBox="0 0 24 24" class="item-svg" aria-hidden="true">';
+    const TRIPLE_SVG_TAIL = '</svg>';
+    const TRIPLE_ICONS = {
+      block_normal: {
+        label: '普通方块',
+        svg: TRIPLE_SVG_HEAD + '<rect x="2" y="2" width="20" height="20" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="2"/><polygon points="12,6 18,12 12,18 6,12" fill="none" stroke="#e2e8f0" stroke-width="2"/>' + TRIPLE_SVG_TAIL
+      },
+      block_gold: {
+        label: '加分方块',
+        svg: TRIPLE_SVG_HEAD + '<rect x="2" y="2" width="20" height="20" rx="4" fill="#422f0a" stroke="#fbbf24" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#fde68a" stroke-width="1.8"/><polygon points="12,9 15,12 12,15 9,12" fill="#fde68a"/>' + TRIPLE_SVG_TAIL
+      },
+      block_bouncy: {
+        label: '弹性方块',
+        svg: TRIPLE_SVG_HEAD + '<rect x="2" y="2" width="20" height="20" rx="6" fill="#083344" stroke="#22d3ee" stroke-width="2"/><polyline points="8,7 16,10 8,13 16,16 10,18" fill="none" stroke="#a5f3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' + TRIPLE_SVG_TAIL
+      },
+      block_portal: {
+        label: '传送方块',
+        svg: TRIPLE_SVG_HEAD + '<circle cx="12" cy="12" r="9.5" fill="rgba(167,139,250,0.22)" stroke="#a78bfa" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#ddd6fe" stroke-width="1.5"/>' + TRIPLE_SVG_TAIL
+      },
+      ball_normal: {
+        label: '普通球',
+        svg: TRIPLE_SVG_HEAD + '<circle cx="12" cy="12" r="8" fill="#e0f2fe"/><circle cx="12" cy="12" r="3.5" fill="#0284c7"/>' + TRIPLE_SVG_TAIL
+      },
+      ball_fast: {
+        label: '极速球',
+        svg: TRIPLE_SVG_HEAD + '<circle cx="12" cy="12" r="7.5" fill="#5eead4"/><polygon points="17,12 9,8.5 9,15.5" fill="#0f766e"/>' + TRIPLE_SVG_TAIL
+      },
+      ball_gold: {
+        label: '黄金球',
+        svg: TRIPLE_SVG_HEAD + '<circle cx="12" cy="12" r="8.5" fill="#fde047"/><polygon points="12,7 16.5,12 12,17 7.5,12" fill="#b45309"/>' + TRIPLE_SVG_TAIL
+      },
+      ball_split: {
+        label: '分裂球',
+        svg: TRIPLE_SVG_HEAD + '<circle cx="12" cy="12" r="8" fill="#f0abfc"/><circle cx="9" cy="12" r="2.2" fill="#86198f"/><circle cx="15" cy="12" r="2.2" fill="#86198f"/>' + TRIPLE_SVG_TAIL
+      }
+    };
+
+    function nextSeed() {
+      seedCounter += 1;
+      const nowPart = typeof Date !== 'undefined' && typeof Date.now === 'function' ? (Date.now() & 0xffff) : 0;
+      return (seedCounter * 2654435761 + nowPart) >>> 0;
+    }
+
+    function playSound(id) {
+      if (audio && typeof audio.playUi === 'function') {
+        audio.playUi(id);
+      }
+    }
+
+    function isOpen() {
+      return open;
+    }
+
+    function openHub() {
+      open = true;
+      activeView = 'hub';
+      quizRound = null;
+      runnerState = null;
+      runnerParticles = [];
+      jumpState = null;
+      tripleState = null;
+      setHidden(el('minigame-modal'), false);
+      render();
+    }
+
+    function closeHub() {
+      if (!open) return;
+      open = false;
+      activeView = 'hub';
+      quizRound = null;
+      runnerState = null;
+      runnerParticles = [];
+      jumpState = null;
+      tripleState = null;
+      setHidden(el('minigame-modal'), true);
+      onCloseCallback();
+    }
+
+    function startQuizRound(gradeOverride) {
+      const mg = app.getMinigamesState();
+      const grade = gradeOverride != null ? gradeOverride : mg.quiz.grade;
+      quizRound = BC.minigames.quiz.generateRound(grade, nextSeed());
+      quizSelectedChoice = -1;
+      activeView = 'quiz';
+      render();
+    }
+
+    function startRunnerLevel(levelId, customSeed) {
+      const mg = app.getMinigamesState();
+      const unlocked = BC.minigames.runner.isLevelUnlocked(levelId, mg.runner.clearedLevels);
+      const targetId = unlocked ? levelId : 1;
+      runnerLevelId = targetId;
+      const levelData = BC.minigames.runner.generateLevel(targetId, customSeed != null ? customSeed : nextSeed());
+      runnerState = BC.minigames.runner.createRunState(levelData);
+      runnerParticles = [];
+      activeView = 'runner';
+      render();
+    }
+
+    function startJumpGame(customSeed) {
+      jumpState = BC.minigames.jump.createGame(customSeed != null ? customSeed : nextSeed());
+      activeView = 'jump';
+      render();
+    }
+
+    function startTripleLevel(levelId, customSeed) {
+      const mg = app.getMinigamesState();
+      const unlocked = BC.minigames.triple.isLevelUnlocked(levelId, mg.triple.clearedLevels);
+      const targetId = unlocked ? levelId : 1;
+      tripleLevelId = targetId;
+      tripleState = BC.minigames.triple.createGame(targetId, customSeed != null ? customSeed : nextSeed());
+      activeView = 'triple';
+      render();
+    }
+
+    function handleQuizChoice(choiceIndex) {
+      if (!quizRound || quizRound.finished || quizRound.answeredCurrent) return;
+      const q = quizRound.questions[quizRound.index];
+      if (!q) return;
+      quizSelectedChoice = choiceIndex;
+      quizRound.answeredCurrent = true;
+      const isCorrect = choiceIndex === q.correctIndex;
+      const res = app.submitQuizAnswer(isCorrect);
+
+      if (isCorrect) {
+        quizRound.correctCount += 1;
+        if (res.rewarded && res.rewardBN) {
+          quizRound.totalRewardBN = BC.BigNum.add(quizRound.totalRewardBN, res.rewardBN);
+        }
+        playSound(sounds.correct);
+        onAfterCoinChange();
+      } else {
+        playSound(sounds.wrong);
+      }
+
+      quizRound.lastFeedback = {
+        isCorrect: isCorrect,
+        rewarded: res.rewarded,
+        capped: res.capped,
+        waitMinutes: res.waitMinutes,
+        mode: res.mode,
+        rewardFormatted: res.rewardFormatted,
+        fullEquation: q.fullEquation,
+        answer: q.answer
+      };
+      renderQuiz();
+    }
+
+    function handleQuizNext() {
+      if (!quizRound || !quizRound.answeredCurrent) return;
+      if (quizRound.index + 1 >= quizRound.questions.length) {
+        quizRound.finished = true;
+      } else {
+        quizRound.index += 1;
+        quizRound.answeredCurrent = false;
+        quizRound.lastFeedback = null;
+        quizSelectedChoice = -1;
+      }
+      renderQuiz();
+    }
+
+    function setRunnerLane(lane) {
+      if (!runnerState || runnerState.finished) return;
+      BC.minigames.runner.setLane(runnerState, lane);
+      renderRunnerControls();
+      drawRunnerCanvas();
+    }
+
+    function spawnRunnerParticles(lane, color) {
+      const vm = app.getViewModel(false);
+      const eff = vm && vm.settings ? vm.settings.effectLevel : 'standard';
+      if (eff === 'off') return;
+      const count = eff === 'low' ? 3 : 8;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        runnerParticles.push({
+          x: lane === 0 ? 0.28 : 0.72,
+          y: 0.78,
+          vx: Math.cos(angle) * 0.25,
+          vy: Math.sin(angle) * 0.25,
+          life: 0.35,
+          maxLife: 0.35,
+          color: color
+        });
+      }
+    }
+
+    function tick(dt) {
+      if (!open) return;
+      if (activeView === 'runner' && runnerState) {
+        if (!runnerState.finished) {
+          const evs = BC.minigames.runner.stepRun(runnerState, dt);
+          for (let i = 0; i < evs.length; i++) {
+            const ev = evs[i];
+            if (ev.type === 'gate') {
+              const st = BC.minigames.runner.getGateStyle(ev.gate);
+              spawnRunnerParticles(ev.lane, st.particle);
+            } else if (ev.type === 'finish' && ev.result) {
+              app.recordRunnerResult(ev.result);
+              playSound(ev.result.won ? sounds.clear : sounds.wrong);
+              renderRunner();
+              return;
+            }
+          }
+        }
+
+        for (let i = runnerParticles.length - 1; i >= 0; i--) {
+          const p = runnerParticles[i];
+          p.life -= dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          if (p.life <= 0) runnerParticles.splice(i, 1);
+        }
+
+        drawRunnerCanvas();
+        return;
+      }
+
+      if (activeView === 'jump' && jumpState) {
+        const evs = BC.minigames.jump.stepFrame(jumpState, dt);
+        for (let i = 0; i < evs.length; i++) {
+          const ev = evs[i];
+          if (ev.type === 'finish') {
+            app.recordJumpResult(jumpState.score);
+            playSound(sounds.wrong);
+            renderJump();
+            return;
+          } else if (ev.type === 'land') {
+            playSound(ev.result && ev.result.gained > 0 ? sounds.correct : 'toggle');
+            renderJump();
+          }
+        }
+        updateJumpChargeBar();
+        drawJumpCanvas();
+        return;
+      }
+
+      if (activeView === 'triple' && tripleState && tripleState.status === 'playing') {
+        BC.minigames.triple.tickGame(tripleState, dt);
+        updateTripleStatusLine();
+      }
+    }
+
+    function renderHub() {
+      const mg = app.getMinigamesState();
+      const quizStat = '已答对 ' + String(mg.quiz.totalCorrect) + ' 题 · 最长连对 ' + String(mg.quiz.bestStreak);
+      const clearedCount = mg.runner.clearedLevels.length;
+      const totalLevels = BC.config.minigames.runner.levels.length;
+      const runnerStat = '已过 ' + String(clearedCount) + '/' + String(totalLevels) + ' 关';
+      const jumpStat = '最高分 ' + String(mg.jump.bestScore || 0);
+      const tripleCleared = mg.triple.clearedLevels.length;
+      const tripleTotal = BC.config.minigames.triple.levels.length;
+      const tripleStat = '已过 ' + String(tripleCleared) + '/' + String(tripleTotal) + ' 关';
+
+      setText(el('mg-quiz-best'), quizStat);
+      setText(el('mg-runner-best'), runnerStat);
+      setText(el('mg-jump-best'), jumpStat);
+      setText(el('mg-triple-best'), tripleStat);
+    }
+
+    function renderQuiz() {
+      if (!quizRound) return;
+      const vm = app.getViewModel(false);
+      const mg = vm.minigames;
+      const qCfg = BC.config.minigames.quiz;
+
+      for (let i = 0; i < qCfg.grades.length; i++) {
+        const g = qCfg.grades[i];
+        const btn = el('quiz-grade-' + String(g));
+        if (btn) {
+          toggleClass(btn, 'is-active', quizRound.grade === g);
+          btn.setAttribute('aria-pressed', String(quizRound.grade === g));
+        }
+      }
+
+      setText(
+        el('quiz-stats-line'),
+        '累计答题 ' + String(mg.quiz.totalAnswered) + ' 题 · 答对 ' + String(mg.quiz.totalCorrect) + ' 题 · 最长连对 ' + String(mg.quiz.bestStreak)
+      );
+
+      const bannerEl = el('quiz-reward-banner');
+      if (vm.mode === 'sandbox') {
+        setText(bannerEl, '自由模式金币无限，答题只练习');
+      } else if (mg.quiz.capped) {
+        setText(bannerEl, '这一小时的奖励领完了，过 ' + String(mg.quiz.waitMinutes) + ' 分钟再来');
+      } else {
+        setText(
+          bannerEl,
+          '答对每题奖 ' + mg.quiz.rewardPerQuestionFormatted + ' 金币（本小时还可领 ' + String(mg.quiz.remainingInHour) + '/' + String(mg.quiz.maxInHour) + ' 题）'
+        );
+      }
+
+      const playBox = el('quiz-play-box');
+      const resultBox = el('quiz-result-box');
+
+      if (quizRound.finished) {
+        setHidden(playBox, true);
+        setHidden(resultBox, false);
+        const totalCoinsText = BC.BigNum.format(quizRound.totalRewardBN, { scientific: Boolean(vm.settings.scientificNotation) });
+        setText(
+          el('quiz-round-summary'),
+          '答对 ' + String(quizRound.correctCount) + '/' + String(quizRound.questions.length) + '，得了 ' + totalCoinsText + ' 金币'
+        );
+        return;
+      }
+
+      setHidden(playBox, false);
+      setHidden(resultBox, true);
+
+      const q = quizRound.questions[quizRound.index];
+      setText(el('quiz-progress'), '第 ' + String(quizRound.index + 1) + '/' + String(quizRound.questions.length) + ' 题');
+      setText(el('quiz-expression'), q.expression + ' = ?');
+
+      for (let i = 0; i < qCfg.choiceCount; i++) {
+        const btn = el('quiz-choice-' + String(i));
+        if (!btn) continue;
+        const val = q.choices[i];
+        setText(btn, String(val));
+        btn.disabled = quizRound.answeredCurrent;
+        toggleClass(btn, 'is-correct', quizRound.answeredCurrent && i === q.correctIndex);
+        toggleClass(btn, 'is-wrong', quizRound.answeredCurrent && i === quizSelectedChoice && i !== q.correctIndex);
+      }
+
+      const fbEl = el('quiz-feedback');
+      const nextBtn = el('quiz-next');
+      if (!quizRound.answeredCurrent || !quizRound.lastFeedback) {
+        setHidden(fbEl, true);
+        setHidden(nextBtn, true);
+      } else {
+        const fb = quizRound.lastFeedback;
+        setHidden(fbEl, false);
+        setHidden(nextBtn, false);
+        toggleClass(fbEl, 'is-ok', fb.isCorrect);
+        toggleClass(fbEl, 'is-error', !fb.isCorrect);
+        if (fb.isCorrect) {
+          if (fb.mode === 'sandbox') {
+            setText(fbEl, '✓ 答对了！' + fb.fullEquation + '（自由模式只练习）');
+          } else if (fb.capped) {
+            setText(fbEl, '✓ 答对了！这一小时的奖励领完了，过 ' + String(fb.waitMinutes) + ' 分钟再来');
+          } else {
+            setText(fbEl, '✓ 答对了！+' + fb.rewardFormatted + ' 金币');
+          }
+        } else {
+          setText(fbEl, '✗ 答错了，正确答案：' + fb.fullEquation);
+        }
+        setText(nextBtn, quizRound.index + 1 >= quizRound.questions.length ? '看本轮成绩' : '下一题');
+      }
+    }
+
+    function renderRunnerControls() {
+      if (!runnerState) return;
+      const leftBtn = el('runner-left');
+      const rightBtn = el('runner-right');
+      if (leftBtn) {
+        toggleClass(leftBtn, 'is-active', runnerState.lane === 0);
+        leftBtn.setAttribute('aria-pressed', String(runnerState.lane === 0));
+      }
+      if (rightBtn) {
+        toggleClass(rightBtn, 'is-active', runnerState.lane === 1);
+        rightBtn.setAttribute('aria-pressed', String(runnerState.lane === 1));
+      }
+    }
+
+    function renderRunner() {
+      const mg = app.getMinigamesState();
+      const levels = BC.config.minigames.runner.levels;
+
+      for (let i = 0; i < levels.length; i++) {
+        const lv = levels[i];
+        const btn = el('runner-level-' + String(lv.id));
+        if (!btn) continue;
+        const unlocked = BC.minigames.runner.isLevelUnlocked(lv.id, mg.runner.clearedLevels);
+        const cleared = mg.runner.clearedLevels.indexOf(lv.id) !== -1;
+        btn.disabled = !unlocked;
+        toggleClass(btn, 'is-active', runnerLevelId === lv.id);
+        setText(btn, lv.name + (cleared ? ' ✓' : (unlocked ? '' : ' 🔒')));
+      }
+
+      if (!runnerState) return;
+
+      const lv = runnerState.levelData;
+      setText(
+        el('runner-status-line'),
+        lv.name + ' · ' + String(lv.rowCount) + ' 排门（' + lv.speedLabel + '） · 终点 Boss：' + String(lv.bossValue)
+      );
+
+      const playBox = el('runner-play-box');
+      const resultBox = el('runner-result-box');
+
+      if (!runnerState.finished) {
+        setHidden(playBox, false);
+        setHidden(resultBox, true);
+        renderRunnerControls();
+        drawRunnerCanvas();
+        return;
+      }
+
+      setHidden(playBox, true);
+      setHidden(resultBox, false);
+
+      const res = runnerState.result;
+      setText(el('runner-result-title'), BC.minigames.runner.getResultMessage(res));
+      toggleClass(el('runner-result-title'), 'is-ok', res.won);
+      toggleClass(el('runner-result-title'), 'is-error', !res.won);
+      setText(
+        el('runner-result-numbers'),
+        '你的数：' + String(res.finalValue) + ' ｜ Boss 的数：' + String(res.bossValue) + ' ｜ 最好能到：' + String(res.optimalValue)
+      );
+      setText(
+        el('runner-result-correct'),
+        '数学检查：你选对了 ' + String(res.correctRows) + '/' + String(res.totalRows) + ' 排'
+      );
+
+      const listEl = el('runner-breakdown-list');
+      if (listEl) {
+        listEl.innerHTML = '';
+        for (let i = 0; i < res.breakdown.length; i++) {
+          const item = res.breakdown[i];
+          const chosenSide = item.chosenLane === 0 ? '左' : '右';
+          const bestSide = item.bestLane === 0 ? '左' : '右';
+          const mark = item.isBest ? '✓' : '✗';
+          const rowNode = h('div', { class: 'runner-check-row ' + (item.isBest ? 'is-ok' : 'is-miss') }, [
+            h('span', { class: 'runner-check-idx', text: '第 ' + String(item.rowIndex + 1) + ' 排' }),
+            h('span', { text: '你选：' + chosenSide + '（' + item.chosenGate.label + '）' }),
+            h('span', { text: '最好：' + bestSide + '（' + item.bestGate.label + '）' }),
+            h('strong', { text: mark })
+          ]);
+          listEl.appendChild(rowNode);
+        }
+      }
+    }
+
+    function drawRunnerCanvas() {
+      const canvas = el('runner-canvas');
+      if (!canvas || !runnerState) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const w = canvas.width || 320;
+      const hCanvas = canvas.height || 380;
+      ctx.clearRect(0, 0, w, hCanvas);
+
+      // 背景深蓝霓虹跑道
+      ctx.fillStyle = '#090f1d';
+      ctx.fillRect(0, 0, w, hCanvas);
+
+      // 左右两条道底色与中线
+      ctx.fillStyle = runnerState.lane === 0 ? 'rgba(56, 189, 248, 0.12)' : 'rgba(15, 23, 42, 0.45)';
+      ctx.fillRect(8, 8, w / 2 - 12, hCanvas - 16);
+      ctx.fillStyle = runnerState.lane === 1 ? 'rgba(56, 189, 248, 0.12)' : 'rgba(15, 23, 42, 0.45)';
+      ctx.fillRect(w / 2 + 4, 8, w / 2 - 12, hCanvas - 16);
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(w / 2, 8);
+      ctx.lineTo(w / 2, hCanvas - 8);
+      ctx.stroke();
+
+      const lv = runnerState.levelData;
+      const ballY = hCanvas * 0.78;
+      const rowPixelGap = hCanvas * 0.36;
+
+      // 绘制每一排门（+k 金色加分方块、×2/×3 青色弹性方块、−k/÷2 灰色普通方块）
+      function drawGateBox(x, y, boxW, boxH, gate) {
+        const st = BC.minigames.runner.getGateStyle(gate);
+        ctx.fillStyle = st.fill;
+        ctx.fillRect(x, y, boxW, boxH);
+        ctx.strokeStyle = st.stroke;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, boxW, boxH);
+
+        ctx.fillStyle = st.text;
+        ctx.font = 'bold 20px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(gate.label, x + boxW / 2, y + boxH / 2);
+      }
+
+      for (let i = 0; i < lv.rows.length; i++) {
+        const dist = (i + 1) - runnerState.progress;
+        const gy = ballY - dist * rowPixelGap;
+        if (gy < -50 || gy > hCanvas + 50) continue;
+        const boxW = w / 2 - 24;
+        const boxH = 44;
+        drawGateBox(16, gy - boxH / 2, boxW, boxH, lv.rows[i].left);
+        drawGateBox(w / 2 + 8, gy - boxH / 2, boxW, boxH, lv.rows[i].right);
+      }
+
+      // 绘制终点大 Boss（大黑色方块 + 头上数字）
+      const bossDist = (lv.rows.length + 1) - runnerState.progress;
+      const bossY = ballY - bossDist * rowPixelGap;
+      if (bossY > -80 && bossY < hCanvas + 80) {
+        const bw = w - 40;
+        const bh = 58;
+        ctx.fillStyle = '#050811';
+        ctx.fillRect(20, bossY - bh / 2, bw, bh);
+        ctx.strokeStyle = '#fb7185';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(20, bossY - bh / 2, bw, bh);
+        ctx.fillStyle = '#fecdd3';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('大 Boss：' + String(lv.bossValue), w / 2, bossY);
+      }
+
+      // 绘制过门粒子
+      for (let i = 0; i < runnerParticles.length; i++) {
+        const p = runnerParticles[i];
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x * w, p.y * hCanvas, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 绘制玩家小球（本游戏普通球外观）+ 头上数字
+      const ballX = runnerState.lane === 0 ? w * 0.25 : w * 0.75;
+      ctx.fillStyle = '#e0f2fe';
+      ctx.beginPath();
+      ctx.arc(ballX, ballY, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath();
+      ctx.arc(ballX, ballY, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(String(runnerState.currentValue), ballX, ballY - 22);
+    }
+
+    function updateJumpChargeBar() {
+      const fill = el('jump-charge-fill');
+      if (!fill || !jumpState) return;
+      const maxSec = BC.config.minigames.jump.chargeMaxSeconds;
+      const pct = maxSec > 0 ? Math.min(100, Math.round((jumpState.chargeTime / maxSec) * 100)) : 0;
+      fill.style.width = String(pct) + '%';
+    }
+
+    function drawJumpCanvas() {
+      const canvas = el('jump-canvas');
+      if (!canvas || !jumpState) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const w = canvas.width || 320;
+      const hCanvas = canvas.height || 220;
+      ctx.clearRect(0, 0, w, hCanvas);
+      ctx.fillStyle = '#090f1d';
+      ctx.fillRect(0, 0, w, hCanvas);
+
+      const groundY = hCanvas * 0.72;
+      const curPlat = jumpState.platforms[jumpState.currentIndex];
+      const cameraX = curPlat.x - 68;
+
+      const platStyles = {
+        normal: { fill: '#334155', stroke: '#94a3b8' },
+        gold: { fill: '#422f0a', stroke: '#fbbf24' },
+        bouncy: { fill: '#083344', stroke: '#22d3ee' },
+        portal: { fill: '#2e1065', stroke: '#a78bfa' }
+      };
+
+      const startIdx = Math.max(0, jumpState.currentIndex - 1);
+      const endIdx = Math.min(jumpState.platforms.length - 1, jumpState.currentIndex + 2);
+      for (let i = startIdx; i <= endIdx; i++) {
+        const p = jumpState.platforms[i];
+        const st = platStyles[p.type] || platStyles.normal;
+        const px = p.x - cameraX - p.width / 2;
+        const ph = 34;
+        ctx.fillStyle = st.fill;
+        ctx.fillRect(px, groundY, p.width, ph);
+        ctx.strokeStyle = st.stroke;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(px, groundY, p.width, ph);
+
+        // 中心 ±15% 靶区浅标记
+        const centerW = p.width * BC.config.minigames.jump.centerHitRatio * 2;
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.35)';
+        ctx.fillRect(p.x - cameraX - centerW / 2, groundY, centerW, 4);
+      }
+
+      // 玩家小球（侧面视角，蓄力时压扁，弹性台落上去小弹动画）
+      const maxSec = BC.config.minigames.jump.chargeMaxSeconds;
+      const chargeRatio = maxSec > 0 ? Math.min(1, jumpState.chargeTime / maxSec) : 0;
+      const bounceOffset = jumpState.bounceTimer > 0
+        ? Math.sin((jumpState.bounceTimer / BC.config.minigames.jump.bouncyAnimationSec) * Math.PI) * 14
+        : 0;
+      const r = 13;
+      const sx = jumpState.ballX - cameraX;
+      const scaleY = jumpState.phase === 'charging' ? (1 - chargeRatio * 0.35) : 1;
+      const scaleX = jumpState.phase === 'charging' ? (1 + chargeRatio * 0.25) : 1;
+      const sy = groundY - r * scaleY - jumpState.ballY - bounceOffset;
+
+      ctx.save();
+      if (typeof ctx.translate === 'function' && typeof ctx.scale === 'function') {
+        ctx.translate(sx, sy);
+        ctx.scale(scaleX, scaleY);
+        ctx.fillStyle = '#e0f2fe';
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0284c7';
+        ctx.beginPath();
+        ctx.arc(0, 0, 5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#e0f2fe';
+        ctx.beginPath();
+        ctx.arc(sx, sy, r * scaleY, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0284c7';
+        ctx.beginPath();
+        ctx.arc(sx, sy, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function renderJump() {
+      if (!jumpState) return;
+      const mg = app.getMinigamesState();
+      const best = Math.max(mg.jump.bestScore || 0, jumpState.score);
+      setText(
+        el('jump-score-line'),
+        '当前分数：' + String(jumpState.score) + ' ｜ 最好成绩：' + String(best) +
+          (jumpState.centerCombo > 1 ? ' ｜ 中心连击 ×' + String(jumpState.centerCombo) : '')
+      );
+      const playBox = el('jump-play-box');
+      const resultBox = el('jump-result-box');
+      if (!jumpState.finished) {
+        setHidden(playBox, false);
+        setHidden(resultBox, true);
+        updateJumpChargeBar();
+        drawJumpCanvas();
+      } else {
+        setHidden(playBox, true);
+        setHidden(resultBox, false);
+        setText(
+          el('jump-result-summary'),
+          '本局得分：' + String(jumpState.score) + ' ｜ 最好成绩：' + String(mg.jump.bestScore || 0)
+        );
+      }
+    }
+
+    function updateTripleStatusLine() {
+      if (!tripleState) return;
+      let rem = 0;
+      for (let i = 0; i < tripleState.tiles.length; i++) {
+        if (!tripleState.tiles[i].removed) rem += 1;
+      }
+      setText(
+        el('triple-status-line'),
+        tripleState.name + ' · 剩余 ' + String(rem) + ' 张 · 用时 ' + tripleState.elapsedSec.toFixed(1) + ' 秒'
+      );
+    }
+
+    function handleTripleStatusAfterMove(res) {
+      if (!res || !res.ok) return;
+      if (res.matchedIcon) {
+        playSound(sounds.correct);
+      } else {
+        playSound('toggle');
+      }
+      if (tripleState.status === 'won' || tripleState.status === 'lost') {
+        const won = tripleState.status === 'won';
+        app.recordTripleResult({
+          levelId: tripleState.levelId,
+          won: won,
+          elapsedSec: tripleState.elapsedSec
+        });
+        playSound(won ? sounds.clear : sounds.wrong);
+      }
+      renderTriple();
+    }
+
+    function renderTriple() {
+      const mg = app.getMinigamesState();
+      const levels = BC.config.minigames.triple.levels;
+      for (let i = 0; i < levels.length; i++) {
+        const lv = levels[i];
+        const btn = el('triple-level-' + String(lv.id));
+        if (!btn) continue;
+        const unlocked = BC.minigames.triple.isLevelUnlocked(lv.id, mg.triple.clearedLevels);
+        const cleared = mg.triple.clearedLevels.indexOf(lv.id) !== -1;
+        btn.disabled = !unlocked;
+        toggleClass(btn, 'is-active', tripleLevelId === lv.id);
+        setText(btn, lv.name + (cleared ? ' ✓' : (unlocked ? '' : ' 🔒')));
+      }
+
+      if (!tripleState) return;
+      updateTripleStatusLine();
+
+      const playBox = el('triple-play-box');
+      const resultBox = el('triple-result-box');
+
+      if (tripleState.status !== 'playing') {
+        setHidden(playBox, true);
+        setHidden(resultBox, false);
+        const won = tripleState.status === 'won';
+        setText(el('triple-result-title'), won ? '✓ 过关成功！全部方块已清空' : '✗ 槽位满了，再试一次吧');
+        toggleClass(el('triple-result-title'), 'is-ok', won);
+        toggleClass(el('triple-result-title'), 'is-error', !won);
+        const bestSec = mg.triple.bestTimeByLevel[String(tripleState.levelId)];
+        const bestText = typeof bestSec === 'number' ? (' ｜ 最短用时：' + bestSec.toFixed(1) + ' 秒') : '';
+        setText(
+          el('triple-result-summary'),
+          tripleState.name + ' · 本局用时：' + tripleState.elapsedSec.toFixed(1) + ' 秒' + bestText
+        );
+        return;
+      }
+
+      setHidden(playBox, false);
+      setHidden(resultBox, true);
+
+      // 渲染叠层牌区
+      const boardEl = el('triple-board');
+      if (boardEl) {
+        boardEl.innerHTML = '';
+        let maxX = 0;
+        let maxY = 0;
+        for (let i = 0; i < tripleState.tiles.length; i++) {
+          if (tripleState.tiles[i].x > maxX) maxX = tripleState.tiles[i].x;
+          if (tripleState.tiles[i].y > maxY) maxY = tripleState.tiles[i].y;
+        }
+        const unit = 22;
+        const tileSize = 40;
+        boardEl.style.width = String((maxX + 2) * unit + 12) + 'px';
+        boardEl.style.height = String((maxY + 2) * unit + 16) + 'px';
+
+        for (let i = 0; i < tripleState.tiles.length; i++) {
+          const t = tripleState.tiles[i];
+          if (t.removed) continue;
+          const covered = BC.minigames.triple.isTileCovered(tripleState.tiles, i);
+          const iconMeta = TRIPLE_ICONS[t.icon] || TRIPLE_ICONS.block_normal;
+          const tileBtn = h('button', {
+            type: 'button',
+            class: 'triple-tile' + (covered ? ' is-covered' : ''),
+            'data-testid': 'triple-tile-' + String(t.id),
+            'aria-label': iconMeta.label,
+            html: iconMeta.svg
+          });
+          tileBtn.disabled = covered;
+          tileBtn.style.left = String(t.x * unit + 6 - t.layer * 2) + 'px';
+          tileBtn.style.top = String(t.y * unit + 8 - t.layer * 3) + 'px';
+          tileBtn.style.width = String(tileSize) + 'px';
+          tileBtn.style.height = String(tileSize) + 'px';
+          tileBtn.style.zIndex = String(t.layer * 10 + 1);
+          const tid = t.id;
+          tileBtn.addEventListener('click', function () {
+            const res = BC.minigames.triple.pickTile(tripleState, tid);
+            handleTripleStatusAfterMove(res);
+          });
+          boardEl.appendChild(tileBtn);
+        }
+      }
+
+      // 渲染移出区（移出 3 张后可点回槽里）
+      const trayEl = el('triple-tray');
+      if (trayEl) {
+        trayEl.innerHTML = '';
+        if (tripleState.tray.length === 0) {
+          setHidden(trayEl, true);
+        } else {
+          setHidden(trayEl, false);
+          trayEl.appendChild(h('span', { class: 'triple-tray-label', text: '移出区（点回槽）' }));
+          for (let i = 0; i < tripleState.tray.length; i++) {
+            const item = tripleState.tray[i];
+            const iconMeta = TRIPLE_ICONS[item.icon] || TRIPLE_ICONS.block_normal;
+            const idx = i;
+            const trayBtn = h('button', {
+              type: 'button',
+              class: 'triple-tray-btn',
+              'data-testid': 'triple-tray-' + String(idx),
+              'aria-label': '移回' + iconMeta.label,
+              html: iconMeta.svg
+            });
+            trayBtn.addEventListener('click', function () {
+              const res = BC.minigames.triple.pickTrayTile(tripleState, idx);
+              handleTripleStatusAfterMove(res);
+            });
+            trayEl.appendChild(trayBtn);
+          }
+        }
+      }
+
+      // 渲染下方 7 格槽
+      const slotEl = el('triple-slot');
+      if (slotEl) {
+        slotEl.innerHTML = '';
+        const cap = BC.config.minigames.triple.slotCapacity;
+        for (let i = 0; i < cap; i++) {
+          const item = tripleState.slot[i];
+          const iconMeta = item ? (TRIPLE_ICONS[item.icon] || TRIPLE_ICONS.block_normal) : null;
+          const cell = h('div', {
+            class: 'triple-slot-cell' + (item ? ' is-filled' : ''),
+            html: iconMeta ? iconMeta.svg : ''
+          });
+          slotEl.appendChild(cell);
+        }
+      }
+
+      // 三个帮手按钮（用过变灰）
+      const undoBtn = el('triple-undo');
+      const pop3Btn = el('triple-pop3');
+      const shuffleBtn = el('triple-shuffle');
+      if (undoBtn) undoBtn.disabled = tripleState.helpersUsed.undo || tripleState.history.length === 0;
+      if (pop3Btn) pop3Btn.disabled = tripleState.helpersUsed.pop3 || tripleState.slot.length === 0;
+      if (shuffleBtn) shuffleBtn.disabled = tripleState.helpersUsed.shuffle;
+    }
+
+    function render() {
+      if (!open) return;
+      const titles = {
+        hub: '小游戏',
+        quiz: '答题领金币',
+        runner: '加倍跑道',
+        jump: '跳跳球',
+        triple: '方块三连'
+      };
+      setText(el('minigame-title'), titles[activeView] || '小游戏');
+      setHidden(el('minigame-view-hub'), activeView !== 'hub');
+      setHidden(el('minigame-view-quiz'), activeView !== 'quiz');
+      setHidden(el('minigame-view-runner'), activeView !== 'runner');
+      setHidden(el('minigame-view-jump'), activeView !== 'jump');
+      setHidden(el('minigame-view-triple'), activeView !== 'triple');
+      setHidden(el('minigame-top-back'), activeView === 'hub');
+
+      if (activeView === 'hub') {
+        renderHub();
+      } else if (activeView === 'quiz') {
+        renderQuiz();
+      } else if (activeView === 'runner') {
+        renderRunner();
+      } else if (activeView === 'jump') {
+        renderJump();
+      } else if (activeView === 'triple') {
+        renderTriple();
+      }
+    }
+
+    function bind(id, fn) {
+      const node = el(id);
+      if (node) node.addEventListener('click', fn);
+    }
+
+    function init() {
+      bind('btn-minigames', function () {
+        playSound('toggle');
+        openHub();
+      });
+      bind('minigame-close', function () {
+        playSound('toggle');
+        closeHub();
+      });
+      bind('minigame-top-back', function () {
+        playSound('toggle');
+        activeView = 'hub';
+        quizRound = null;
+        runnerState = null;
+        jumpState = null;
+        tripleState = null;
+        render();
+      });
+      bind('mg-quiz', function () {
+        playSound('toggle');
+        startQuizRound();
+      });
+      bind('mg-runner', function () {
+        playSound('toggle');
+        startRunnerLevel(runnerLevelId);
+      });
+      bind('mg-jump', function () {
+        playSound('toggle');
+        startJumpGame();
+      });
+      bind('mg-triple', function () {
+        playSound('toggle');
+        startTripleLevel(tripleLevelId);
+      });
+
+      const qCfg = BC.config.minigames.quiz;
+      for (let i = 0; i < qCfg.grades.length; i++) {
+        const g = qCfg.grades[i];
+        bind('quiz-grade-' + String(g), function () {
+          playSound('toggle');
+          app.setQuizGrade(g);
+          startQuizRound(g);
+        });
+      }
+      for (let i = 0; i < qCfg.choiceCount; i++) {
+        const idx = i;
+        bind('quiz-choice-' + String(idx), function () {
+          handleQuizChoice(idx);
+        });
+      }
+      bind('quiz-next', function () {
+        playSound('toggle');
+        handleQuizNext();
+      });
+      bind('quiz-again', function () {
+        playSound('toggle');
+        startQuizRound();
+      });
+      bind('quiz-back', function () {
+        playSound('toggle');
+        activeView = 'hub';
+        quizRound = null;
+        render();
+      });
+
+      const rLevels = BC.config.minigames.runner.levels;
+      for (let i = 0; i < rLevels.length; i++) {
+        const lvId = rLevels[i].id;
+        bind('runner-level-' + String(lvId), function () {
+          playSound('toggle');
+          startRunnerLevel(lvId);
+        });
+      }
+      bind('runner-left', function () {
+        setRunnerLane(0);
+      });
+      bind('runner-right', function () {
+        setRunnerLane(1);
+      });
+      bind('runner-again', function () {
+        playSound('toggle');
+        startRunnerLevel(runnerLevelId);
+      });
+      bind('runner-back', function () {
+        playSound('toggle');
+        activeView = 'hub';
+        runnerState = null;
+        render();
+      });
+
+      const runnerCanvas = el('runner-canvas');
+      if (runnerCanvas) {
+        runnerCanvas.addEventListener('pointerdown', function (ev) {
+          if (!runnerState || runnerState.finished) return;
+          const rect = typeof runnerCanvas.getBoundingClientRect === 'function' ? runnerCanvas.getBoundingClientRect() : null;
+          if (!rect || !rect.width) return;
+          const relX = (ev.clientX - rect.left) / rect.width;
+          setRunnerLane(relX < 0.5 ? 0 : 1);
+        });
+      }
+
+      // 跳跳球交互绑定（按住蓄力、松手跳）
+      function beginJumpHold() {
+        if (!jumpState || jumpState.finished) return;
+        if (BC.minigames.jump.startCharge(jumpState)) {
+          updateJumpChargeBar();
+          drawJumpCanvas();
+        }
+      }
+      function endJumpHold() {
+        if (!jumpState || jumpState.finished || jumpState.phase !== 'charging') return;
+        BC.minigames.jump.releaseCharge(jumpState);
+        drawJumpCanvas();
+      }
+      const jumpHoldBtn = el('jump-hold');
+      if (jumpHoldBtn) {
+        jumpHoldBtn.addEventListener('pointerdown', beginJumpHold);
+        jumpHoldBtn.addEventListener('pointerup', endJumpHold);
+        jumpHoldBtn.addEventListener('pointercancel', endJumpHold);
+        jumpHoldBtn.addEventListener('click', function () {
+          if (!jumpState || jumpState.finished) return;
+          if (jumpState.phase === 'idle') {
+            BC.minigames.jump.startCharge(jumpState);
+            jumpState.chargeTime = 0.45;
+            BC.minigames.jump.releaseCharge(jumpState);
+            drawJumpCanvas();
+          }
+        });
+      }
+      const jumpCanvas = el('jump-canvas');
+      if (jumpCanvas) {
+        jumpCanvas.addEventListener('pointerdown', beginJumpHold);
+        jumpCanvas.addEventListener('pointerup', endJumpHold);
+        jumpCanvas.addEventListener('pointercancel', endJumpHold);
+      }
+      bind('jump-again', function () {
+        playSound('toggle');
+        startJumpGame();
+      });
+      bind('jump-back', function () {
+        playSound('toggle');
+        activeView = 'hub';
+        jumpState = null;
+        render();
+      });
+
+      // 方块三连交互绑定
+      const tLevels = BC.config.minigames.triple.levels;
+      for (let i = 0; i < tLevels.length; i++) {
+        const lvId = tLevels[i].id;
+        bind('triple-level-' + String(lvId), function () {
+          playSound('toggle');
+          startTripleLevel(lvId);
+        });
+      }
+      bind('triple-undo', function () {
+        if (!tripleState) return;
+        const res = BC.minigames.triple.useUndo(tripleState);
+        playSound(res.ok ? 'undo' : 'denied');
+        renderTriple();
+      });
+      bind('triple-pop3', function () {
+        if (!tripleState) return;
+        const res = BC.minigames.triple.usePop3(tripleState);
+        playSound(res.ok ? 'toggle' : 'denied');
+        renderTriple();
+      });
+      bind('triple-shuffle', function () {
+        if (!tripleState) return;
+        const res = BC.minigames.triple.useShuffle(tripleState);
+        playSound(res.ok ? 'toggle' : 'denied');
+        renderTriple();
+      });
+      bind('triple-again', function () {
+        playSound('toggle');
+        startTripleLevel(tripleLevelId);
+      });
+      bind('triple-back', function () {
+        playSound('toggle');
+        activeView = 'hub';
+        tripleState = null;
+        render();
+      });
+    }
+
+    return {
+      init: init,
+      isOpen: isOpen,
+      openHub: openHub,
+      closeHub: closeHub,
+      tick: tick,
+      render: render,
+      getActiveView: function () { return activeView; },
+      getQuizRound: function () { return quizRound; },
+      getRunnerState: function () { return runnerState; },
+      getJumpState: function () { return jumpState; },
+      getTripleState: function () { return tripleState; },
+      startQuizRound: startQuizRound,
+      startRunnerLevel: startRunnerLevel,
+      startJumpGame: startJumpGame,
+      startTripleLevel: startTripleLevel
+    };
+  }
+
+  BC.minigames.createHubUI = createHubUI;
+})(globalThis);
+
+  </script>
   <script data-app-module="ui.js">
 (function (root) {
   'use strict';
@@ -16984,7 +20775,7 @@
 
   const MODAL_IDS = [
     'confirm-modal', 'settings-modal', 'help-modal', 'layouts-modal',
-    'layout-missing-modal', 'save-modal', 'offline-summary', 'mode-modal', 'ball-upgrade-modal'
+    'layout-missing-modal', 'save-modal', 'offline-summary', 'mode-modal', 'ball-upgrade-modal', 'minigame-modal'
   ];
 
   function speedToTestId(scale) {
@@ -17205,6 +20996,23 @@
       playResult: playResult,
       playSound: audio.playUi
     });
+
+    const minigameHub = BC.minigames && typeof BC.minigames.createHubUI === 'function'
+      ? BC.minigames.createHubUI({
+          app: app,
+          audio: audio,
+          toast: showToastNow,
+          onAfterCoinChange: function () {
+            flashPulse(el('stat-coins'));
+            sync(app.getViewModel());
+            onAfterAction();
+          },
+          onClose: function () {
+            if (renderer) renderer.resetVisualState();
+            sync(app.getViewModel());
+          }
+        })
+      : null;
 
     function applyMobileDrawerState() {
       const panels = {
@@ -18715,6 +22523,7 @@
       bindKeyboard();
       savePanels.init();
       science.init();
+      if (minigameHub) minigameHub.init();
       onViewportChanged();
 
       if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
@@ -18737,6 +22546,9 @@
       getOverlay: getOverlay,
       getCellRect: getCellRect,
       science: science,
+      isMinigameOpen: function () { return Boolean(minigameHub && minigameHub.isOpen()); },
+      tickMinigame: function (dt) { if (minigameHub) minigameHub.tick(dt); },
+      minigames: minigameHub,
       showFatalError: showFatalError
     };
   }
@@ -18993,6 +22805,9 @@
       getWorldSummary: function () {
         return app.getWorldSummary();
       },
+      getMinigamesState: function () {
+        return app.getMinigamesState();
+      },
       cellRect: function (gx, gy) {
         return ui.getCellRect(gx, gy);
       },
@@ -19085,12 +22900,17 @@
           uiSyncAcc = UI_SYNC_INTERVAL_SEC;
         }
         const world = app.getWorld();
+        const minigameOpen = Boolean(ui.isMinigameOpen && ui.isMinigameOpen());
 
-        renderer.ingestEvents(events, world, vm.settings);
-        audio.ingestEvents(events, world, vm);
-        ui.ingestEvents(events, vm);
-        if (ui.science.frame) ui.science.frame();
-        renderer.render(world, vm, ui.getOverlay(), dt);
+        if (!minigameOpen) {
+          renderer.ingestEvents(events, world, vm.settings);
+          audio.ingestEvents(events, world, vm);
+          ui.ingestEvents(events, vm);
+          if (ui.science.frame) ui.science.frame();
+          renderer.render(world, vm, ui.getOverlay(), dt);
+        } else if (ui.tickMinigame) {
+          ui.tickMinigame(dt);
+        }
 
         uiSyncAcc += dt;
         if (uiSyncAcc >= UI_SYNC_INTERVAL_SEC || events.length > 0) {
