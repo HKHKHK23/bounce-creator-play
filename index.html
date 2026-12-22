@@ -213,7 +213,28 @@
       flex: 0 0 auto;
       padding: 0;
       font-size: 19px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
+
+    /* 线条图标：与「小游戏」图标同为 24 视框、18px、线宽 2，颜色跟随文字 */
+    .ui-line-svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: middle;
+    }
+    #sound-icon { display: inline-flex; align-items: center; justify-content: center; }
+    #sound-icon[data-state="on"] .sound-off-svg,
+    #sound-icon[data-state="off"] .sound-on-svg { display: none; }
+    .lv-lock { display: none; margin-left: 4px; }
+    .mg-row-btns button.is-locked .lv-lock { display: inline-block; }
 
     .brand-group {
       display: flex;
@@ -1142,45 +1163,179 @@
 
     /* 手机竖屏断点：< 600px */
     @media (max-width: 599px) {
+      body,
+      button,
+      .level-hint-row,
+      .tool-hint,
+      .tutorial-copy,
+      .tutorial-btns button,
+      #designer-action-bar button,
+      #designer-action-bar .btn-launch-main,
+      #mobile-drawer-header,
+      #mobile-tool-bar,
+      .item-name,
+      .item-badge,
+      .item-sub,
+      .item-reason,
+      .item-actions button,
+      .ball-extra-actions button,
+      .ball-upgrade-head,
+      .ball-upgrade-cost,
+      .ball-upgrade-desc,
+      .mode-choice-head,
+      .mode-choice-desc,
+      .mode-current-tag,
+      .control-badge,
+      .inspector-title,
+      .inspector-desc,
+      .inspector-meta,
+      .inspector-extra,
+      .inspector-subtitle,
+      .inspector-warn,
+      .inspector-goto,
+      .adjust-label,
+      .random-table,
+      .random-total,
+      .upgrade-group-title,
+      .upgrade-name,
+      .upgrade-lvl,
+      .upgrade-desc,
+      .btn-upgrade,
+      .modal-body,
+      .modal-body h3,
+      .setting-label,
+      .sound-preview-event,
+      .slot-name,
+      .slot-meta,
+      .slot-actions button,
+      .hint-line,
+      .import-preview,
+      .missing-list,
+      .science-heading h2,
+      .science-result h3,
+      .science-result p,
+      .science-table,
+      #storage-warning,
+      #fatal-error-banner,
+      .mg-hub-card-head,
+      .mg-hub-card-desc,
+      .mg-hub-card-best,
+      .quiz-banner,
+      .quiz-stats,
+      .quiz-progress,
+      .runner-result-correct,
+      .runner-check-row,
+      .runner-check-idx,
+      .triple-tray-label,
+      .mg-first-tip {
+        font-size: 16px;
+      }
+
       #top-bar {
         padding: 5px 6px;
-        gap: 4px;
+        gap: 5px 6px;
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        align-items: center;
       }
 
       .brand-group {
-        display: none;
+        display: flex;
+        grid-column: 1;
+        grid-row: 1;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        overflow: hidden;
       }
 
-      .stats-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 4px;
+      .brand-title {
+        font-size: 16px;
       }
 
+      .mode-pill {
+        font-size: 16px;
+        padding: 3px 8px;
+      }
+
+      .top-bar-actions {
+        grid-column: 2;
+        grid-row: 1;
+        gap: 6px;
+      }
+
+      #btn-minigames {
+        width: auto;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 6px 10px;
+        gap: 5px;
+        font-size: 16px;
+      }
+
+      #btn-minigames .mg-btn-label {
+        display: inline;
+        font-size: 16px;
+      }
+
+      .stats-grid,
       #app-root[data-mode="designer"] .stats-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-column: 1 / -1;
+        grid-row: 2;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 6px;
       }
 
       .stat-box {
-        padding: 3px 4px;
+        padding: 3px 8px;
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px;
       }
 
-      .stat-label {
-        font-size: 11px;
-      }
-
+      .stat-label,
       .stat-value {
-        font-size: 11px;
+        font-size: 16px;
+        line-height: 1.25;
       }
 
       .level-stat {
         grid-column: span 2;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+      }
+
+      #app-root[data-mode="designer"] #stat-box-speed {
+        grid-column: span 2;
+        order: 5;
       }
 
       .level-hint-row {
-        padding: 2px 8px;
-        font-size: 11px;
+        padding: 3px 8px;
+        flex-wrap: wrap;
+        gap: 2px 8px;
+      }
+
+      #tutorial-banner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 10px;
+        gap: 6px;
+      }
+
+      .tutorial-btns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      #toast-banner {
+        top: auto;
+        bottom: max(70px, calc(66px + var(--safe-bottom)));
+        font-size: 16px;
       }
 
       #workspace {
@@ -1242,7 +1397,6 @@
         justify-content: space-between;
         flex: 0 0 44px;
         padding-inline: 8px;
-        font-size: 13px;
         font-weight: 700;
         color: #7dd3fc;
       }
@@ -1274,39 +1428,15 @@
       }
 
       #minigame-modal .modal-card {
-        max-height: min(88vh, 100%);
-        max-height: min(88dvh, 100%);
+        max-height: min(90vh, 100%);
+        max-height: min(90dvh, 100%);
         border-radius: 16px 16px 12px 12px;
-      }
-
-      .top-bar-actions {
-        gap: 4px;
-      }
-
-      #btn-minigames {
-        padding: 0;
-        width: 44px;
-        min-width: 44px;
-        min-height: 44px;
-        gap: 0;
-      }
-
-      #btn-minigames .mg-btn-label {
-        display: none;
-      }
-
-      .stat-box {
-        padding: 3px 4px;
-      }
-
-      .stat-value {
-        font-size: 11px;
       }
 
       #layouts-modal .modal-card,
       #save-modal .modal-card {
-        max-height: min(42vh, 100%);
-        max-height: min(42dvh, 100%);
+        max-height: min(48vh, 100%);
+        max-height: min(48dvh, 100%);
       }
 
       #ball-upgrade-modal .modal-card {
@@ -1318,7 +1448,7 @@
         min-height: 44px;
         min-width: 44px;
         padding: 4px 2px;
-        font-size: 12px;
+        font-size: 16px;
       }
     }
 
@@ -1640,8 +1770,32 @@
         grid-row: 3;
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        align-items: center;
         padding: 4px 6px;
         gap: 4px;
+      }
+      .brand-group {
+        display: flex;
+        grid-column: 1;
+        grid-row: 1;
+        align-items: center;
+        gap: 6px;
+      }
+      .brand-title { display: none; }
+      .top-bar-actions {
+        grid-column: 2;
+        grid-row: 1;
+        gap: 4px;
+      }
+      .stats-grid {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+      }
+      #app-root[data-mode="designer"] .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .level-hint-row {
         grid-column: 2;
@@ -1677,9 +1831,6 @@
         border-top: 1px solid var(--border-subtle);
       }
 
-      .brand-group { display: none; }
-      .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-      #app-root[data-mode="designer"] .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .stat-box { padding: 3px 4px; }
       .stat-label { font-size: 11px; }
       .stat-value { font-size: 11px; }
@@ -1763,20 +1914,22 @@
         --modal-field-width: 0px;
       }
 
-      .top-bar-actions {
-        gap: 4px;
+      #toast-banner {
+        top: auto;
+        bottom: max(58px, calc(54px + var(--safe-bottom)));
       }
 
       #btn-minigames {
-        padding: 0;
-        width: 44px;
+        width: auto;
         min-width: 44px;
         min-height: 44px;
-        gap: 0;
+        padding: 6px 10px;
+        gap: 4px;
+        font-size: 13px;
       }
 
       #btn-minigames .mg-btn-label {
-        display: none;
+        display: inline;
       }
     }
 
@@ -2113,8 +2266,8 @@
 
     .triple-tile {
       position: absolute;
-      min-width: 36px;
-      min-height: 36px;
+      min-width: 44px;
+      min-height: 44px;
       padding: 2px;
       border-radius: 8px;
       background: #162442;
@@ -2125,6 +2278,12 @@
       justify-content: center;
     }
 
+    .triple-tile:active:not(:disabled) {
+      transform: scale(0.92);
+      border-color: #fde047;
+      background: #1e3a5f;
+    }
+
     .triple-tile.is-covered {
       filter: brightness(0.42);
       opacity: 0.72;
@@ -2133,12 +2292,92 @@
     }
 
     .triple-tile .item-svg {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
+    }
+
+    /* 1.4.1 小游戏反馈：首次一句提示、答对金币飞向顶栏、胜利庆祝、蓄力按下态 */
+    .mg-first-tip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(14, 116, 144, 0.24);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .mg-first-tip button {
+      flex: 0 0 auto;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 6px 12px;
+    }
+
+    #jump-hold.is-charging {
+      transform: scale(0.97);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.65);
+      background: linear-gradient(135deg, #0284c7, #f59e0b);
+    }
+
+    @keyframes mgWinPop {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      50% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .mg-celebrate-win {
+      border: 1px solid #34d399;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.28);
+      animation: mgWinPop 0.55s ease;
+    }
+
+    @keyframes coinFlyUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      70% { opacity: 1; transform: translate(-50%, -140px) scale(1.12); }
+      100% { opacity: 0; transform: translate(-50%, -220px) scale(0.9); }
+    }
+
+    #quiz-coin-fly {
+      position: fixed;
+      left: 50%;
+      top: 46%;
+      z-index: 95;
+      pointer-events: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(146, 64, 14, 0.96), rgba(217, 119, 6, 0.96));
+      border: 1px solid #fde047;
+      color: #fef9c3;
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(251, 191, 36, 0.45);
+      transform: translateX(-50%);
+    }
+
+    #quiz-coin-fly.is-flying {
+      animation: coinFlyUp 0.85s ease-out forwards;
+    }
+
+    #app-root[data-effect-level="off"] .mg-celebrate-win,
+    #app-root[data-effect-level="off"] #quiz-coin-fly.is-flying {
+      animation: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mg-celebrate-win,
+      #quiz-coin-fly.is-flying {
+        animation: none;
+      }
     }
 
     .triple-tray {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
       min-height: 48px;
@@ -2191,16 +2430,45 @@
       height: 26px;
     }
 
+    /* 手机竖屏终极字号兜底（置于样式表末尾，覆盖全部后置组件与小游戏规则，确保正文与控件 >= 16px） */
     @media (max-width: 599px) {
+      .item-reason,
+      .inspector-extra,
+      .inspector-subtitle,
+      .random-table,
+      .random-total,
+      .adjust-label,
+      .inspector-warn,
+      .inspector-goto,
+      .slot-name,
+      .slot-meta,
+      .slot-actions button,
+      .hint-line,
+      .import-preview,
+      .missing-list,
       .mg-hub-card-head,
       .mg-hub-card-desc,
+      .mg-hub-card-best,
+      .mg-row-btns button,
+      .mg-first-tip,
       .quiz-banner,
       .quiz-stats,
-      .runner-check-row {
+      .quiz-progress,
+      .runner-result-correct,
+      .runner-check-row,
+      .runner-check-idx,
+      .triple-tray-label,
+      #debug-panel {
         font-size: 16px;
       }
       .mg-hub-grid {
         grid-template-columns: 1fr;
+      }
+      .mg-row-btns button {
+        padding: 6px 6px;
+      }
+      .runner-check-row {
+        grid-template-columns: auto 1fr 1fr 22px;
       }
     }
 
@@ -2267,7 +2535,7 @@
       </div>
       <div class="top-bar-actions">
         <button type="button" id="btn-minigames" data-testid="btn-minigames" aria-label="小游戏"><svg viewBox="0 0 24 24" class="mg-btn-svg" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#13314c" stroke="#38bdf8" stroke-width="2"></rect><circle cx="9" cy="12" r="3" fill="#fde047"></circle><rect x="13.5" y="9" width="5" height="6" rx="1.5" fill="#4ade80"></rect></svg><span class="mg-btn-label">小游戏</span></button>
-        <button type="button" id="ctrl-sound" data-testid="ctrl-sound" aria-label="静音" aria-pressed="true"><span id="sound-icon" aria-hidden="true">🔊</span></button>
+        <button type="button" id="ctrl-sound" data-testid="ctrl-sound" aria-label="静音" aria-pressed="true"><span id="sound-icon" data-state="on" aria-hidden="true"><svg class="ui-line-svg sound-on-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19.5 5.5a9 9 0 0 1 0 13"></path></svg><svg class="ui-line-svg sound-off-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M16 9l6 6"></path><path d="M22 9l-6 6"></path></svg></span></button>
       </div>
 
       <!-- 窄屏调试面板在顶栏内占位 -->
@@ -2801,6 +3069,12 @@
         <button type="button" id="minigame-close" data-testid="minigame-close" class="btn-ghost">关闭</button>
       </div>
 
+      <!-- 第一次进小游戏时的一句话玩法提示 -->
+      <div id="mg-first-tip" class="mg-first-tip is-hidden">
+        <span id="mg-first-tip-text"></span>
+        <button type="button" id="mg-tip-ok" data-testid="mg-tip-ok" class="btn-primary">知道了</button>
+      </div>
+
       <!-- 大厅 4 张大卡片 -->
       <div id="minigame-view-hub" class="mg-hub-grid">
         <button type="button" id="mg-quiz" data-testid="mg-quiz" class="mg-hub-card">
@@ -2862,9 +3136,9 @@
       <!-- 加倍跑道视图 -->
       <div id="minigame-view-runner" class="mg-section is-hidden">
         <div class="mg-row-btns">
-          <button type="button" id="runner-level-1" data-testid="runner-level-1">第 1 关</button>
-          <button type="button" id="runner-level-2" data-testid="runner-level-2" disabled>第 2 关 🔒</button>
-          <button type="button" id="runner-level-3" data-testid="runner-level-3" disabled>第 3 关 🔒</button>
+          <button type="button" id="runner-level-1" data-testid="runner-level-1" aria-label="第 1 关"><span id="runner-level-1-name">第 1 关</span><svg class="ui-line-svg lv-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></button>
+          <button type="button" id="runner-level-2" data-testid="runner-level-2" class="is-locked" aria-label="第 2 关 未解锁" disabled><span id="runner-level-2-name">第 2 关</span><svg class="ui-line-svg lv-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></button>
+          <button type="button" id="runner-level-3" data-testid="runner-level-3" class="is-locked" aria-label="第 3 关 未解锁" disabled><span id="runner-level-3-name">第 3 关</span><svg class="ui-line-svg lv-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></button>
         </div>
         <div id="runner-status-line" class="quiz-stats">第 1 关 · 6 排门（慢）</div>
 
@@ -2884,6 +3158,7 @@
           <div id="runner-result-correct" class="runner-result-correct"></div>
           <div id="runner-breakdown-list" class="runner-check-list"></div>
           <div class="mg-row-btns">
+            <button type="button" id="runner-next-level" data-testid="runner-next-level" class="btn-primary is-hidden">下一关</button>
             <button type="button" id="runner-again" data-testid="runner-again" class="btn-primary">再来一次</button>
             <button type="button" id="runner-back" data-testid="runner-back">返回小游戏</button>
           </div>
@@ -2914,9 +3189,9 @@
       <!-- 方块三连视图 -->
       <div id="minigame-view-triple" class="mg-section is-hidden">
         <div class="mg-row-btns">
-          <button type="button" id="triple-level-1" data-testid="triple-level-1">第 1 关</button>
-          <button type="button" id="triple-level-2" data-testid="triple-level-2" disabled>第 2 关 🔒</button>
-          <button type="button" id="triple-level-3" data-testid="triple-level-3" disabled>第 3 关 🔒</button>
+          <button type="button" id="triple-level-1" data-testid="triple-level-1" aria-label="第 1 关"><span id="triple-level-1-name">第 1 关</span><svg class="ui-line-svg lv-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></button>
+          <button type="button" id="triple-level-2" data-testid="triple-level-2" class="is-locked" aria-label="第 2 关 未解锁" disabled><span id="triple-level-2-name">第 2 关</span><svg class="ui-line-svg lv-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></button>
+          <button type="button" id="triple-level-3" data-testid="triple-level-3" class="is-locked" aria-label="第 3 关 未解锁" disabled><span id="triple-level-3-name">第 3 关</span><svg class="ui-line-svg lv-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></button>
         </div>
         <div id="triple-status-line" class="quiz-stats">第 1 关 · 剩余 18 张 · 用时 0.0 秒</div>
 
@@ -2937,6 +3212,7 @@
           <div id="triple-result-title" class="runner-result-title"></div>
           <div id="triple-result-summary" class="quiz-summary-card"></div>
           <div class="mg-row-btns">
+            <button type="button" id="triple-next-level" data-testid="triple-next-level" class="btn-primary is-hidden">下一关</button>
             <button type="button" id="triple-again" data-testid="triple-again" class="btn-primary">再来一次</button>
             <button type="button" id="triple-back" data-testid="triple-back">返回小游戏</button>
           </div>
@@ -2944,6 +3220,9 @@
       </div>
     </div>
   </div>
+
+  <!-- 答对金币飞向顶栏浮动提示 -->
+  <div id="quiz-coin-fly" class="is-hidden" aria-hidden="true"></div>
 
     <script data-module="config.js">
 (function (root) {
@@ -2963,7 +3242,7 @@
   const chainGain = [0.76, 0.49, 0.34];
 
   const config = {
-    version: '1.4.0',
+    version: '1.4.1',
     saveVersion: 4,
 
     grid: {
@@ -18947,10 +19226,17 @@
           const strengthIds = ['selected-adjust-strength-1', 'selected-adjust-strength-2', 'selected-adjust-strength-3'];
           const strengthValues = vm.fieldInfo.magnetStrengths;
           for (let i = 0; i < strengthIds.length; i++) {
-            toggleClass(el(strengthIds[i]), 'is-active', sb.magnetStrength === strengthValues[i]);
+            const btn = el(strengthIds[i]);
+            const active = sb.magnetStrength === strengthValues[i];
+            toggleClass(btn, 'is-active', active);
+            if (btn) btn.setAttribute('aria-pressed', String(active));
           }
-          toggleClass(el('selected-adjust-mode-attract'), 'is-active', sb.magnetMode === 'attract');
-          toggleClass(el('selected-adjust-mode-repel'), 'is-active', sb.magnetMode === 'repel');
+          const attractBtn = el('selected-adjust-mode-attract');
+          const repelBtn = el('selected-adjust-mode-repel');
+          toggleClass(attractBtn, 'is-active', sb.magnetMode === 'attract');
+          toggleClass(repelBtn, 'is-active', sb.magnetMode === 'repel');
+          if (attractBtn) attractBtn.setAttribute('aria-pressed', String(sb.magnetMode === 'attract'));
+          if (repelBtn) repelBtn.setAttribute('aria-pressed', String(sb.magnetMode === 'repel'));
         }
         if (selRecallBtn) {
           setText(selRecallBtn, isDesigner ? '删除' : '收回');
@@ -19074,7 +19360,7 @@
       syncInspector(vm);
       const first = upgradeRows[relatedIds[0]];
       if (first && typeof first.row.scrollIntoView === 'function') {
-        first.row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        first.row.scrollIntoView({ block: 'nearest', behavior: 'auto' });
       }
     }
 
@@ -19565,6 +19851,17 @@
     const h = kit.h;
 
     const sounds = BC.config.minigames.sounds;
+
+    // 选关按钮：只改名字文字、锁图标显隐与读屏文字，不重建按钮内容
+    function syncLevelButton(btn, baseId, name, cleared, unlocked) {
+      const nameEl = el(baseId + '-name');
+      const label = name + (cleared ? ' ✓' : '');
+      if (nameEl) setText(nameEl, label);
+      else setText(btn, label);
+      toggleClass(btn, 'is-locked', !unlocked);
+      const aria = name + (cleared ? ' 已过关' : (unlocked ? '' : ' 未解锁'));
+      if (btn.getAttribute('aria-label') !== aria) btn.setAttribute('aria-label', aria);
+    }
     let open = false;
     let activeView = 'hub'; // 'hub' | 'quiz' | 'runner' | 'jump' | 'triple'
     let seedCounter = 1001;
@@ -19584,6 +19881,17 @@
     // 方块三连状态
     let tripleLevelId = 1;
     let tripleState = null;
+
+    // 第一次进各小游戏的一句话玩法提示（点「知道了」或开始操作后自动收起）
+    const FIRST_TIPS = {
+      quiz: '算对答案就能领金币，答错不扣钱！',
+      runner: '点左右切道选变大的门，终点比大 Boss 大就赢！',
+      jump: '按住下面按钮蓄力，松手跳到下一块台子上！',
+      triple: '点亮着的方块进下方槽，凑齐 3 个一样的就消掉！'
+    };
+    const seenTips = { quiz: false, runner: false, jump: false, triple: false };
+    let coinFlyTimer = null;
+    let jumpPrevBest = 0;
 
     // 本游戏 4 种方块 + 4 种球的 8 种三连图标（复用现有配色与图形）
     const TRIPLE_SVG_HEAD = '<svg viewBox="0 0 24 24" class="item-svg" aria-hidden="true">';
@@ -19632,6 +19940,57 @@
     function playSound(id) {
       if (audio && typeof audio.playUi === 'function') {
         audio.playUi(id);
+      }
+    }
+
+    function renderFirstTip() {
+      const box = el('mg-first-tip');
+      if (!box) return;
+      const tipText = FIRST_TIPS[activeView];
+      if (!tipText || seenTips[activeView]) {
+        setHidden(box, true);
+        return;
+      }
+      setText(el('mg-first-tip-text'), tipText);
+      setHidden(box, false);
+    }
+
+    function dismissFirstTip(viewKey) {
+      const key = viewKey || activeView;
+      if (key && FIRST_TIPS[key] && !seenTips[key]) {
+        seenTips[key] = true;
+        renderFirstTip();
+      }
+    }
+
+    function triggerQuizCoinFly(rewardFormatted) {
+      const fly = el('quiz-coin-fly');
+      const statCoins = el('stat-coins');
+      const vm = app.getViewModel(false);
+      const eff = vm && vm.settings ? vm.settings.effectLevel : 'standard';
+      if (statCoins && statCoins.classList && eff !== 'off') {
+        statCoins.classList.remove('pulse-ok');
+        void statCoins.offsetWidth;
+        statCoins.classList.add('pulse-ok');
+      }
+      if (!fly) return;
+      setText(fly, '+' + String(rewardFormatted) + ' 金币');
+      setHidden(fly, false);
+      if (fly.classList) {
+        fly.classList.remove('is-flying');
+        if (eff !== 'off') {
+          void fly.offsetWidth;
+          fly.classList.add('is-flying');
+        }
+      }
+      if (coinFlyTimer && typeof clearTimeout === 'function') {
+        clearTimeout(coinFlyTimer);
+      }
+      if (typeof setTimeout === 'function') {
+        coinFlyTimer = setTimeout(function () {
+          setHidden(fly, true);
+          if (fly.classList) fly.classList.remove('is-flying');
+        }, 880);
       }
     }
 
@@ -19686,6 +20045,8 @@
     }
 
     function startJumpGame(customSeed) {
+      const mg = app.getMinigamesState();
+      jumpPrevBest = (mg && mg.jump && mg.jump.bestScore) || 0;
       jumpState = BC.minigames.jump.createGame(customSeed != null ? customSeed : nextSeed());
       activeView = 'jump';
       render();
@@ -19705,6 +20066,7 @@
       if (!quizRound || quizRound.finished || quizRound.answeredCurrent) return;
       const q = quizRound.questions[quizRound.index];
       if (!q) return;
+      dismissFirstTip('quiz');
       quizSelectedChoice = choiceIndex;
       quizRound.answeredCurrent = true;
       const isCorrect = choiceIndex === q.correctIndex;
@@ -19714,6 +20076,7 @@
         quizRound.correctCount += 1;
         if (res.rewarded && res.rewardBN) {
           quizRound.totalRewardBN = BC.BigNum.add(quizRound.totalRewardBN, res.rewardBN);
+          triggerQuizCoinFly(res.rewardFormatted);
         }
         playSound(sounds.correct);
         onAfterCoinChange();
@@ -19749,6 +20112,7 @@
 
     function setRunnerLane(lane) {
       if (!runnerState || runnerState.finished) return;
+      dismissFirstTip('runner');
       BC.minigames.runner.setLane(runnerState, lane);
       renderRunnerControls();
       drawRunnerCanvas();
@@ -19809,8 +20173,9 @@
         for (let i = 0; i < evs.length; i++) {
           const ev = evs[i];
           if (ev.type === 'finish') {
+            const isNewRecord = jumpState.score > jumpPrevBest && jumpState.score > 0;
             app.recordJumpResult(jumpState.score);
-            playSound(sounds.wrong);
+            playSound(isNewRecord ? sounds.clear : sounds.wrong);
             renderJump();
             return;
           } else if (ev.type === 'land') {
@@ -19885,10 +20250,14 @@
         setHidden(playBox, true);
         setHidden(resultBox, false);
         const totalCoinsText = BC.BigNum.format(quizRound.totalRewardBN, { scientific: Boolean(vm.settings.scientificNotation) });
+        const summaryEl = el('quiz-round-summary');
+        const goodRound = quizRound.correctCount >= Math.ceil(quizRound.questions.length * 0.6);
         setText(
-          el('quiz-round-summary'),
-          '答对 ' + String(quizRound.correctCount) + '/' + String(quizRound.questions.length) + '，得了 ' + totalCoinsText + ' 金币'
+          summaryEl,
+          (goodRound ? '★ ' : '') + '答对 ' + String(quizRound.correctCount) + '/' + String(quizRound.questions.length) + '，得了 ' + totalCoinsText + ' 金币'
         );
+        toggleClass(summaryEl, 'mg-celebrate-win', goodRound);
+        if (goodRound) playSound(sounds.clear);
         return;
       }
 
@@ -19961,7 +20330,7 @@
         const cleared = mg.runner.clearedLevels.indexOf(lv.id) !== -1;
         btn.disabled = !unlocked;
         toggleClass(btn, 'is-active', runnerLevelId === lv.id);
-        setText(btn, lv.name + (cleared ? ' ✓' : (unlocked ? '' : ' 🔒')));
+        syncLevelButton(btn, 'runner-level-' + String(lv.id), lv.name, cleared, unlocked);
       }
 
       if (!runnerState) return;
@@ -19987,9 +20356,18 @@
       setHidden(resultBox, false);
 
       const res = runnerState.result;
-      setText(el('runner-result-title'), BC.minigames.runner.getResultMessage(res));
-      toggleClass(el('runner-result-title'), 'is-ok', res.won);
-      toggleClass(el('runner-result-title'), 'is-error', !res.won);
+      const titleEl = el('runner-result-title');
+      setText(titleEl, BC.minigames.runner.getResultMessage(res));
+      toggleClass(titleEl, 'is-ok', res.won);
+      toggleClass(titleEl, 'is-error', !res.won);
+      toggleClass(titleEl, 'mg-celebrate-win', res.won);
+      const nextLvId = runnerLevelId + 1;
+      const hasNextRunner = res.won && nextLvId <= levels.length && BC.minigames.runner.isLevelUnlocked(nextLvId, mg.runner.clearedLevels);
+      const runnerNextBtn = el('runner-next-level');
+      if (runnerNextBtn) {
+        setHidden(runnerNextBtn, !hasNextRunner);
+        if (hasNextRunner) setText(runnerNextBtn, '下一关（第 ' + String(nextLvId) + ' 关）');
+      }
       setText(
         el('runner-result-numbers'),
         '你的数：' + String(res.finalValue) + ' ｜ Boss 的数：' + String(res.bossValue) + ' ｜ 最好能到：' + String(res.optimalValue)
@@ -20221,6 +20599,8 @@
       );
       const playBox = el('jump-play-box');
       const resultBox = el('jump-result-box');
+      const holdBtn = el('jump-hold');
+      if (holdBtn) toggleClass(holdBtn, 'is-charging', jumpState.phase === 'charging');
       if (!jumpState.finished) {
         setHidden(playBox, false);
         setHidden(resultBox, true);
@@ -20229,10 +20609,13 @@
       } else {
         setHidden(playBox, true);
         setHidden(resultBox, false);
+        const isNewRecord = jumpState.score > jumpPrevBest && jumpState.score > 0;
+        const sumEl = el('jump-result-summary');
         setText(
-          el('jump-result-summary'),
-          '本局得分：' + String(jumpState.score) + ' ｜ 最好成绩：' + String(mg.jump.bestScore || 0)
+          sumEl,
+          (isNewRecord ? '★ 新纪录！' : '') + '本局得分：' + String(jumpState.score) + ' ｜ 最好成绩：' + String(mg.jump.bestScore || 0)
         );
+        toggleClass(sumEl, 'mg-celebrate-win', isNewRecord);
       }
     }
 
@@ -20242,9 +20625,10 @@
       for (let i = 0; i < tripleState.tiles.length; i++) {
         if (!tripleState.tiles[i].removed) rem += 1;
       }
+      const curSec = Math.round(tripleState.elapsedSec * 100) / 100;
       setText(
         el('triple-status-line'),
-        tripleState.name + ' · 剩余 ' + String(rem) + ' 张 · 用时 ' + tripleState.elapsedSec.toFixed(1) + ' 秒'
+        tripleState.name + ' · 剩余 ' + String(rem) + ' 张 · 用时 ' + curSec.toFixed(1) + ' 秒'
       );
     }
 
@@ -20278,7 +20662,7 @@
         const cleared = mg.triple.clearedLevels.indexOf(lv.id) !== -1;
         btn.disabled = !unlocked;
         toggleClass(btn, 'is-active', tripleLevelId === lv.id);
-        setText(btn, lv.name + (cleared ? ' ✓' : (unlocked ? '' : ' 🔒')));
+        syncLevelButton(btn, 'triple-level-' + String(lv.id), lv.name, cleared, unlocked);
       }
 
       if (!tripleState) return;
@@ -20291,22 +20675,32 @@
         setHidden(playBox, true);
         setHidden(resultBox, false);
         const won = tripleState.status === 'won';
-        setText(el('triple-result-title'), won ? '✓ 过关成功！全部方块已清空' : '✗ 槽位满了，再试一次吧');
-        toggleClass(el('triple-result-title'), 'is-ok', won);
-        toggleClass(el('triple-result-title'), 'is-error', !won);
+        const titleEl = el('triple-result-title');
+        setText(titleEl, won ? '✓ 过关成功！全部方块已清空' : '✗ 槽位满了，再试一次吧');
+        toggleClass(titleEl, 'is-ok', won);
+        toggleClass(titleEl, 'is-error', !won);
+        toggleClass(titleEl, 'mg-celebrate-win', won);
+        const curSec = Math.round(tripleState.elapsedSec * 100) / 100;
         const bestSec = mg.triple.bestTimeByLevel[String(tripleState.levelId)];
         const bestText = typeof bestSec === 'number' ? (' ｜ 最短用时：' + bestSec.toFixed(1) + ' 秒') : '';
         setText(
           el('triple-result-summary'),
-          tripleState.name + ' · 本局用时：' + tripleState.elapsedSec.toFixed(1) + ' 秒' + bestText
+          tripleState.name + ' · 本局用时：' + curSec.toFixed(1) + ' 秒' + bestText
         );
+        const nextTripleId = tripleState.levelId + 1;
+        const hasNextTriple = won && nextTripleId <= levels.length && BC.minigames.triple.isLevelUnlocked(nextTripleId, mg.triple.clearedLevels);
+        const tripleNextBtn = el('triple-next-level');
+        if (tripleNextBtn) {
+          setHidden(tripleNextBtn, !hasNextTriple);
+          if (hasNextTriple) setText(tripleNextBtn, '下一关（第 ' + String(nextTripleId) + ' 关）');
+        }
         return;
       }
 
       setHidden(playBox, false);
       setHidden(resultBox, true);
 
-      // 渲染叠层牌区
+      // 渲染叠层牌区（每张牌不小于 44×44 像素，390px 手机竖屏三关均不超宽）
       const boardEl = el('triple-board');
       if (boardEl) {
         boardEl.innerHTML = '';
@@ -20316,10 +20710,10 @@
           if (tripleState.tiles[i].x > maxX) maxX = tripleState.tiles[i].x;
           if (tripleState.tiles[i].y > maxY) maxY = tripleState.tiles[i].y;
         }
-        const unit = 22;
-        const tileSize = 40;
-        boardEl.style.width = String((maxX + 2) * unit + 12) + 'px';
-        boardEl.style.height = String((maxY + 2) * unit + 16) + 'px';
+        const tileSize = 44;
+        const unit = tripleState.levelId === 3 ? 24 : (tripleState.levelId === 2 ? 25 : 26);
+        boardEl.style.width = String(maxX * unit + tileSize + 12) + 'px';
+        boardEl.style.height = String(maxY * unit + tileSize + 16) + 'px';
 
         for (let i = 0; i < tripleState.tiles.length; i++) {
           const t = tripleState.tiles[i];
@@ -20341,6 +20735,7 @@
           tileBtn.style.zIndex = String(t.layer * 10 + 1);
           const tid = t.id;
           tileBtn.addEventListener('click', function () {
+            dismissFirstTip('triple');
             const res = BC.minigames.triple.pickTile(tripleState, tid);
             handleTripleStatusAfterMove(res);
           });
@@ -20418,6 +20813,7 @@
       setHidden(el('minigame-view-jump'), activeView !== 'jump');
       setHidden(el('minigame-view-triple'), activeView !== 'triple');
       setHidden(el('minigame-top-back'), activeView === 'hub');
+      renderFirstTip();
 
       if (activeView === 'hub') {
         renderHub();
@@ -20445,6 +20841,10 @@
       bind('minigame-close', function () {
         playSound('toggle');
         closeHub();
+      });
+      bind('mg-tip-ok', function () {
+        playSound('toggle');
+        dismissFirstTip();
       });
       bind('minigame-top-back', function () {
         playSound('toggle');
@@ -20516,6 +20916,10 @@
       bind('runner-right', function () {
         setRunnerLane(1);
       });
+      bind('runner-next-level', function () {
+        playSound('toggle');
+        startRunnerLevel(runnerLevelId + 1);
+      });
       bind('runner-again', function () {
         playSound('toggle');
         startRunnerLevel(runnerLevelId);
@@ -20541,12 +20945,17 @@
       // 跳跳球交互绑定（按住蓄力、松手跳）
       function beginJumpHold() {
         if (!jumpState || jumpState.finished) return;
+        dismissFirstTip('jump');
         if (BC.minigames.jump.startCharge(jumpState)) {
+          const btn = el('jump-hold');
+          if (btn) toggleClass(btn, 'is-charging', true);
           updateJumpChargeBar();
           drawJumpCanvas();
         }
       }
       function endJumpHold() {
+        const btn = el('jump-hold');
+        if (btn) toggleClass(btn, 'is-charging', false);
         if (!jumpState || jumpState.finished || jumpState.phase !== 'charging') return;
         BC.minigames.jump.releaseCharge(jumpState);
         drawJumpCanvas();
@@ -20609,6 +21018,10 @@
         const res = BC.minigames.triple.useShuffle(tripleState);
         playSound(res.ok ? 'toggle' : 'denied');
         renderTriple();
+      });
+      bind('triple-next-level', function () {
+        playSound('toggle');
+        startTripleLevel(tripleLevelId + 1);
       });
       bind('triple-again', function () {
         playSound('toggle');
@@ -20805,6 +21218,8 @@
     let desktopLeftTab = 'blocks'; // 'blocks' | 'balls'
     let pendingConfirm = null; // { title, body, onConfirm }
     let upgradeModalBallType = null;
+    let ballUpgradeRenderedKey = '';
+    let ballUpgradeOptionRefs = {};
     let lastToastId = 0;
     let effectLevel = BC.config.defaultSettings.effectLevel;
     let pixelRatioCap = BC.config.autoEffects.defaultPixelRatioCap;
@@ -20905,6 +21320,8 @@
 
     function closeBallUpgradeModal() {
       upgradeModalBallType = null;
+      ballUpgradeRenderedKey = '';
+      ballUpgradeOptionRefs = {};
       setHidden(el('ball-upgrade-modal'), true);
     }
 
@@ -20921,38 +21338,55 @@
       setText(el('ball-upgrade-title'), '把 1 个' + ball.name + '换成更高级的球');
       const listEl = el('ball-upgrade-list');
       if (!listEl) return;
-      listEl.innerHTML = '';
+
+      const optionKey = vm.mode + ':' + ball.id + ':' + ball.upgradeOptions.map(function (o) { return o.id; }).join(',');
+      if (optionKey !== ballUpgradeRenderedKey) {
+        ballUpgradeRenderedKey = optionKey;
+        ballUpgradeOptionRefs = {};
+        listEl.innerHTML = '';
+        for (let i = 0; i < ball.upgradeOptions.length; i++) {
+          const opt = ball.upgradeOptions[i];
+          const targetId = opt.id;
+          const nameEl = h('strong', { text: opt.name });
+          const costEl = h('span', { class: 'ball-upgrade-cost', text: '' });
+          const descEl = h('span', { class: 'ball-upgrade-desc', text: opt.description });
+          const rowBtn = h('button', {
+            type: 'button',
+            class: 'ball-upgrade-row',
+            'data-testid': 'ball-upgrade-to-' + targetId
+          }, [
+            h('span', { class: 'ball-upgrade-head' }, [nameEl, costEl]),
+            descEl
+          ]);
+          rowBtn.addEventListener('click', function () {
+            const fromId = upgradeModalBallType;
+            const res = app.upgradeBall(fromId, targetId);
+            playResult(res, 'buy-ball');
+            if (res.ok) {
+              closeBallUpgradeModal();
+              flashPulse(el('stat-balls'));
+              flashPulse(el('stat-coins'));
+            }
+            sync(app.getViewModel());
+            onAfterAction();
+          });
+          listEl.appendChild(rowBtn);
+          ballUpgradeOptionRefs[targetId] = { btn: rowBtn, nameEl: nameEl, costEl: costEl, descEl: descEl };
+        }
+      }
+
+      // 每次 sync 就地更新文案与禁用态，不重建 DOM，避免 0.1s 刷新或碰撞事件吞掉真实点击
       for (let i = 0; i < ball.upgradeOptions.length; i++) {
         const opt = ball.upgradeOptions[i];
-        const targetId = opt.id;
+        const ref = ballUpgradeOptionRefs[opt.id];
+        if (!ref) continue;
         const costText = vm.mode === 'sandbox'
           ? '免费'
           : (opt.canAfford ? ('补 ' + opt.costFormatted + ' 金币') : ('还差 ' + opt.deficitFormatted));
-        const rowBtn = h('button', {
-          type: 'button',
-          class: 'ball-upgrade-row',
-          'data-testid': 'ball-upgrade-to-' + targetId
-        }, [
-          h('span', { class: 'ball-upgrade-head' }, [
-            h('strong', { text: opt.name }),
-            h('span', { class: 'ball-upgrade-cost', text: costText })
-          ]),
-          h('span', { class: 'ball-upgrade-desc', text: opt.description })
-        ]);
-        rowBtn.disabled = !opt.canUpgrade;
-        rowBtn.addEventListener('click', function () {
-          const fromId = upgradeModalBallType;
-          const res = app.upgradeBall(fromId, targetId);
-          playResult(res, 'buy-ball');
-          if (res.ok) {
-            closeBallUpgradeModal();
-            flashPulse(el('stat-balls'));
-            flashPulse(el('stat-coins'));
-          }
-          sync(app.getViewModel());
-          onAfterAction();
-        });
-        listEl.appendChild(rowBtn);
+        setText(ref.nameEl, opt.name);
+        setText(ref.costEl, costText);
+        setText(ref.descEl, opt.description);
+        ref.btn.disabled = !opt.canUpgrade;
       }
     }
 
@@ -21401,7 +21835,10 @@
       soundToggle.setAttribute('aria-pressed', String(enabled));
       soundToggle.setAttribute('aria-label', supported ? (enabled ? '静音' : '打开声音') : description);
       soundToggle.title = supported ? (enabled ? '静音' : '打开声音') : description;
-      setText(el('sound-icon'), enabled ? '🔊' : '🔇');
+      // 只切换状态属性，由样式显示对应线条图标，不重建按钮内容
+      const soundIconEl = el('sound-icon');
+      const iconState = enabled ? 'on' : 'off';
+      if (soundIconEl && soundIconEl.getAttribute('data-state') !== iconState) soundIconEl.setAttribute('data-state', iconState);
       soundSetting.setAttribute('aria-checked', String(enabled));
       setText(soundSetting, supported ? (enabled ? '已开启' : '已静音') : description);
       soundToggle.disabled = !supported;
